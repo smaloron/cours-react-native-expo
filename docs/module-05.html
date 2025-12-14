@@ -1,0 +1,220 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-12-14T17:05:10.877235"><title>Module 5 : Listes Hautes Performances | react native avec Expo</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs Pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"1-le-probl-me-du-map","level":0,"title":"1. Le Problème du .map()","anchor":"#1-le-probl-me-du-map"},{"id":"2-le-standard-flatlist","level":0,"title":"2. Le Standard : FlatList","anchor":"#2-le-standard-flatlist"},{"id":"3-le-challenger-flashlist-shopify","level":0,"title":"3. Le Challenger : FlashList (Shopify)","anchor":"#3-le-challenger-flashlist-shopify"},{"id":"tp-guid-le-crypto-ticker-1000-items","level":0,"title":"TP Guidé : Le \"Crypto Ticker\" (1000 items)","anchor":"#tp-guid-le-crypto-ticker-1000-items"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"projets-sugg-r-s","level":0,"title":"Projets suggérés","anchor":"#projets-sugg-r-s"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 5 : Listes Hautes Performances | react native avec Expo"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="react native avec Expo Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-05.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 5 : Listes Hautes Performances | react native avec Expo"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-05.html#webpage",
+    "url": "writerside-documentation/module-05.html",
+    "name": "Module 5 : Listes Hautes Performances | react native avec Expo",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "react native avec Expo Help"
+}</script><!-- End Schema.org --></head><body data-id="module-05" data-main-title="Module 5 : Listes Hautes Performances" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>react native avec Expo  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-05" id="module-05.md">Module 5 : Listes Hautes Performances</h1><p id="z3x1xze_3">Bonjour les &quot;Data Scrollers&quot; ! 📜</p><p id="z3x1xze_4">C'est ici que l'on s&eacute;pare les applications &quot;jouets&quot; des applications professionnelles. Afficher 10 &eacute;l&eacute;ments, c'est facile. Afficher 10 000 &eacute;l&eacute;ments avec des images, des vid&eacute;os et des animations, tout en gardant un scroll fluide &agrave; 60 images par seconde, c'est un art.</p><p id="z3x1xze_5">Sur le Web, le navigateur g&egrave;re beaucoup de choses pour nous (le DOM est optimis&eacute;). Sur mobile, la m&eacute;moire est limit&eacute;e. Si vous essayez d'afficher 1000 vues en m&ecirc;me temps, votre t&eacute;l&eacute;phone va chauffer et l'application va crasher (&quot;Out Of Memory&quot;).</p><p id="z3x1xze_6">Dans ce module, nous allons apprendre la <span class="control" id="z3x1xze_15">Virtualisation</span>.</p><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs P&eacute;dagogiques</h2><p id="z3x1xze_16">&Agrave; la fin de ce module, vous serez capables de :</p><ul class="list _bullet" id="z3x1xze_17"><li class="list__item" id="z3x1xze_19"><p id="z3x1xze_23">Comprendre pourquoi la m&eacute;thode <code class="code" id="z3x1xze_24">.map()</code> (classique React Web) est dangereuse sur mobile.</p></li><li class="list__item" id="z3x1xze_20"><p id="z3x1xze_25">Utiliser <code class="code" id="z3x1xze_26">FlatList</code> pour g&eacute;rer des listes infinies.</p></li><li class="list__item" id="z3x1xze_21"><p id="z3x1xze_27">Impl&eacute;menter <code class="code" id="z3x1xze_28">FlashList</code> (la solution de Shopify) pour des performances extr&ecirc;mes.</p></li><li class="list__item" id="z3x1xze_22"><p id="z3x1xze_29">Utiliser la <span class="control" id="z3x1xze_30">m&eacute;mo&iuml;sation</span> pour &eacute;viter les rendus inutiles dans les listes.</p></li></ul></section><section class="chapter"><h2 id="1-le-probl-me-du-map" data-toc="1-le-probl-me-du-map">1. Le Probl&egrave;me du <code class="code" id="z3x1xze_35">.map()</code></h2><section class="chapter"><h3 id="introduction-l-analogie-du-rouleau-de-papyrus" data-toc="introduction-l-analogie-du-rouleau-de-papyrus">Introduction : L'analogie du Rouleau de Papyrus</h3><p id="z3x1xze_36">Imaginez que vous deviez lire un livre de 1000 pages.</p><ul class="list _bullet" id="z3x1xze_37"><li class="list__item" id="z3x1xze_38"><p id="z3x1xze_40"><span class="control" id="z3x1xze_41">Approche <code class="code" id="z3x1xze_42">.map()</code>:</span> Vous d&eacute;roulez un immense rouleau de papyrus de 5 kilom&egrave;tres de long dans votre salon. Tout est ouvert, tout occupe de la place, m&ecirc;me ce que vous ne lisez pas. Votre salon explose.</p></li><li class="list__item" id="z3x1xze_39"><p id="z3x1xze_43"><span class="control" id="z3x1xze_44">Approche Virtualis&eacute;e :</span> Vous avez un livre. Vous ne voyez que 2 pages &agrave; la fois (la &quot;fen&ecirc;tre&quot;). Quand vous tournez la page, le contenu change, mais le livre garde la m&ecirc;me taille dans vos mains.</p></li></ul></section><section class="chapter"><h3 id="th-orie" data-toc="th-orie">Th&eacute;orie</h3><p id="z3x1xze_45">En React Web, on fait souvent :</p><div class="code-block" data-lang="javascript">
+// A NE PAS FAIRE SUR MOBILE POUR DES GRANDES LISTES
+&lt;ScrollView&gt;
+    {users.map(user =&gt; &lt;UserRow key={user.id} user={user}/&gt;)}
+&lt;/ScrollView&gt;
+</div><p id="z3x1xze_47">Cela demande &agrave; React Native de cr&eacute;er imm&eacute;diatement les vues natives pour <span class="control" id="z3x1xze_48">tous</span> les utilisateurs. Si vous avez 5000 contacts, c'est 5000 <code class="code" id="z3x1xze_49">View</code> + 5000 <code class="code" id="z3x1xze_50">Text</code> + 5000 <code class="code" id="z3x1xze_51">Image</code> charg&eacute;s en RAM. C'est la mort de l'app.</p></section><section class="chapter"><h3 id="diagramme-rendering-vs-windowing" data-toc="diagramme-rendering-vs-windowing">Diagramme : Rendering vs Windowing</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="275px" preserveAspectRatio="none" style="width:1428px;height:275px;background:#FFFFFF;" version="1.1" viewBox="0 0 1428 275" width="1428px" zoomAndPan="magnify"><defs/><g><!--cluster Approche .map() / ScrollView--><g id="cluster_Approche .map() / ScrollView"><rect fill="none" height="203.98" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="906" x="7" y="65.34"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="209" x="355.5" y="80.8752">Approche .map() / ScrollView</text></g><!--cluster Approche Virtualis?e (FlatList)--><g id="cluster_Approche Virtualis&#233;e (FlatList)"><rect fill="none" height="91.62" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="485" x="937" y="68.28"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="219" x="1070" y="83.8152">Approche Virtualis&#233;e (FlatList)</text></g><!--entity Item 1--><g id="elem_Item 1"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="83" x="577.5" y="100.34"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="640.5" y="105.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="638.5" y="107.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="638.5" y="111.34"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="43" x="592.5" y="133.8752">Item 1</text></g><!--entity Item 2--><g id="elem_Item 2"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="83" x="695.5" y="100.34"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="758.5" y="105.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="756.5" y="107.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="756.5" y="111.34"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="43" x="710.5" y="133.8752">Item 2</text></g><!--entity Item 3--><g id="elem_Item 3"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="83" x="459.5" y="100.34"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="522.5" y="105.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="520.5" y="107.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="520.5" y="111.34"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="43" x="474.5" y="133.8752">Item 3</text></g><!--entity Item 4--><g id="elem_Item 4"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="83" x="813.5" y="100.34"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="876.5" y="105.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="874.5" y="107.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="874.5" y="111.34"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="43" x="828.5" y="133.8752">Item 4</text></g><!--entity Item 5 (Hors ?cran)--><g id="elem_Item 5 (Hors &#233;cran)"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="171" x="519.5" y="206.83"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="670.5" y="211.83"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="668.5" y="213.83"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="668.5" y="217.83"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="131" x="534.5" y="240.3652">Item 5 (Hors &#233;cran)</text></g><!--entity Item 6 (Hors ?cran)--><g id="elem_Item 6 (Hors &#233;cran)"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="171" x="725.5" y="206.83"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="876.5" y="211.83"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="874.5" y="213.83"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="874.5" y="217.83"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="131" x="740.5" y="240.3652">Item 6 (Hors &#233;cran)</text></g><!--entity Item 7 (Hors ?cran)--><g id="elem_Item 7 (Hors &#233;cran)"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="171" x="23.5" y="100.34"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="174.5" y="105.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="172.5" y="107.34"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="172.5" y="111.34"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="131" x="38.5" y="133.8752">Item 7 (Hors &#233;cran)</text></g><g id="elem_GMN10"><path d="M229.5,103.28 L229.5,119.59 L194.58,123.59 L229.5,127.59 L229.5,143.9011 A0,0 0 0 0 229.5,143.9011 L424.5,143.9011 A0,0 0 0 0 424.5,143.9011 L424.5,113.28 L414.5,103.28 L229.5,103.28 A0,0 0 0 0 229.5,103.28 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M414.5,103.28 L414.5,113.28 L424.5,113.28 L414.5,103.28 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="174" x="235.5" y="120.8484">Tout est rendu en m&#233;moire.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="168" x="235.5" y="136.1589">Consommation RAM : MAX</text></g><g id="elem_GMN15"><path d="M952.5,103.28 L952.5,143.9011 L1175.5,143.9011 L1175.5,113.28 L1165.5,103.28 L952.5,103.28 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M1165.5,103.28 L1165.5,113.28 L1175.5,113.28 L1165.5,103.28 " fill="#FEFFDD" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="136" x="958.5" y="120.8484">Seul ce qui est visible</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="202" x="958.5" y="136.1589">(ou presque) existe en m&#233;moire.</text></g><!--entity Fen?tre Visible (Viewport)--><g id="elem_Fen&#234;tre Visible (Viewport)"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="196" x="1210" y="105.34"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="176" x="1220" y="128.8752">Fen&#234;tre Visible (Viewport)</text></g><!--link Item 3 to GMN15--><g id="link_Item 3_GMN15"><path d="M512.66,99.9 C524.36,79.09 544.55,50.18 571.67,37.34 C637.88,6 830.24,19.66 901.33,37.34 C952.05,49.96 1004.34,81.64 1035.5,102.89 " fill="none" id="Item 3-GMN15" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[VP1BIyD058Nt-HM7h99DnTO7k0j2KR0R8qMmNKpZDHqwhyx31v8V5Fz6_fX9hHfBwomkd7Fkm3sVMt5bc6KIXXKhLbBktmJ1Kk6PAWL5qTP7d1bZTR4a32GpIOeZv8NLGamvlSHuZz2-XsjF4iTpzDHmtXEZlZZfYrCaLzewD7LXcKhxqTdXw7nVj1bA-xO7BvSU-kd0DYvmfuC7ETzMLey1f22RMcfkQJ1JbrevBINpN2lSPfDsVvBTHzK-AbDkVM22kwOc96F1_0rtFlqcyqCKyPXKy-5jzyNnHUia7KAZxUzsd-MECTmrjaYh_wkFkh8v1O62i0vyq_dvwu2PIdI0iUJMWLBGQtiu_K4HLPy0]--></g></svg></div></section></section><section class="chapter"><h2 id="2-le-standard-flatlist" data-toc="2-le-standard-flatlist">2. Le Standard : <code class="code" id="z3x1xze_60">FlatList</code></h2><section class="chapter"><h3 id="introduction" data-toc="introduction">Introduction</h3><p id="z3x1xze_61"><code class="code" id="z3x1xze_62">FlatList</code> est le composant natif de React Native pour g&eacute;rer les listes. Il ne rend que les &eacute;l&eacute;ments visibles &agrave; l'&eacute;cran (et un petit tampon juste avant/apr&egrave;s pour que le scroll soit fluide). Quand un &eacute;l&eacute;ment sort de l'&eacute;cran, sa m&eacute;moire est lib&eacute;r&eacute;e (ou recycl&eacute;e).</p></section><section class="chapter"><h3 id="les-3-piliers-de-la-flatlist" data-toc="les-3-piliers-de-la-flatlist">Les 3 Piliers de la FlatList</h3><ol class="list _decimal" id="z3x1xze_63" type="1"><li class="list__item" id="z3x1xze_64"><p id="z3x1xze_67"><span class="control" id="z3x1xze_68">data</span>: Le tableau de donn&eacute;es brutes (Array).</p></li><li class="list__item" id="z3x1xze_65"><p id="z3x1xze_69"><span class="control" id="z3x1xze_70">renderItem</span>: Une fonction qui explique comment dessiner <span class="control" id="z3x1xze_71">UNE</span> ligne.</p></li><li class="list__item" id="z3x1xze_66"><p id="z3x1xze_72"><span class="control" id="z3x1xze_73">keyExtractor</span>: Une fonction qui donne un ID unique &agrave; chaque ligne (crucial pour que React sache quoi mettre &agrave; jour).</p></li></ol></section><section class="chapter"><h3 id="exemple-de-code" data-toc="exemple-de-code">Exemple de Code</h3><div class="code-block" data-lang="javascript">
+import {FlatList, View, Text, StyleSheet} from 'react-native';
+
+const DATA = [
+    {id: '1', title: 'Premier Item'},
+    {id: '2', title: 'Deuxième Item'},
+    {id: '3', title: 'Troisième Item'},
+    // ... imaginez 1000 items
+];
+
+// Le composant pour UNE ligne
+const Item = ({title}) =&gt; (
+    &lt;View style={styles.item}&gt;
+        &lt;Text style={styles.title}&gt;{title}&lt;/Text&gt;
+    &lt;/View&gt;
+);
+
+export default function MyList() {
+    return (
+        &lt;FlatList
+            data={DATA}
+            // On déstructure l'objet { item }
+            renderItem={({item}) =&gt; &lt;Item title={item.title}/&gt;}
+            keyExtractor={item =&gt; item.id}
+        /&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    item: {padding: 20, borderBottomWidth: 1, borderBottomColor: '#ccc'},
+    title: {fontSize: 18},
+});
+</div></section><section class="chapter"><h3 id="exercice-1-liste-de-contacts" data-toc="exercice-1-liste-de-contacts">Exercice 1 : Liste de Contacts</h3><p id="z3x1xze_75">Cr&eacute;ez une liste de 20 contacts fictifs (Tableau d'objets <code class="code" id="z3x1xze_76">{ id, name, phone }</code>). Affichez-les dans une <code class="code" id="z3x1xze_77">FlatList</code>. Chaque ligne doit afficher le nom en gras et le t&eacute;l&eacute;phone en gris en dessous.</p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h3></div><div class="collapse__content"><div class="code-block" data-lang="javascript">
+import React from 'react';
+import {FlatList, View, Text, StyleSheet, SafeAreaView} from 'react-native';
+
+const CONTACTS = Array.from({length: 20}, (_, i) =&gt; ({
+    id: i.toString(),
+    name: `Contact ${i + 1}`,
+    phone: `06 00 00 00 ${i &lt; 10 ? '0' + i : i}`
+}));
+
+export default function ContactList() {
+    return (
+        &lt;SafeAreaView style={{flex: 1}}&gt;
+            &lt;FlatList
+                data={CONTACTS}
+                keyExtractor={(item) =&gt; item.id}
+                renderItem={({item}) =&gt; (
+                    &lt;View style={styles.row}&gt;
+                        &lt;Text style={styles.name}&gt;{item.name}&lt;/Text&gt;
+                        &lt;Text style={styles.phone}&gt;{item.phone}&lt;/Text&gt;
+                    &lt;/View&gt;
+                )}
+            /&gt;
+        &lt;/SafeAreaView&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    row: {padding: 15, borderBottomWidth: 1, borderColor: '#eee'},
+    name: {fontSize: 18, fontWeight: 'bold'},
+    phone: {color: 'gray', marginTop: 5}
+});
+</div></div></div></section></section><section class="chapter"><h2 id="3-le-challenger-flashlist-shopify" data-toc="3-le-challenger-flashlist-shopify">3. Le Challenger : <code class="code" id="z3x1xze_84">FlashList</code> (Shopify)</h2><section class="chapter"><h3 id="introduction-le-recyclage" data-toc="introduction-le-recyclage">Introduction : Le Recyclage</h3><p id="z3x1xze_85"><code class="code" id="z3x1xze_88">FlatList</code> est bien, mais elle a un d&eacute;faut : elle d&eacute;truit les vues qui sortent de l'&eacute;cran et en recr&eacute;e de nouvelles pour celles qui entrent. Cr&eacute;er une vue co&ucirc;te cher au processeur.</p><p id="z3x1xze_86">Shopify (qui utilise React Native massivement) a cr&eacute;&eacute; <span class="control" id="z3x1xze_89">FlashList</span>. Leur id&eacute;e : <span class="control" id="z3x1xze_90">Ne rien d&eacute;truire.</span> Quand la ligne &quot;A&quot; sort de l'&eacute;cran par le haut, on prend sa coquille vide (<code class="code" id="z3x1xze_91">View</code>, <code class="code" id="z3x1xze_92">Text</code>), on la d&eacute;place tout en bas, et on change juste le texte &agrave; l'int&eacute;rieur pour afficher la ligne &quot;Z&quot;. C'est le <span class="control" id="z3x1xze_93">Recyclage de Vues</span> (View Recycling), une technique issue du monde natif Android (RecyclerView).</p><aside class="prompt" data-type="note" data-title="" id="z3x1xze_87"><p><b id="z3x1xze_94">Performance :</b> FlashList peut &ecirc;tre jusqu'&agrave; 5x plus rapide que FlatList sur les petits appareils Android. C'est le nouveau standard recommand&eacute; par Expo.</p></aside></section><section class="chapter"><h3 id="diagramme-de-recyclage" data-toc="diagramme-de-recyclage">Diagramme de Recyclage</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="365px" preserveAspectRatio="none" style="width:569px;height:365px;background:#FFFFFF;" version="1.1" viewBox="0 0 569 365" width="569px" zoomAndPan="magnify"><defs/><g><path d="M61.85,261 L303.85,261 A12.5,12.5 0 0 1 316.35,273.5 L316.35,287.4883 L49.35,287.4883 L49.35,273.5 A12.5,12.5 0 0 1 61.85,261 " fill="#F1F1F1" style="stroke:#F1F1F1;stroke-width:1.0;"/><rect fill="none" height="98.4883" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="267" x="49.35" y="261"/><line style="stroke:#181818;stroke-width:0.5;" x1="49.35" x2="316.35" y1="287.4883" y2="287.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="87" x="139.35" y="279.5352">&#201;cran Visible</text><g id="Screen.Ligne 2"><rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="70" x="61.35" y="299.4883"/><line style="stroke:#181818;stroke-width:0.5;" x1="61.35" x2="131.35" y1="325.9766" y2="325.9766"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="50" x="71.35" y="318.0234">Ligne 2</text></g><g id="Screen.Ligne 3"><rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="70" x="149.35" y="299.4883"/><line style="stroke:#181818;stroke-width:0.5;" x1="149.35" x2="219.35" y1="325.9766" y2="325.9766"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="50" x="159.35" y="318.0234">Ligne 3</text></g><g id="Screen.Ligne 4"><rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="70" x="237.35" y="299.4883"/><line style="stroke:#181818;stroke-width:0.5;" x1="237.35" x2="307.35" y1="325.9766" y2="325.9766"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="50" x="247.35" y="318.0234">Ligne 4</text></g><g id="Pool"><rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="142" x="111.85" y="7"/><line style="stroke:#181818;stroke-width:0.5;" x1="111.85" x2="253.85" y1="33.4883" y2="33.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="122" x="121.85" y="25.5352">Pool de Recyclage</text></g><g id="L1"><rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="70" x="147.85" y="134"/><line style="stroke:#181818;stroke-width:0.5;" x1="147.85" x2="217.85" y1="160.4883" y2="160.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="50" x="157.85" y="152.5352">Ligne 1</text></g><g id="elem_GMN11"><path d="M288.85,11.69 L288.85,28 L254.04,32 L288.85,36 L288.85,52.3111 A0,0 0 0 0 288.85,52.3111 L562.85,52.3111 A0,0 0 0 0 562.85,52.3111 L562.85,21.69 L552.85,11.69 L288.85,11.69 A0,0 0 0 0 288.85,11.69 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M552.85,11.69 L552.85,21.69 L562.85,21.69 L552.85,11.69 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="253" x="294.85" y="29.2584">Les composants UI ne sont pas d&#233;truits.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="113" x="294.85" y="44.5689">Ils sont r&#233;utilis&#233;s.</text></g><!--link L1 to Pool--><g id="link_L1_Pool"><path d="M218.3,149.16 C254.24,138.31 302.14,117.52 283.85,87 C276.44,74.64 270.2477,68.0555 257.8377,60.5155 " fill="none" id="L1-to-Pool" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="252.71,57.4,258.3246,65.4917,256.9831,59.9962,262.4786,58.6547,252.71,57.4" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="131" x="288.87" y="100.5684">Sort de l'&#233;cran (Haut)</text></g><!--link Pool to L1--><g id="link_Pool_L1"><path d="M111.41,41.53 C83.05,48.82 53.12,62.25 35.85,87 C6,129.76 89.0488,146.966 141.4688,153.696 " fill="none" id="Pool-to-L1" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="147.42,154.46,139.0026,149.3465,142.4607,153.8233,137.9839,157.2814,147.42,154.46" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="238" x="36.85" y="100.5684">Change donn&#233;es -&gt; Devient "Ligne 5"</text></g><!--link L1 to Screen--><g id="link_L1_Screen"><path d="M182.85,184.31 C182.85,204.96 182.85,229.23 182.85,254.81 " fill="none" id="L1-to-Screen" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="182.85,260.81,186.85,251.81,182.85,255.81,178.85,251.81,182.85,260.81" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="152" x="183.85" y="227.5684">Rentre dans l'&#233;cran (Bas)</text></g><!--SRC=[RK_DIiD04BxlKmovQ0yjn9zB3eBQWuK8Oj6JbtKpfaktis5d8uZu03vAdcDVpCcsAOBEyViVtbhgTD0xuAWZtYEpRl7QsPR084KCIcK6YlHjWYPujcnV7HQW6TOc819yAf0xo6gn8fmLVx7pVx2BGdqT6nwyTz0WFABvC4vsv98HFKhshZ8JTQdg4kRpgoo12jO-nD7lJjAGjvxUwJxELAP7dSWhkDreQX4QJvG6P11yYUzMdftYBuif-F1W9PCe1Z5fub_nDvfdIf6NPS6scmZ-RTfIIxBnkywpfiZmj089PYybdKnlqX13RoClNcZbU4-4DFJHEijfuCKF]--></g></svg></div></section><section class="chapter"><h3 id="mise-en-pratique-estimateditemsize" data-toc="mise-en-pratique-estimateditemsize">Mise en Pratique : <code class="code" id="z3x1xze_100">estimatedItemSize</code></h3><p id="z3x1xze_97">Pour que FlashList fonctionne, elle doit savoir combien mesure une ligne <span class="emphasis" id="z3x1xze_101">avant</span> de l'afficher (pour calculer la barre de scroll). C'est la prop <code class="code" id="z3x1xze_102">estimatedItemSize</code>.</p><div class="code-block" data-lang="javascript">
+// Installation : npx expo install @shopify/flash-list
+import {FlashList} from &quot;@shopify/flash-list&quot;;
+
+&lt;FlashList
+    data={DATA}
+    renderItem={renderItem}
+    estimatedItemSize={100} // Ma ligne fait environ 100px de haut
+/&gt;
+</div></section></section><section class="chapter"><h2 id="tp-guid-le-crypto-ticker-1000-items" data-toc="tp-guid-le-crypto-ticker-1000-items">TP Guid&eacute; : Le &quot;Crypto Ticker&quot; (1000 items)</h2><p id="z3x1xze_103">Nous allons simuler une application de trading affichant 1000 crypto-monnaies. Nous utiliserons <code class="code" id="z3x1xze_108">FlashList</code> pour garantir la fluidit&eacute;.</p><section class="chapter"><h3 id="tape-1-g-n-ration-de-donn-es-mock" data-toc="tape-1-g-n-ration-de-donn-es-mock">&Eacute;tape 1 : G&eacute;n&eacute;ration de Donn&eacute;es (Mock)</h3><p id="z3x1xze_109">Nous allons cr&eacute;er une fonction pour g&eacute;n&eacute;rer un gros tableau.</p><div class="code-block" data-lang="javascript">
+const generateData = (count) =&gt; {
+    return new Array(count).fill(0).map((_, i) =&gt; ({
+        id: i.toString(),
+        symbol: `CRYPTO-${i}`,
+        price: (Math.random() * 1000).toFixed(2),
+        change: (Math.random() * 10 - 5).toFixed(2) // Entre -5% et +5%
+    }));
+};
+const COINS = generateData(1000);
+</div></section><section class="chapter"><h3 id="tape-2-le-composant-ligne-optimis" data-toc="tape-2-le-composant-ligne-optimis">&Eacute;tape 2 : Le Composant Ligne (Optimis&eacute;)</h3><p id="z3x1xze_111">Nous allons utiliser <code class="code" id="z3x1xze_113">React.memo</code>. Cela dit &agrave; React : &quot;Si les props (le prix, le nom) n'ont pas chang&eacute;, ne redessine pas cette ligne, m&ecirc;me si le parent bouge&quot;. C'est crucial dans les listes.</p><div class="code-block" data-lang="javascript">
+import React, {memo} from 'react';
+import {View, Text, StyleSheet} from 'react-native';
+
+// On enveloppe le composant dans memo()
+const CoinRow = memo(({item}) =&gt; {
+    const isPositive = parseFloat(item.change) &gt; 0;
+
+    return (
+        &lt;View style={styles.row}&gt;
+            &lt;View&gt;
+                &lt;Text style={styles.symbol}&gt;{item.symbol}&lt;/Text&gt;
+            &lt;/View&gt;
+            &lt;View style={{alignItems: 'flex-end'}}&gt;
+                &lt;Text style={styles.price}&gt;${item.price}&lt;/Text&gt;
+                &lt;Text style={{color: isPositive ? 'green' : 'red'}}&gt;
+                    {item.change}%
+                &lt;/Text&gt;
+            &lt;/View&gt;
+        &lt;/View&gt;
+    );
+});
+
+const styles = StyleSheet.create({
+    row: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        padding: 15,
+        borderBottomWidth: 1,
+        borderColor: '#f0f0f0',
+        height: 70 // Hauteur fixe aide FlashList
+    },
+    symbol: {fontWeight: 'bold', fontSize: 16},
+    price: {fontWeight: 'bold'}
+});
+</div></section><section class="chapter"><h3 id="tape-3-assemblage-avec-flashlist" data-toc="tape-3-assemblage-avec-flashlist">&Eacute;tape 3 : Assemblage avec FlashList</h3><p id="z3x1xze_114">Installez <code class="code" id="z3x1xze_115">@shopify/flash-list</code> et assemblez le tout.</p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-compl-te-du-tp" data-toc="correction-compl-te-du-tp">Correction Compl&egrave;te du TP</h3></div><div class="collapse__content"><div class="code-block" data-lang="javascript">
+import React, {useMemo} from 'react';
+import {View, Text, StyleSheet, SafeAreaView} from 'react-native';
+import {FlashList} from '@shopify/flash-list';
+
+// 1. Génération données
+const generateData = (count) =&gt; {
+    return new Array(count).fill(0).map((_, i) =&gt; ({
+        id: i.toString(),
+        symbol: `COIN-${i + 1}`,
+        name: `Crypto Currency ${i + 1}`,
+        price: (Math.random() * 5000).toFixed(2),
+        change: (Math.random() * 20 - 10).toFixed(2)
+    }));
+};
+
+// 2. Composant Ligne Mémoïsé
+const CoinRow = React.memo(({item}) =&gt; {
+    const isUp = parseFloat(item.change) &gt; 0;
+    return (
+        &lt;View style={styles.row}&gt;
+            &lt;View style={styles.leftCol}&gt;
+                &lt;View style={styles.iconPlaceholder}/&gt;
+                &lt;View&gt;
+                    &lt;Text style={styles.symbol}&gt;{item.symbol}&lt;/Text&gt;
+                    &lt;Text style={styles.name}&gt;{item.name}&lt;/Text&gt;
+                &lt;/View&gt;
+            &lt;/View&gt;
+            &lt;View style={styles.rightCol}&gt;
+                &lt;Text style={styles.price}&gt;${item.price}&lt;/Text&gt;
+                &lt;Text style={[styles.change, {color: isUp ? '#4caf50' : '#f44336'}]}&gt;
+                    {isUp ? '▲' : '▼'} {item.change}%
+                &lt;/Text&gt;
+            &lt;/View&gt;
+        &lt;/View&gt;
+    );
+});
+
+export default function CryptoMarket() {
+    // On génère les données une seule fois
+    const data = useMemo(() =&gt; generateData(2000), []);
+
+    return (
+        &lt;SafeAreaView style={styles.container}&gt;
+            &lt;View style={styles.header}&gt;
+                &lt;Text style={styles.headerTitle}&gt;Marché (2000 items)&lt;/Text&gt;
+            &lt;/View&gt;
+
+            &lt;View style={{flex: 1, width: '100%'}}&gt;
+                &lt;FlashList
+                    data={data}
+                    renderItem={({item}) =&gt; &lt;CoinRow item={item}/&gt;}
+                    estimatedItemSize={70} // La hauteur de mon style 'row'
+                    keyExtractor={item =&gt; item.id}
+                /&gt;
+            &lt;/View&gt;
+        &lt;/SafeAreaView&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {flex: 1, backgroundColor: 'white'},
+    header: {padding: 20, borderBottomWidth: 1, borderColor: '#eee'},
+    headerTitle: {fontSize: 24, fontWeight: 'bold'},
+    row: {
+        height: 70, // Important pour l'estimation
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingHorizontal: 20,
+        borderBottomWidth: 1,
+        borderColor: '#f5f5f5'
+    },
+    leftCol: {flexDirection: 'row', alignItems: 'center'},
+    iconPlaceholder: {width: 40, height: 40, borderRadius: 20, backgroundColor: '#eee', marginRight: 10},
+    symbol: {fontWeight: 'bold', fontSize: 16},
+    name: {color: 'gray', fontSize: 12},
+    rightCol: {alignItems: 'flex-end'},
+    price: {fontWeight: 'bold', fontSize: 16},
+    change: {fontSize: 12, fontWeight: 'bold'}
+});
+</div></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><section class="chapter"><h3 id="qcm" data-toc="qcm">QCM</h3><p id="z3x1xze_121"><span class="control" id="z3x1xze_127">1. Pourquoi <code class="code" id="z3x1xze_128">.map()</code> est-il d&eacute;conseill&eacute; pour les longues listes en React Native ?</span></p><ol class="list _decimal" id="z3x1xze_122" type="1"><li class="list__item" id="z3x1xze_129"><p id="z3x1xze_132">Parce que c'est une vieille syntaxe JavaScript.</p></li><li class="list__item" id="z3x1xze_130"><p id="z3x1xze_133">Parce qu'il ne permet pas d'afficher des images.</p></li><li class="list__item" id="z3x1xze_131"><p id="z3x1xze_134">Parce qu'il rend tous les &eacute;l&eacute;ments en m&eacute;moire simultan&eacute;ment, causant des probl&egrave;mes de performance.</p></li></ol><p id="z3x1xze_123"><span class="control" id="z3x1xze_135">2. &Agrave; quoi sert la prop <code class="code" id="z3x1xze_136">keyExtractor</code> dans une FlatList/FlashList ?</span></p><ol class="list _decimal" id="z3x1xze_124" type="1"><li class="list__item" id="z3x1xze_137"><p id="z3x1xze_140">&Agrave; permettre &agrave; React de diff&eacute;rencier les &eacute;l&eacute;ments pour optimiser les mises &agrave; jour (r&eacute;ordonnancement, suppression).</p></li><li class="list__item" id="z3x1xze_138"><p id="z3x1xze_141">&Agrave; extraire des cl&eacute;s de s&eacute;curit&eacute; pour l'API.</p></li><li class="list__item" id="z3x1xze_139"><p id="z3x1xze_142">&Agrave; trier la liste par ordre alphab&eacute;tique.</p></li></ol><p id="z3x1xze_125"><span class="control" id="z3x1xze_143">3. Quelle est la diff&eacute;rence majeure entre <code class="code" id="z3x1xze_144">FlatList</code> et <code class="code" id="z3x1xze_145">FlashList</code>?</span></p><ol class="list _decimal" id="z3x1xze_126" type="1"><li class="list__item" id="z3x1xze_146"><p id="z3x1xze_149"><code class="code" id="z3x1xze_150">FlashList</code> recycle les composants (instances) au lieu de les d&eacute;truire et recr&eacute;er, ce qui am&eacute;liore les performances.</p></li><li class="list__item" id="z3x1xze_147"><p id="z3x1xze_151"><code class="code" id="z3x1xze_152">FlashList</code> utilise Flash Player pour le rendu.</p></li><li class="list__item" id="z3x1xze_148"><p id="z3x1xze_153"><code class="code" id="z3x1xze_154">FlashList</code> ne supporte pas le scroll horizontal.</p></li></ol></section><section class="chapter"><h3 id="questions-ouvertes" data-toc="questions-ouvertes">Questions Ouvertes</h3><p id="z3x1xze_155"><span class="control" id="z3x1xze_157">4. Qu'est-ce que la &quot;Virtualisation&quot; dans le contexte des listes mobiles ?</span></p><p id="z3x1xze_156"><span class="control" id="z3x1xze_158">5. Pourquoi la propri&eacute;t&eacute; <code class="code" id="z3x1xze_159">estimatedItemSize</code> est-elle obligatoire (ou fortement recommand&eacute;e) dans <code class="code" id="z3x1xze_160">FlashList</code>?</span></p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-auto-valuation" data-toc="correction-auto-valuation">Correction Auto-&eacute;valuation</h3></div><div class="collapse__content"><p id="z3x1xze_161"><span class="control" id="z3x1xze_166">R&eacute;ponses QCM :</span></p><ol class="list _decimal" id="z3x1xze_162" type="1"><li class="list__item" id="z3x1xze_167"><p id="z3x1xze_170"><span class="control" id="z3x1xze_171">3</span> (Surcharge m&eacute;moire).</p></li><li class="list__item" id="z3x1xze_168"><p id="z3x1xze_172"><span class="control" id="z3x1xze_173">1</span> (Gestion du DOM virtuel et r&eacute;conciliation).</p></li><li class="list__item" id="z3x1xze_169"><p id="z3x1xze_174"><span class="control" id="z3x1xze_175">1</span> (Le recyclage est la cl&eacute; de la performance native).</p></li></ol><p id="z3x1xze_163"><span class="control" id="z3x1xze_176">R&eacute;ponses Questions Ouvertes :</span></p><ol class="list _decimal" id="z3x1xze_164" type="1" start="4"><li class="list__item" id="z3x1xze_177"><p id="z3x1xze_179">La virtualisation est une technique consistant &agrave; ne rendre dans le DOM (ou la hi&eacute;rarchie de vues natives) que les &eacute;l&eacute;ments actuellement visibles dans la fen&ecirc;tre de l'utilisateur (&quot;viewport&quot;). Les &eacute;l&eacute;ments hors champ n'existent pas ou sont d&eacute;sactiv&eacute;s pour &eacute;conomiser la RAM et le CPU.</p></li><li class="list__item" id="z3x1xze_178"><p id="z3x1xze_180"><code class="code" id="z3x1xze_181">FlashList</code> en a besoin pour calculer la taille totale de la barre de d&eacute;filement (scrollbar) avant m&ecirc;me d'avoir rendu les &eacute;l&eacute;ments. Sans cela, la barre de scroll sauterait et la position serait impr&eacute;cise lors du chargement initial.</p></li></ol></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z3x1xze_182">Vous savez maintenant g&eacute;rer l'affichage de donn&eacute;es massives. <code class="code" id="z3x1xze_185">FlatList</code> est votre outil quotidien. <code class="code" id="z3x1xze_186">FlashList</code> est votre arme secr&egrave;te pour la performance.</p><p id="z3x1xze_183">Rappelez-vous : Sur mobile, la ressource la plus pr&eacute;cieuse est la m&eacute;moire (RAM) et le temps CPU. Ne g&acirc;chez pas les ressources en affichant ce que l'utilisateur ne regarde pas.</p><p id="z3x1xze_184">Dans le prochain module, nous allons connecter ces &eacute;crans entre eux. Comment passer de la liste des cryptos au d&eacute;tail d'une crypto ? Rendez-vous au Module 6 : <span class="control" id="z3x1xze_187">Navigation par Fichiers</span>.</p></section><section class="chapter"><h2 id="projets-sugg-r-s" data-toc="projets-sugg-r-s">Projets sugg&eacute;r&eacute;s</h2><ul class="list _bullet" id="z3x1xze_188"><li class="list__item" id="z3x1xze_189"><p id="z3x1xze_191"><span class="control" id="z3x1xze_192">Niveau D&eacute;butant :</span> Cr&eacute;ez une &quot;ToDo List&quot; simple avec <code class="code" id="z3x1xze_193">FlatList</code>. Ajoutez un bouton pour ajouter une t&acirc;che au tableau et v&eacute;rifiez qu'elle appara&icirc;t bien en bas.</p></li><li class="list__item" id="z3x1xze_190"><p id="z3x1xze_194"><span class="control" id="z3x1xze_195">Niveau Interm&eacute;diaire :</span> Cr&eacute;ez une application &quot;Pokedex&quot;. R&eacute;cup&eacute;rez les 151 premiers Pok&eacute;mon via l'API (pokeapi.co), affichez-les dans une <code class="code" id="z3x1xze_196">FlashList</code> avec 2 colonnes (<code class="code" id="z3x1xze_197">numColumns={2}</code>). Utilisez <code class="code" id="z3x1xze_198">expo-image</code> pour les sprites.</p></li></ul></section><div class="last-modified">01 décembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-04.html" class="navigation-links__prev">Module 4 : Gestion Optimis&eacute;e des Assets (Images &amp; Fonts)</a><a href="module-06.html" class="navigation-links__next">Module 6 : Navigation par Fichiers (File-based Routing)</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

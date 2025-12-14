@@ -1,0 +1,214 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-12-14T17:05:10.844611"><title>Module 8 : State Management &amp; R&eacute;seau | react native avec Expo</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs Pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"1-s-paration-des-couches-custom-hooks","level":0,"title":"1. Séparation des Couches : Custom Hooks","anchor":"#1-s-paration-des-couches-custom-hooks"},{"id":"2-g-rer-le-r-seau-loading-error","level":0,"title":"2. Gérer le Réseau (Loading \u0026 Error)","anchor":"#2-g-rer-le-r-seau-loading-error"},{"id":"3-zustand-le-store-global","level":0,"title":"3. Zustand : Le Store Global","anchor":"#3-zustand-le-store-global"},{"id":"tp-guid-application-de-films-avec-favoris","level":0,"title":"TP Guidé : Application de Films avec Favoris","anchor":"#tp-guid-application-de-films-avec-favoris"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 8 : State Management &amp; R&eacute;seau | react native avec Expo"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="react native avec Expo Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 8 : State Management &amp; R&eacute;seau | react native avec Expo"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08.html#webpage",
+    "url": "writerside-documentation/module-08.html",
+    "name": "Module 8 : State Management &amp; R&eacute;seau | react native avec Expo",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "react native avec Expo Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08" data-main-title="Module 8 : State Management & Réseau" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>react native avec Expo  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08" id="module-08.md">Module 8 : State Management & Réseau</h1><p id="z3x3uxz_3">Jusqu'&agrave; pr&eacute;sent, nos composants &eacute;taient un peu isol&eacute;s. Ils g&eacute;raient leurs propres petites donn&eacute;es (<code class="code" id="z3x3uxz_13">useState</code>). Mais une vraie application, c'est comme un restaurant :</p><ol class="list _decimal" id="z3x3uxz_4" type="1"><li class="list__item" id="z3x3uxz_14"><p id="z3x3uxz_16">Il faut aller chercher les ingr&eacute;dients &agrave; l'ext&eacute;rieur (le March&eacute; = <span class="control" id="z3x3uxz_17">API / R&eacute;seau</span>).</p></li><li class="list__item" id="z3x3uxz_15"><p id="z3x3uxz_18">Il faut que le cuisinier dise au serveur que le plat est pr&ecirc;t (Communication entre composants = <span class="control" id="z3x3uxz_19">Global State</span>).</p></li></ol><p id="z3x3uxz_5">Si vous codez toute la logique de t&eacute;l&eacute;chargement de donn&eacute;es directement dans vos boutons et vos vues, votre code va devenir un plat de spaghettis immangeable. Dans ce module, nous allons apprendre &agrave; <span class="control" id="z3x3uxz_20">structurer</span> proprement la logique et les donn&eacute;es.</p><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs P&eacute;dagogiques</h2><p id="z3x3uxz_21">&Agrave; la fin de ce module, vous serez capables de :</p><ul class="list _bullet" id="z3x3uxz_22"><li class="list__item" id="z3x3uxz_24"><p id="z3x3uxz_28">S&eacute;parer la logique m&eacute;tier (Hooks) de l'interface graphique (UI).</p></li><li class="list__item" id="z3x3uxz_25"><p id="z3x3uxz_29">G&eacute;rer les &eacute;tats d'un appel r&eacute;seau : Chargement (Loading), Erreur, et Donn&eacute;es.</p></li><li class="list__item" id="z3x3uxz_26"><p id="z3x3uxz_30">Comprendre le probl&egrave;me du &quot;Prop Drilling&quot;.</p></li><li class="list__item" id="z3x3uxz_27"><p id="z3x3uxz_31">Utiliser <span class="control" id="z3x3uxz_32">Zustand</span> pour cr&eacute;er un store global (l'alternative moderne et simple &agrave; Redux).</p></li></ul></section><section class="chapter"><h2 id="1-s-paration-des-couches-custom-hooks" data-toc="1-s-paration-des-couches-custom-hooks">1. S&eacute;paration des Couches : Custom Hooks</h2><section class="chapter"><h3 id="introduction-le-serveur-et-le-cuisinier" data-toc="introduction-le-serveur-et-le-cuisinier">Introduction : Le Serveur et le Cuisinier</h3><p id="z3x3uxz_36">Imaginez votre composant React comme un serveur de restaurant.</p><ul class="list _bullet" id="z3x3uxz_37"><li class="list__item" id="z3x3uxz_40"><p id="z3x3uxz_42"><span class="control" id="z3x3uxz_43">Son r&ocirc;le :</span> Sourire au client, afficher le menu, apporter l'assiette.</p></li><li class="list__item" id="z3x3uxz_41"><p id="z3x3uxz_44"><span class="control" id="z3x3uxz_45">Ce qu'il ne doit pas faire :</span> Partir en cuisine, &eacute;plucher les patates et cuire la viande.</p></li></ul><p id="z3x3uxz_38">En code, c'est pareil :</p><ul class="list _bullet" id="z3x3uxz_39"><li class="list__item" id="z3x3uxz_46"><p id="z3x3uxz_48">Le <span class="control" id="z3x3uxz_49">Composant (UI)</span> affiche les donn&eacute;es.</p></li><li class="list__item" id="z3x3uxz_47"><p id="z3x3uxz_50">Le <span class="control" id="z3x3uxz_51">Custom Hook (Logic)</span> va chercher les donn&eacute;es.</p></li></ul></section><section class="chapter"><h3 id="exemple-mauvaise-vs-bonne-pratique" data-toc="exemple-mauvaise-vs-bonne-pratique">Exemple : Mauvaise vs Bonne Pratique</h3><div class="tabs" id="z3x3uxz_52" data-anchors="[z3x3uxz_53,z3x3uxz_54]"><div class="tabs__content" data-gtm="tab" id="z3x3uxz_53" data-title="❌ Mauvaise Pratique"><p>Tout est m&eacute;lang&eacute; dans le composant. Si on veut r&eacute;utiliser cette logique ailleurs, on doit copier-coller. </p><div class="code-block" data-lang="javascript" data-title="JavaScript">
+export default function UserList() {
+    const [users, setUsers] = useState([]);
+
+    useEffect(() =&gt; {
+        // La logique est collée à la vue 😱
+        fetch('https://jsonplaceholder.typicode.com/users')
+            .then(res =&gt; res.json())
+            .then(data =&gt; setUsers(data));
+    }, []);
+
+    return &lt;View&gt;{/* Affichage */}&lt;/View&gt;;
+}
+</div></div><div class="tabs__content" data-gtm="tab" id="z3x3uxz_54" data-title="✅ Bonne Pratique"><p>On extrait la logique dans un fichier `useUsers.js`. </p><div class="code-block" data-lang="javascript" data-title="JavaScript">
+// hooks/useUsers.js
+export function useUsers() {
+    const [users, setUsers] = useState([]);
+
+    useEffect(() =&gt; {
+        fetch('https://jsonplaceholder.typicode.com/users')
+            .then(res =&gt; res.json())
+            .then(data =&gt; setUsers(data));
+    }, []);
+
+    return users; // On retourne juste la donnée
+}
+
+// UserList.js
+export default function UserList() {
+    // Le composant est propre et lisible
+    const users = useUsers();
+    return &lt;View&gt;{/* Affichage */}&lt;/View&gt;;
+}
+</div></div></div></section><section class="chapter"><h3 id="diagramme-de-s-quence" data-toc="diagramme-de-s-quence">Diagramme de S&eacute;quence</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="326px" preserveAspectRatio="none" style="width:371px;height:326px;background:#FFFFFF;" version="1.1" viewBox="0 0 371 326" width="371px" zoomAndPan="magnify"><defs/><g><rect fill="#FFFFFF" height="130.2422" style="stroke:#181818;stroke-width:1.0;" width="10" x="186.5" y="84.2871"/><rect fill="#FFFFFF" height="29.3105" style="stroke:#181818;stroke-width:1.0;" width="10" x="308.5" y="113.5977"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="60" x2="60" y1="52.9766" y2="274.8398"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="191" x2="191" y1="52.9766" y2="274.8398"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="313" x2="313" y1="52.9766" y2="274.8398"/><rect fill="#E2E2F0" height="46.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="111" x="5" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="97" x="12" y="25.5352">Composant UI</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="64" x="28.5" y="42.0234">(UserList)</text><rect fill="#E2E2F0" height="46.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="111" x="5" y="273.8398"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="97" x="12" y="294.375">Composant UI</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="64" x="28.5" y="310.8633">(UserList)</text><rect fill="#E2E2F0" height="46.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="107" x="138" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="93" x="145" y="25.5352">Custom Hook</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="72" x="155.5" y="42.0234">(useUsers)</text><rect fill="#E2E2F0" height="46.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="107" x="138" y="273.8398"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="93" x="145" y="294.375">Custom Hook</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="72" x="155.5" y="310.8633">(useUsers)</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="103" x="262" y="21.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="89" x="269" y="42.0234">API / Serveur</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="103" x="262" y="273.8398"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="89" x="269" y="294.375">API / Serveur</text><rect fill="#FFFFFF" height="130.2422" style="stroke:#181818;stroke-width:1.0;" width="10" x="186.5" y="84.2871"/><rect fill="#FFFFFF" height="29.3105" style="stroke:#181818;stroke-width:1.0;" width="10" x="308.5" y="113.5977"/><polygon fill="#181818" points="174.5,80.2871,184.5,84.2871,174.5,88.2871,178.5,84.2871" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="60.5" x2="180.5" y1="84.2871" y2="84.2871"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="98" x="74.5" y="79.5449">Appelle le hook</text><polygon fill="#181818" points="296.5,109.5977,306.5,113.5977,296.5,117.5977,300.5,113.5977" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="196.5" x2="302.5" y1="113.5977" y2="113.5977"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="40" x="232.5" y="108.8555">fetch()</text><polygon fill="#181818" points="207.5,138.9082,197.5,142.9082,207.5,146.9082,203.5,142.9082" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="201.5" x2="312.5" y1="142.9082" y2="142.9082"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="88" x="211" y="138.166">R&#233;ponse JSON</text><line style="stroke:#181818;stroke-width:1.0;" x1="196.5" x2="238.5" y1="172.2188" y2="172.2188"/><line style="stroke:#181818;stroke-width:1.0;" x1="238.5" x2="238.5" y1="172.2188" y2="185.2188"/><line style="stroke:#181818;stroke-width:1.0;" x1="197.5" x2="238.5" y1="185.2188" y2="185.2188"/><polygon fill="#181818" points="207.5,181.2188,197.5,185.2188,207.5,189.2188,203.5,185.2188" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="89" x="203.5" y="167.4766">setUsers(data)</text><polygon fill="#181818" points="71.5,210.5293,61.5,214.5293,71.5,218.5293,67.5,214.5293" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="65.5" x2="190.5" y1="214.5293" y2="214.5293"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="102" x="75" y="209.7871">Retourne la liste</text><line style="stroke:#181818;stroke-width:1.0;" x1="60.5" x2="102.5" y1="243.8398" y2="243.8398"/><line style="stroke:#181818;stroke-width:1.0;" x1="102.5" x2="102.5" y1="243.8398" y2="256.8398"/><line style="stroke:#181818;stroke-width:1.0;" x1="61.5" x2="102.5" y1="256.8398" y2="256.8398"/><polygon fill="#181818" points="71.5,252.8398,61.5,256.8398,71.5,260.8398,67.5,256.8398" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="91" x="67.5" y="239.0977">Affiche la liste</text><!--SRC=[NT0zRiCm30NWtQSWCjb3q3r30QDBNVGF2Rnr4PJdM8WjgIALE_KSlLWbEOMR0Xe4yiCJAJuRwrLGCp4-8wp62vZL2UraJfOqh21KIOZHnYihj7bmitUShtttOUkU4PuDIxCXnQdq3qSMDzEZS-Ta8oDpNcmktkhslQCxEY1S44CngL9LVKVR-y9fHwttc2PGEcCEK5hCHGcMk88Ipaax6Y1wh9lLvBZSsgvv- -ylxoo3dWvlhzKHD_OtxcePKkQlZqfKS-scTfyVsqDS33PDfcXA7uA_OMMuPO-2ss4mUbpj3m00]--></g></svg></div></section></section><section class="chapter"><h2 id="2-g-rer-le-r-seau-loading-error" data-toc="2-g-rer-le-r-seau-loading-error">2. G&eacute;rer le R&eacute;seau (Loading &amp; Error)</h2><section class="chapter"><h3 id="introduction" data-toc="introduction">Introduction</h3><p id="z3x3uxz_62">Le r&eacute;seau, c'est lent et &ccedil;a peut casser. Votre utilisateur ne doit pas regarder un &eacute;cran blanc fig&eacute; pendant 3 secondes. Il faut g&eacute;rer 3 &eacute;tats :</p><ol class="list _decimal" id="z3x3uxz_63" type="1"><li class="list__item" id="z3x3uxz_64"><p id="z3x3uxz_67"><span class="control" id="z3x3uxz_68">Loading</span>: &quot;Je travaille...&quot; (Afficher un spinner).</p></li><li class="list__item" id="z3x3uxz_65"><p id="z3x3uxz_69"><span class="control" id="z3x3uxz_70">Error</span>: &quot;Oups, pas d'internet&quot; (Afficher un message).</p></li><li class="list__item" id="z3x3uxz_66"><p id="z3x3uxz_71"><span class="control" id="z3x3uxz_72">Success</span>: &quot;Voici les donn&eacute;es&quot;.</p></li></ol></section><section class="chapter"><h3 id="exercice-1-le-hook-robuste" data-toc="exercice-1-le-hook-robuste">Exercice 1 : Le Hook Robuste</h3><p id="z3x3uxz_73">Cr&eacute;ez un hook <code class="code" id="z3x3uxz_74">useFetchTodos</code> qui r&eacute;cup&egrave;re une liste de t&acirc;ches depuis <code class="code" id="z3x3uxz_75">https://jsonplaceholder.typicode.com/todos</code>. Il doit retourner un objet : <code class="code" id="z3x3uxz_76">{ data, isLoading, error }</code>. Utilisez <code class="code" id="z3x3uxz_77">try/catch</code> et <code class="code" id="z3x3uxz_78">async/await</code>.</p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h3></div><div class="collapse__content"><div class="code-block" data-lang="javascript">
+import {useState, useEffect} from 'react';
+
+export function useFetchTodos() {
+    const [data, setData] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() =&gt; {
+        const fetchData = async () =&gt; {
+            try {
+                // Simulation de délai pour voir le spinner
+                // await new Promise(resolve =&gt; setTimeout(resolve, 1000));
+
+                const response = await fetch('https://jsonplaceholder.typicode.com/todos');
+                if (!response.ok) throw new Error('Erreur réseau');
+
+                const json = await response.json();
+                setData(json);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        fetchData();
+    }, []);
+
+    return {data, isLoading, error};
+}
+</div></div></div></section></section><section class="chapter"><h2 id="3-zustand-le-store-global" data-toc="3-zustand-le-store-global">3. Zustand : Le Store Global</h2><section class="chapter"><h3 id="introduction-le-probl-me-du-prop-drilling" data-toc="introduction-le-probl-me-du-prop-drilling">Introduction : Le probl&egrave;me du &quot;Prop Drilling&quot;</h3><p id="z3x3uxz_84">Imaginez que vous avez un composant <code class="code" id="z3x3uxz_87">App</code> qui contient <code class="code" id="z3x3uxz_88">Page</code>, qui contient <code class="code" id="z3x3uxz_89">Header</code>, qui contient <code class="code" id="z3x3uxz_90">UserMenu</code>, qui contient <code class="code" id="z3x3uxz_91">Avatar</code>. Si <code class="code" id="z3x3uxz_92">App</code> a l'info &quot;URL de l'avatar&quot;, il doit la passer &agrave; <code class="code" id="z3x3uxz_93">Page</code>, qui la passe &agrave; <code class="code" id="z3x3uxz_94">Header</code>... jusqu'en bas. C'est le * <span class="emphasis" id="z3x3uxz_95">Prop Drilling</span>*. C'est fatiguant et difficile &agrave; maintenir.</p><p id="z3x3uxz_85">La solution : Un <span class="control" id="z3x3uxz_96">Store Global</span>. C'est comme une armoire dans le couloir. N'importe quel composant, peu importe o&ugrave; il est, peut ouvrir l'armoire et prendre ce dont il a besoin.</p><p id="z3x3uxz_86">Nous utiliserons <span class="control" id="z3x3uxz_97">Zustand</span> (Allemand pour &quot;&Eacute;tat&quot;), car c'est infiniment plus simple que Redux.</p></section><section class="chapter"><h3 id="mise-en-place" data-toc="mise-en-place">Mise en place</h3><ol class="list _decimal" id="z3x3uxz_98" type="1"><li class="list__item" id="z3x3uxz_102"><p id="z3x3uxz_104">Installation : <code class="code" id="z3x3uxz_105">npm install zustand</code></p></li><li class="list__item" id="z3x3uxz_103"><p id="z3x3uxz_106">Cr&eacute;ation du store :</p></li></ol><div class="code-block" data-lang="javascript">
+// store/useCountStore.js
+import {create} from 'zustand';
+
+// set est la fonction magique pour mettre à jour l'état
+export const useCountStore = create((set) =&gt; ({
+    count: 0,
+    increase: () =&gt; set((state) =&gt; ({count: state.count + 1})),
+    reset: () =&gt; set({count: 0}),
+}));
+</div><ol class="list _decimal" id="z3x3uxz_100" type="1" start="3"><li class="list__item" id="z3x3uxz_107"><p id="z3x3uxz_108">Utilisation :</p></li></ol><div class="code-block" data-lang="javascript">
+import {useCountStore} from '../store/useCountStore';
+
+function MyComponent() {
+    const count = useCountStore((state) =&gt; state.count);
+    return &lt;Text&gt;{count}&lt;/Text&gt;;
+}
+</div></section><section class="chapter"><h3 id="diagramme-d-architecture" data-toc="diagramme-d-architecture">Diagramme d'Architecture</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="257px" preserveAspectRatio="none" style="width:643px;height:257px;background:#FFFFFF;" version="1.1" viewBox="0 0 643 257" width="643px" zoomAndPan="magnify"><defs/><g><!--class Store--><g id="elem_Store"><rect codeLine="6" fill="#F1F1F1" height="130.4414" id="Store" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="185" x="139.5" y="120.49"/><ellipse cx="154.5" cy="136.49" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M157.4731,142.1331 Q156.8921,142.4319 156.2529,142.5813 Q155.6138,142.7307 154.9082,142.7307 Q152.4014,142.7307 151.0815,141.0789 Q149.7617,139.427 149.7617,136.3059 Q149.7617,133.1765 151.0815,131.5247 Q152.4014,129.8728 154.9082,129.8728 Q155.6138,129.8728 156.2612,130.0222 Q156.9087,130.1716 157.4731,130.4705 L157.4731,133.1931 Q156.8423,132.6121 156.2488,132.3423 Q155.6553,132.0725 155.0244,132.0725 Q153.6797,132.0725 152.9949,133.1392 Q152.3101,134.2058 152.3101,136.3059 Q152.3101,138.3977 152.9949,139.4644 Q153.6797,140.531 155.0244,140.531 Q155.6553,140.531 156.2488,140.2612 Q156.8423,139.9915 157.4731,139.4104 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="153" x="168.5" y="141.781">Store Global (Zustand)</text><line style="stroke:#181818;stroke-width:0.5;" x1="140.5" x2="323.5" y1="152.49" y2="152.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="93" x="145.5" y="190.5134">Count, User...</text><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:1.0,2.0;" x1="140.5" x2="202" y1="168.7341" y2="168.7341"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="60" x="202" y="173.5252">Donn&#233;es</text><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:1.0,2.0;" x1="262" x2="323.5" y1="168.7341" y2="168.7341"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="45" x="145.5" y="227.49">login()</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="79" x="145.5" y="243.9783">increment()</text><line style="stroke:#181818;stroke-width:0.5;" x1="140.5" x2="206.5" y1="205.7107" y2="205.7107"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="51" x="206.5" y="210.5017">Actions</text><line style="stroke:#181818;stroke-width:0.5;" x1="257.5" x2="323.5" y1="205.7107" y2="205.7107"/></g><!--entity ScreenA--><g id="elem_ScreenA"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="126" x="7" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="106" x="17" y="30.5352">&#201;cran A (Home)</text></g><!--entity ScreenB--><g id="elem_ScreenB"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="128" x="168" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108" x="178" y="30.5352">&#201;cran B (Profile)</text></g><!--entity CompC--><g id="elem_CompC"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="176" x="331" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="156" x="341" y="30.5352">Composant C (Bouton)</text></g><g id="elem_GMN9"><path d="M359.5,165.4 L359.5,181.71 L325,185.71 L359.5,189.71 L359.5,206.0211 A0,0 0 0 0 359.5,206.0211 L636.5,206.0211 A0,0 0 0 0 636.5,206.0211 L636.5,175.4 L626.5,165.4 L359.5,165.4 A0,0 0 0 0 359.5,165.4 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M626.5,165.4 L626.5,175.4 L636.5,175.4 L626.5,165.4 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="151" x="365.5" y="182.9684">Source unique de v&#233;rit&#233;.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="256" x="365.5" y="198.2789">Plus besoin de passer des props partout.</text></g><!--link ScreenA to Store--><g id="link_ScreenA_Store"><path codeLine="18" d="M92.249,48.0058 C111.109,66.4558 133.3414,88.1938 161.6314,115.8738 " fill="none" id="ScreenA-Store" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="87.96,43.81,91.5963,52.963,91.5342,47.3065,97.1907,47.2443,87.96,43.81" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="165.92,120.07,162.2845,110.9167,162.3461,116.5732,156.6896,116.6349,165.92,120.07" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="78" x="132.73" y="87.0584">Lit / Modifie</text></g><!--link ScreenB to Store--><g id="link_ScreenB_Store"><path codeLine="19" d="M232,49.81 C232,68.26 232,86.39 232,114.07 " fill="none" id="ScreenB-Store" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="232,43.81,228,52.81,232,48.81,236,52.81,232,43.81" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="232,120.07,236,111.07,232,115.07,228,111.07,232,120.07" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="16" x="233" y="87.0584">Lit</text></g><!--link CompC to Store--><g id="link_CompC_Store"><path codeLine="20" d="M398.27,43.81 C376.5,62.26 345.5172,88.5107 312.8572,116.1907 " fill="none" id="CompC-to-Store" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="308.28,120.07,317.732,117.3025,312.0944,116.8373,312.5597,111.1996,308.28,120.07" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="100" x="359.51" y="87.0584">Modifie (Action)</text></g><!--SRC=[RLBBIiD05DtFLnooQGesxaM49e8k50gb6n7ADBsD0vEvSHugY1_Wf-GxycDE7jQApcAuZtFFtCEP6LPaQ_BO4-gkrT9KP6FYOAdqCTCn7DeEfPREaHDIQtxTrkfDcKg86JPUQUMaLsnwccJ09MWuM3XlG-c3ZQIDvSPIJSRZcetfsf5vMVQ3JWnJIDQUBU56yqvgf0_1nINsymJIOMoz2yIJPJyaMJQK2Wx6ds7Zo6PJQRlzfe_XKD5SAPFEXrYPSjmdvXz270KZwJvBAmsMI6-vfkdr22Qp_0UM8rrPFYZz2vcV8Wkk6tOoIY-GvXmycn7RDmeX9d9SBXPNayuBt2cFSzppNXqKJP3y3qGC53YjJYD8H_5p8GnxWbNLamSVZhXrTAWa1AEU0_NMlNIjLRvhiqUpqi5XHuxLO6hJMpz-ZDx7U4lheuxi2m00]--></g></svg></div></section></section><section class="chapter"><h2 id="tp-guid-application-de-films-avec-favoris" data-toc="tp-guid-application-de-films-avec-favoris">TP Guid&eacute; : Application de Films avec Favoris</h2><p id="z3x3uxz_111">Nous allons combiner <span class="control" id="z3x3uxz_117">Hooks</span> (pour charger les films) et <span class="control" id="z3x3uxz_118">Zustand</span> (pour g&eacute;rer les favoris globalement).</p><p id="z3x3uxz_112"><span class="control" id="z3x3uxz_119">Objectif :</span> Une liste de films. Un bouton &quot;C&oelig;ur&quot; sur chaque film. Quand on clique sur le c&oelig;ur, le nombre de favoris dans le header se met &agrave; jour, et l'&eacute;tat est partag&eacute;.</p><section class="chapter"><h3 id="tape-1-le-store-zustand" data-toc="tape-1-le-store-zustand">&Eacute;tape 1 : Le Store (Zustand)</h3><p id="z3x3uxz_120">Cr&eacute;ez <code class="code" id="z3x3uxz_123">store/favoritesStore.js</code>. Il doit contenir :</p><ul class="list _bullet" id="z3x3uxz_121"><li class="list__item" id="z3x3uxz_124"><p id="z3x3uxz_126">Un tableau <code class="code" id="z3x3uxz_127">ids</code> (liste des IDs favoris).</p></li><li class="list__item" id="z3x3uxz_125"><p id="z3x3uxz_128">Une action <code class="code" id="z3x3uxz_129">toggleFavorite(id)</code> qui ajoute l'ID s'il n'est pas l&agrave;, ou le retire s'il est l&agrave;.</p></li></ul><div class="code-block" data-lang="javascript">
+import {create} from 'zustand';
+
+export const useFavoritesStore = create((set) =&gt; ({
+    ids: [],
+    toggleFavorite: (id) =&gt; set((state) =&gt; {
+        if (state.ids.includes(id)) {
+            // On retire
+            return {ids: state.ids.filter(itemId =&gt; itemId !== id)};
+        } else {
+            // On ajoute
+            return {ids: [...state.ids, id]};
+        }
+    })
+}));
+</div></section><section class="chapter"><h3 id="tape-2-le-hook-de-donn-es" data-toc="tape-2-le-hook-de-donn-es">&Eacute;tape 2 : Le Hook de Donn&eacute;es</h3><p id="z3x3uxz_130">Cr&eacute;ez <code class="code" id="z3x3uxz_132">hooks/useMovies.js</code>. Il retourne une liste statique de films pour l'instant (ou fetch si vous voulez).</p><div class="code-block" data-lang="javascript">
+import {useState, useEffect} from 'react';
+
+export function useMovies() {
+    const [movies, setMovies] = useState([]);
+    // Simulation API
+    useEffect(() =&gt; {
+        setMovies([
+            {id: 1, title: 'Inception'},
+            {id: 2, title: 'Interstellar'},
+            {id: 3, title: 'Dunkirk'},
+        ]);
+    }, []);
+    return {movies};
+}
+</div></section><section class="chapter"><h3 id="tape-3-l-ui" data-toc="tape-3-l-ui">&Eacute;tape 3 : L'UI</h3><p id="z3x3uxz_133">Assemblez le tout dans <code class="code" id="z3x3uxz_135">App.js</code>.</p><ul class="list _bullet" id="z3x3uxz_134"><li class="list__item" id="z3x3uxz_136"><p id="z3x3uxz_139">Affichez le nombre de favoris tout en haut (<code class="code" id="z3x3uxz_140">ids.length</code>).</p></li><li class="list__item" id="z3x3uxz_137"><p id="z3x3uxz_141">Listez les films.</p></li><li class="list__item" id="z3x3uxz_138"><p id="z3x3uxz_142">Changez la couleur du bouton selon si l'ID est dans le store ou non.</p></li></ul></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-compl-te-du-tp" data-toc="correction-compl-te-du-tp">Correction Compl&egrave;te du TP</h3></div><div class="collapse__content"><div class="code-block" data-lang="javascript">
+import React from 'react';
+import {View, Text, Button, FlatList, StyleSheet, SafeAreaView} from 'react-native';
+import {create} from 'zustand';
+
+// 1. STORE ZUSTAND
+const useFavoritesStore = create((set) =&gt; ({
+    ids: [],
+    toggleFavorite: (id) =&gt; set((state) =&gt; {
+        const exists = state.ids.includes(id);
+        return {
+            ids: exists
+                ? state.ids.filter(x =&gt; x !== id)
+                : [...state.ids, id]
+        };
+    })
+}));
+
+// 2. DONNÉES (Simulées directement ici pour l'exemple)
+const MOVIES = [
+    {id: '1', title: 'Inception'},
+    {id: '2', title: 'The Matrix'},
+    {id: '3', title: 'Interstellar'},
+    {id: '4', title: 'Parasite'},
+];
+
+// 3. COMPOSANT LIGNE
+const MovieRow = ({item}) =&gt; {
+    // On récupère juste ce qu'il faut du store
+    const ids = useFavoritesStore(state =&gt; state.ids);
+    const toggle = useFavoritesStore(state =&gt; state.toggleFavorite);
+
+    const isFav = ids.includes(item.id);
+
+    return (
+        &lt;View style={styles.row}&gt;
+            &lt;Text style={styles.title}&gt;{item.title}&lt;/Text&gt;
+            &lt;Button
+                title={isFav ? &quot;❤️&quot; : &quot;🤍&quot;}
+                onPress={() =&gt; toggle(item.id)}
+                color={isFav ? &quot;red&quot; : &quot;gray&quot;}
+            /&gt;
+        &lt;/View&gt;
+    );
+};
+
+// 4. COMPOSANT PRINCIPAL
+export default function App() {
+    const count = useFavoritesStore(state =&gt; state.ids.length);
+
+    return (
+        &lt;SafeAreaView style={styles.container}&gt;
+            &lt;View style={styles.header}&gt;
+                &lt;Text style={styles.headerText}&gt;Mes Films&lt;/Text&gt;
+                &lt;Text style={styles.favCount}&gt;Favoris : {count}&lt;/Text&gt;
+            &lt;/View&gt;
+
+            &lt;FlatList
+                data={MOVIES}
+                keyExtractor={item =&gt; item.id}
+                renderItem={({item}) =&gt; &lt;MovieRow item={item}/&gt;}
+            /&gt;
+        &lt;/SafeAreaView&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {flex: 1, backgroundColor: '#fff'},
+    header: {
+        padding: 20,
+        backgroundColor: '#eee',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+    },
+    headerText: {fontSize: 24, fontWeight: 'bold'},
+    favCount: {fontSize: 18, fontWeight: 'bold', color: 'blue'},
+    row: {
+        padding: 20,
+        borderBottomWidth: 1,
+        borderColor: '#ccc',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+    },
+    title: {fontSize: 18}
+});
+</div></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><section class="chapter"><h3 id="qcm" data-toc="qcm">QCM</h3><p id="z3x3uxz_148"><span class="control" id="z3x3uxz_154">1. Pourquoi est-il d&eacute;conseill&eacute; de faire des appels <code class="code" id="z3x3uxz_155">fetch</code> directement dans le corps d'un composant ( sans <code class="code" id="z3x3uxz_156">useEffect</code>) ?</span></p><ol class="list _decimal" id="z3x3uxz_149" type="1"><li class="list__item" id="z3x3uxz_157"><p id="z3x3uxz_160">C'est interdit par JavaScript.</p></li><li class="list__item" id="z3x3uxz_158"><p id="z3x3uxz_161">Cela provoquerait une boucle infinie de requ&ecirc;tes (le composant se rend, lance la requ&ecirc;te, met &agrave; jour le state, se rend &agrave; nouveau...).</p></li><li class="list__item" id="z3x3uxz_159"><p id="z3x3uxz_162">Cela ralentit le t&eacute;l&eacute;phone uniquement sur Android.</p></li></ol><p id="z3x3uxz_150"><span class="control" id="z3x3uxz_163">2. Qu'est-ce que le &quot;Prop Drilling&quot; ?</span></p><ol class="list _decimal" id="z3x3uxz_151" type="1"><li class="list__item" id="z3x3uxz_164"><p id="z3x3uxz_167">Une technique pour percer l'&eacute;cran du t&eacute;l&eacute;phone.</p></li><li class="list__item" id="z3x3uxz_165"><p id="z3x3uxz_168">Le fait de passer des donn&eacute;es d'un parent &agrave; un enfant tr&egrave;s lointain en traversant plein de composants inutiles.</p></li><li class="list__item" id="z3x3uxz_166"><p id="z3x3uxz_169">Une m&eacute;thode pour optimiser les performances des props.</p></li></ol><p id="z3x3uxz_152"><span class="control" id="z3x3uxz_170">3. Avec Zustand, comment met-on &agrave; jour le store ?</span></p><ol class="list _decimal" id="z3x3uxz_153" type="1"><li class="list__item" id="z3x3uxz_171"><p id="z3x3uxz_174">En modifiant la variable directement (<code class="code" id="z3x3uxz_175">store.count = 2</code>).</p></li><li class="list__item" id="z3x3uxz_172"><p id="z3x3uxz_176">En utilisant la fonction <code class="code" id="z3x3uxz_177">set</code> fournie lors de la cr&eacute;ation du store.</p></li><li class="list__item" id="z3x3uxz_173"><p id="z3x3uxz_178">En envoyant un email au serveur.</p></li></ol></section><section class="chapter"><h3 id="questions-ouvertes" data-toc="questions-ouvertes">Questions Ouvertes</h3><p id="z3x3uxz_179"><span class="control" id="z3x3uxz_181">4. Citez les 3 &eacute;tats classiques qu'on doit g&eacute;rer lors d'un appel API.</span></p><p id="z3x3uxz_180"><span class="control" id="z3x3uxz_182">5. Dans quel cas choisiriez-vous d'utiliser un Store Global (Zustand) plut&ocirc;t qu'un simple <code class="code" id="z3x3uxz_183">useState</code> local ?</span></p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-auto-valuation" data-toc="correction-auto-valuation">Correction Auto-&eacute;valuation</h3></div><div class="collapse__content"><p id="z3x3uxz_184"><span class="control" id="z3x3uxz_189">R&eacute;ponses QCM :</span></p><ol class="list _decimal" id="z3x3uxz_185" type="1"><li class="list__item" id="z3x3uxz_190"><p id="z3x3uxz_193"><span class="control" id="z3x3uxz_194">2</span> (C'est l'erreur classique du d&eacute;butant : fetch dans le render = DDoS de son propre API).</p></li><li class="list__item" id="z3x3uxz_191"><p id="z3x3uxz_195"><span class="control" id="z3x3uxz_196">2</span> (C'est un probl&egrave;me de maintenabilit&eacute; du code).</p></li><li class="list__item" id="z3x3uxz_192"><p id="z3x3uxz_197"><span class="control" id="z3x3uxz_198">2</span> (La fonction <code class="code" id="z3x3uxz_199">set</code> garantit l'immutabilit&eacute; et notifie les composants des changements).</p></li></ol><p id="z3x3uxz_186"><span class="control" id="z3x3uxz_200">R&eacute;ponses Questions Ouvertes :</span></p><ol class="list _decimal" id="z3x3uxz_187" type="1" start="4"><li class="list__item" id="z3x3uxz_201"><p id="z3x3uxz_203"><span class="control" id="z3x3uxz_204">Loading</span> (Chargement), <span class="control" id="z3x3uxz_205">Error</span> (Erreur), <span class="control" id="z3x3uxz_206">Success/Data</span> (Donn&eacute;es re&ccedil;ues).</p></li><li class="list__item" id="z3x3uxz_202"><p id="z3x3uxz_207">On choisit un Store Global quand la donn&eacute;e doit &ecirc;tre partag&eacute;e entre des composants qui n'ont pas de lien de parent&eacute; direct (ex: Header et Page de d&eacute;tails) ou pour &eacute;viter de passer des props &agrave; travers trop de niveaux (ex: Th&egrave;me, Utilisateur connect&eacute;, Panier).</p></li></ol></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z3x3uxz_208">Vous savez maintenant structurer une application &quot;intelligente&quot;. Les Hooks g&egrave;rent la logique, le Store g&egrave;re la m&eacute;moire globale, et l'UI ne fait qu'afficher le r&eacute;sultat. C'est le secret des applications maintenables.</p><p id="z3x3uxz_209">Maintenant que nous avons des donn&eacute;es et de la navigation, il est temps d'exploiter les capacit&eacute;s uniques du t&eacute;l&eacute;phone. Rendez-vous au <span class="control" id="z3x3uxz_210">Module 9 : Le SDK Expo (Acc&egrave;s Hardware)</span> pour jouer avec le GPS et la Cam&eacute;ra !</p></section><div class="last-modified">14 décembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-07.html" class="navigation-links__prev">Module 7 : Deep Linking et URL Schemes</a><a href="module-09.html" class="navigation-links__next">Module 9 : Le SDK Expo (Acc&egrave;s Hardware)</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>
