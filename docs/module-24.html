@@ -1,0 +1,244 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-12-17T08:49:26.251427"><title>Module 24 : Notifications (Locales et Push) | react native avec Expo</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs Pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-la-tape-sur-l-paule","level":0,"title":"Introduction : La tape sur l\u0027épaule","anchor":"#introduction-la-tape-sur-l-paule"},{"id":"notions-abord-es","level":0,"title":"Notions Abordées","anchor":"#notions-abord-es"},{"id":"1-la-permission-le-s-same","level":0,"title":"1. La Permission : Le Sésame","anchor":"#1-la-permission-le-s-same"},{"id":"2-notifications-locales-sans-serveur","level":0,"title":"2. Notifications Locales (Sans Serveur)","anchor":"#2-notifications-locales-sans-serveur"},{"id":"3-notifications-push-avec-serveur","level":0,"title":"3. Notifications Push (Avec Serveur)","anchor":"#3-notifications-push-avec-serveur"},{"id":"4-interaction-et-redirection","level":0,"title":"4. Interaction et Redirection","anchor":"#4-interaction-et-redirection"},{"id":"tp-r-capitulatif-le-minuteur-pomodoro","level":0,"title":"TP Récapitulatif : Le Minuteur Pomodoro","anchor":"#tp-r-capitulatif-le-minuteur-pomodoro"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 24 : Notifications (Locales et Push) | react native avec Expo"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="react native avec Expo Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-24.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 24 : Notifications (Locales et Push) | react native avec Expo"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-24.html#webpage",
+    "url": "writerside-documentation/module-24.html",
+    "name": "Module 24 : Notifications (Locales et Push) | react native avec Expo",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "react native avec Expo Help"
+}</script><!-- End Schema.org --></head><body data-id="module-24" data-main-title="Module 24 : Notifications (Locales et Push)" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>react native avec Expo  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-24" id="module-24.md">Module 24 : Notifications (Locales et Push)</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs P&eacute;dagogiques</h2><p id="z3y4w6l_13">&Agrave; la fin de ce module, vous serez capables de :</p><ul class="list _bullet" id="z3y4w6l_14"><li class="list__item" id="z3y4w6l_15"><p id="z3y4w6l_20">Comprendre la diff&eacute;rence fondamentale entre une notification Locale et une notification Push.</p></li><li class="list__item" id="z3y4w6l_16"><p id="z3y4w6l_21">Obtenir les permissions n&eacute;cessaires aupr&egrave;s de l'utilisateur (iOS et Android).</p></li><li class="list__item" id="z3y4w6l_17"><p id="z3y4w6l_22">Planifier des notifications locales (Rappels, R&eacute;veils).</p></li><li class="list__item" id="z3y4w6l_18"><p id="z3y4w6l_23">G&eacute;rer les notifications Push avec le service unifi&eacute; d'Expo.</p></li><li class="list__item" id="z3y4w6l_19"><p id="z3y4w6l_24">R&eacute;agir au clic sur une notification pour rediriger l'utilisateur vers un &eacute;cran sp&eacute;cifique.</p></li></ul></section><section class="chapter"><h2 id="introduction-la-tape-sur-l-paule" data-toc="introduction-la-tape-sur-l-paule">Introduction : La tape sur l'&eacute;paule</h2><p id="z3y4w6l_25">Imaginez que vous avez cr&eacute;&eacute; la meilleure application du monde, mais personne ne l'ouvre. Pourquoi ? Parce que les utilisateurs oublient. Ils ont 50 autres applications install&eacute;es. La notification est le seul moyen pour votre application de sortir de sa bo&icirc;te et de venir taper sur l'&eacute;paule de l'utilisateur pour lui dire : &quot;Eh, j'ai quelque chose d'important pour toi&quot;.</p><p id="z3y4w6l_26">Cependant, c'est une arme &agrave; double tranchant. Trop de notifications, et l'utilisateur d&eacute;sinstalle l'application. Des notifications pertinentes augmentent la r&eacute;tention. Nous verrons deux types :</p><ol class="list _decimal" id="z3y4w6l_27" type="1"><li class="list__item" id="z3y4w6l_28"><p id="z3y4w6l_30"><span class="control" id="z3y4w6l_31">Locales :</span> G&eacute;n&eacute;r&eacute;es par le t&eacute;l&eacute;phone lui-m&ecirc;me (ex: &quot;Ton minuteur est fini&quot;). Pas besoin d'internet.</p></li><li class="list__item" id="z3y4w6l_29"><p id="z3y4w6l_32"><span class="control" id="z3y4w6l_33">Push :</span> Envoy&eacute;es par un serveur distant (ex: &quot;Nouveau message de Pierre&quot;). N&eacute;cessite internet.</p></li></ol></section><section class="chapter"><h2 id="notions-abord-es" data-toc="notions-abord-es">Notions Abord&eacute;es</h2><div class="table-wrapper"><table class="wide" id="z3y4w6l_34"><thead><tr class="ijRowHead" id="z3y4w6l_35"><th id="z3y4w6l_39"><p>Notion</p></th><th id="z3y4w6l_40"><p>Comp&eacute;tence Vis&eacute;e (REAC)</p></th></tr></thead><tbody><tr id="z3y4w6l_36"><td id="z3y4w6l_41"><p><code class="code" id="z3y4w6l_43">expo-notifications</code></p></td><td id="z3y4w6l_42"><p>D&eacute;velopper des interactions natives avanc&eacute;es.</p></td></tr><tr id="z3y4w6l_37"><td id="z3y4w6l_44"><p>Expo Push Token</p></td><td id="z3y4w6l_45"><p>Identifier un appareil de mani&egrave;re unique.</p></td></tr><tr id="z3y4w6l_38"><td id="z3y4w6l_46"><p>Listeners</p></td><td id="z3y4w6l_47"><p>G&eacute;rer les &eacute;v&eacute;nements asynchrones du cycle de vie.</p></td></tr></tbody></table></div></section><section class="chapter"><h2 id="1-la-permission-le-s-same" data-toc="1-la-permission-le-s-same">1. La Permission : Le S&eacute;same</h2><section class="chapter"><h3 id="l-histoire" data-toc="l-histoire">L'histoire</h3><p id="z3y4w6l_51">Sur Android (avant la version 13), les notifications &eacute;taient autoris&eacute;es par d&eacute;faut. Sur iOS, c'est l'inverse : c'est interdit par d&eacute;faut. Aujourd'hui, les deux plateformes exigent une demande explicite. Si vous ne demandez pas, rien ne s'affichera. Jamais.</p></section><section class="chapter"><h3 id="configuration" data-toc="configuration">Configuration</h3><p id="z3y4w6l_52"><code class="code" id="z3y4w6l_53">npx expo install expo-notifications</code></p></section><section class="chapter"><h3 id="le-code-de-demande" data-toc="le-code-de-demande">Le Code de demande</h3><p id="z3y4w6l_54">Il faut toujours v&eacute;rifier le statut actuel avant de demander.</p><div class="code-block" data-lang="tsx">
+import * as Notifications from 'expo-notifications';
+import { Alert, Platform } from 'react-native';
+
+async function requestPermissions() {
+  const { status: existingStatus } = await Notifications.getPermissionsAsync();
+  let finalStatus = existingStatus;
+
+  // Si pas déjà accordé, on demande
+  if (existingStatus !== 'granted') {
+    const { status } = await Notifications.requestPermissionsAsync();
+    finalStatus = status;
+  }
+
+  if (finalStatus !== 'granted') {
+    Alert.alert('Erreur', 'Pas de permission pour les notifications !');
+    return false;
+  }
+  return true;
+}
+</div></section></section><section class="chapter"><h2 id="2-notifications-locales-sans-serveur" data-toc="2-notifications-locales-sans-serveur">2. Notifications Locales (Sans Serveur)</h2><section class="chapter"><h3 id="l-histoire_3" data-toc="l-histoire_3">L'histoire</h3><p id="z3y4w6l_60">Vous faites une application de &quot;To-Do List&quot;. L'utilisateur met une t&acirc;che &quot;Sortir la pizza du four&quot; dans 20 minutes. Vous n'avez pas besoin d'un serveur complexe pour cela. Le t&eacute;l&eacute;phone sait compter le temps. Vous pouvez dire &agrave; l'OS : &quot;Dans 1200 secondes, affiche ce message&quot;. M&ecirc;me si l'application est tu&eacute;e ou le t&eacute;l&eacute;phone en mode avion, le message s'affichera.</p></section><section class="chapter"><h3 id="configuration-du-handler" data-toc="configuration-du-handler">Configuration du Handler</h3><p id="z3y4w6l_61">Par d&eacute;faut, si l'application est ouverte (au premier plan), la notification ne s'affiche pas visuellement. Il faut configurer le <code class="code" id="z3y4w6l_63">NotificationHandler</code> pour changer cela.</p><div class="code-block" data-lang="tsx">
+Notifications.setNotificationHandler({
+  handleNotification: async () =&gt; ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+  }),
+});
+</div></section><section class="chapter"><h3 id="planification" data-toc="planification">Planification</h3><div class="code-block" data-lang="tsx">
+import { Button } from 'react-native';
+
+export default function AlarmButton() {
+  const scheduleAlarm = async () =&gt; {
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: &quot;C'est l'heure !&quot;,
+        body: &quot;Votre pizza est prête 🍕&quot;,
+        sound: 'default',
+      },
+      trigger: {
+        seconds: 5, // S'affiche dans 5 secondes
+      },
+    });
+  };
+
+  return &lt;Button title=&quot;Lancer minuteur&quot; onPress={scheduleAlarm} /&gt;;
+}
+</div></section><section class="chapter"><h3 id="exercice-1-le-rappel-d-hydratation" data-toc="exercice-1-le-rappel-d-hydratation">Exercice 1 : Le Rappel d'Hydratation</h3><p id="z3y4w6l_65">Cr&eacute;ez un bouton &quot;Rappelle-moi de boire&quot;. Au clic :</p><ol class="list _decimal" id="z3y4w6l_66" type="1"><li class="list__item" id="z3y4w6l_68"><p id="z3y4w6l_71">Demandez la permission.</p></li><li class="list__item" id="z3y4w6l_69"><p id="z3y4w6l_72">Si accord&eacute;e, planifiez une notification locale qui se d&eacute;clenchera dans 10 secondes.</p></li><li class="list__item" id="z3y4w6l_70"><p id="z3y4w6l_73">Titre : &quot;Hydratation&quot;, Corps : &quot;Il est temps de boire un verre d'eau !&quot;.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React, { useEffect } from 'react';
+import { View, Button, StyleSheet, Alert } from 'react-native';
+import * as Notifications from 'expo-notifications';
+
+// Configuration pour voir la notif même si l'app est active
+Notifications.setNotificationHandler({
+  handleNotification: async () =&gt; ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+  }),
+});
+
+export default function WaterReminder() {
+  
+  const handleReminder = async () =&gt; {
+    // 1. Permissions
+    const { status } = await Notifications.requestPermissionsAsync();
+    if (status !== 'granted') {
+      Alert.alert(&quot;Permission refusée&quot;);
+      return;
+    }
+
+    // 2. Planification
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: &quot;Hydratation&quot;,
+        body: &quot;Il est temps de boire un verre d'eau !&quot;,
+      },
+      trigger: {
+        seconds: 10,
+      },
+    });
+    
+    Alert.alert(&quot;Rappel programmé dans 10s&quot;);
+  };
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Button title=&quot;Rappelle-moi de boire&quot; onPress={handleReminder} /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' }
+});
+</div></div></div></section></section></section><section class="chapter"><h2 id="3-notifications-push-avec-serveur" data-toc="3-notifications-push-avec-serveur">3. Notifications Push (Avec Serveur)</h2><section class="chapter"><h3 id="l-histoire_2" data-toc="l-histoire_2">L'histoire</h3><p id="z3y4w6l_79">Pour envoyer un message &agrave; un utilisateur pr&eacute;cis (ex: &quot;Pierre a aim&eacute; votre photo&quot;), votre serveur doit savoir &agrave; quel t&eacute;l&eacute;phone l'envoyer. Chaque t&eacute;l&eacute;phone poss&egrave;de une adresse unique appel&eacute;e <span class="control" id="z3y4w6l_80">Push Token</span>. Cependant, Apple (APNS) et Google (FCM) ont des syst&egrave;mes diff&eacute;rents. Expo simplifie cela avec un service interm&eacute;diaire. Votre serveur envoie le message &agrave; Expo, et Expo se d&eacute;brouille pour parler &agrave; Apple ou Google.</p></section><section class="chapter"><h3 id="diagramme-de-flux" data-toc="diagramme-de-flux">Diagramme de flux</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="396px" preserveAspectRatio="none" style="width:960px;height:396px;background:#FFFFFF;" version="1.1" viewBox="0 0 960 396" width="960px" zoomAndPan="magnify"><defs/><g><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="51" x2="51" y1="36.4883" y2="361.2832"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="339" x2="339" y1="36.4883" y2="361.2832"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="707" x2="707" y1="36.4883" y2="361.2832"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="889" x2="889" y1="36.4883" y2="361.2832"/><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="92" x="5" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="12" y="25.5352">App Mobile</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="92" x="5" y="360.2832"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="12" y="380.8184">App Mobile</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="138" x="270" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="124" x="277" y="25.5352">Expo Push Service</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="138" x="270" y="360.2832"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="124" x="277" y="380.8184">Expo Push Service</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="112" x="651" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="98" x="658" y="25.5352">Votre Backend</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="112" x="651" y="360.2832"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="98" x="658" y="380.8184">Votre Backend</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="118" x="830" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="104" x="837" y="25.5352">Apple / Google</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="118" x="830" y="360.2832"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="104" x="837" y="380.8184">Apple / Google</text><rect fill="#EEEEEE" height="3" style="stroke:#EEEEEE;stroke-width:1.0;" width="953" x="0" y="67.1436"/><line style="stroke:#000000;stroke-width:1.0;" x1="0" x2="953" y1="67.1436" y2="67.1436"/><line style="stroke:#000000;stroke-width:1.0;" x1="0" x2="953" y1="70.1436" y2="70.1436"/><rect fill="#EEEEEE" height="23.3105" style="stroke:#000000;stroke-width:2.0;" width="123" x="415" y="56.4883"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="105" x="421" y="73.0566">Enregistrement</text><polygon fill="#181818" points="327,107.1094,337,111.1094,327,115.1094,331,111.1094" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="51" x2="333" y1="111.1094" y2="111.1094"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="166" x="58" y="106.3672">getExpoPushTokenAsync()</text><polygon fill="#181818" points="62,136.4199,52,140.4199,62,144.4199,58,140.4199" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="56" x2="338" y1="140.4199" y2="140.4199"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="264" x="68" y="135.6777">Retourne "ExponentPushToken[123abc...]"</text><polygon fill="#181818" points="695,165.7305,705,169.7305,695,173.7305,699,169.7305" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="51" x2="701" y1="169.7305" y2="169.7305"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="229" x="58" y="164.9883">Sauvegarde Token (User ID + Token)</text><rect fill="#EEEEEE" height="3" style="stroke:#EEEEEE;stroke-width:1.0;" width="953" x="0" y="198.3857"/><line style="stroke:#000000;stroke-width:1.0;" x1="0" x2="953" y1="198.3857" y2="198.3857"/><line style="stroke:#000000;stroke-width:1.0;" x1="0" x2="953" y1="201.3857" y2="201.3857"/><rect fill="#EEEEEE" height="23.3105" style="stroke:#000000;stroke-width:2.0;" width="55" x="449" y="187.7305"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="37" x="455" y="204.2988">Envoi</text><line style="stroke:#181818;stroke-width:1.0;" x1="707" x2="749" y1="242.3516" y2="242.3516"/><line style="stroke:#181818;stroke-width:1.0;" x1="749" x2="749" y1="242.3516" y2="255.3516"/><line style="stroke:#181818;stroke-width:1.0;" x1="708" x2="749" y1="255.3516" y2="255.3516"/><polygon fill="#181818" points="718,251.3516,708,255.3516,718,259.3516,714,255.3516" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="168" x="714" y="237.6094">D&#233;cide d'envoyer une notif</text><polygon fill="#181818" points="350,280.6621,340,284.6621,350,288.6621,346,284.6621" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="344" x2="706" y1="284.6621" y2="284.6621"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="344" x="356" y="279.9199">POST /send (to: "ExponentPushToken...", body: "Salut")</text><polygon fill="#181818" points="877,309.9727,887,313.9727,877,317.9727,881,313.9727" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="339" x2="883" y1="313.9727" y2="313.9727"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="233" x="346" y="309.2305">Transf&#232;re au bon service (FCM/APNS)</text><polygon fill="#181818" points="62,339.2832,52,343.2832,62,347.2832,58,343.2832" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="56" x2="888" y1="343.2832" y2="343.2832"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="242" x="68" y="338.541">Affiche la notification sur le t&#233;l&#233;phone</text><!--SRC=[RP7FJi9048VlVOf9BvOe4FL6Kf8AQ3oWnA8Nus7PJil6kjli7o9l9C_H5tEsMmWctjgTRtxpxMp3j1LSD4nQYBEcWQNQY1fZO0ReDshEwullHi7AcItag7U21yoV_kNUbDK8Tun_eYmwnlEe_r8KNoECuK6fgfyugvKheYXDOI4rLi9GpXSIdAQHbnjEksamWGgj__8oQqLZChENF1b4NNb8dCSdy89MEIqnk4kAEdMyNz_SiWqVZKOVyJ4yQ59VpjmEAwOBX0w6vDLGuN4Eb-5Wq5lkbF1oVUDvnBmzS47znGKIjQSpHnvIML6UuVrrLi_v6iQ6rWM9LPD_TCapleADAlPKpLdjR7oyxJJiZMBMcabJjZ-qVUO8bc32Gq5oFrkEizLJFeW2V5fHLfQ2Rn5g5kG4PrRuJgU1tiUsXxezD5ko-GK0]--></g></svg></div></section><section class="chapter"><h3 id="r-cup-ration-du-token" data-toc="r-cup-ration-du-token">R&eacute;cup&eacute;ration du Token</h3><p id="z3y4w6l_82">C'est la pi&egrave;ce d'identit&eacute; de l'appareil.</p><div class="code-block" data-lang="tsx">
+import * as Device from 'expo-device';
+import * as Notifications from 'expo-notifications';
+import Constants from 'expo-constants';
+
+async function registerForPushNotificationsAsync() {
+  if (!Device.isDevice) {
+    console.log(&quot;Les Push Notifications ne marchent pas sur simulateur, il faut un vrai téléphone&quot;);
+    return;
+  }
+
+  // ... code de demande de permission vu plus haut ...
+
+  // Récupération du token
+  // Le projectId est nécessaire avec les nouvelles versions d'Expo
+  const projectId = Constants?.expoConfig?.extra?.eas?.projectId;
+  
+  const tokenData = await Notifications.getExpoPushTokenAsync({
+    projectId, 
+  });
+  
+  console.log(&quot;Mon Token est :&quot;, tokenData.data);
+  return tokenData.data;
+}
+</div></section><section class="chapter"><h3 id="outil-de-test" data-toc="outil-de-test">Outil de test</h3><p id="z3y4w6l_84">Une fois que vous avez le token (affich&eacute; dans la console), vous n'avez pas besoin de coder un backend tout de suite. Allez sur l'outil officiel : <span class="control" id="z3y4w6l_85">Expo Push Notification Tool</span> (sur le site web d'Expo). Collez votre token, &eacute;crivez un message, et cliquez sur &quot;Send&quot;. Votre t&eacute;l&eacute;phone devrait sonner.</p></section></section><section class="chapter"><h2 id="4-interaction-et-redirection" data-toc="4-interaction-et-redirection">4. Interaction et Redirection</h2><section class="chapter"><h3 id="l-histoire_1" data-toc="l-histoire_1">L'histoire</h3><p id="z3y4w6l_88">L'utilisateur clique sur la notification &quot;Nouveau message&quot;. Il s'attend &agrave; arriver directement sur la conversation, pas sur l'accueil. Il faut &eacute;couter l'&eacute;v&eacute;nement <code class="code" id="z3y4w6l_89">addNotificationResponseReceivedListener</code>.</p></section><section class="chapter"><h3 id="exemple-de-routing" data-toc="exemple-de-routing">Exemple de Routing</h3><div class="code-block" data-lang="tsx">
+useEffect(() =&gt; {
+  // Écouteur de clic
+  const subscription = Notifications.addNotificationResponseReceivedListener(response =&gt; {
+    const data = response.notification.request.content.data;
+    
+    // Si la notification contient { &quot;screen&quot;: &quot;Profile&quot; }
+    if (data.screen === 'Profile') {
+      navigation.navigate('Profile');
+    }
+  });
+
+  return () =&gt; subscription.remove();
+}, []);
+</div></section></section><section class="chapter"><h2 id="tp-r-capitulatif-le-minuteur-pomodoro" data-toc="tp-r-capitulatif-le-minuteur-pomodoro">TP R&eacute;capitulatif : Le Minuteur Pomodoro</h2><p id="z3y4w6l_91">Vous allez cr&eacute;er un minuteur de productivit&eacute; simple.</p><p id="z3y4w6l_92"><span class="control" id="z3y4w6l_97">Objectifs :</span></p><ol class="list _decimal" id="z3y4w6l_93" type="1"><li class="list__item" id="z3y4w6l_98"><p id="z3y4w6l_102">Un &eacute;cran avec un gros texte &quot;25:00&quot;.</p></li><li class="list__item" id="z3y4w6l_99"><p id="z3y4w6l_103">Un bouton &quot;Travailler&quot; qui lance un d&eacute;compte.</p></li><li class="list__item" id="z3y4w6l_100"><p id="z3y4w6l_104">Quand le temps est &eacute;coul&eacute; (simulez 10 secondes pour le test) :</p><ul class="list _bullet" id="z3y4w6l_105"><li class="list__item" id="z3y4w6l_106"><p id="z3y4w6l_108">Envoyer une notification locale &quot;Pause termin&eacute;e !&quot;.</p></li><li class="list__item" id="z3y4w6l_107"><p id="z3y4w6l_109">Jouer un son.</p></li></ul></li><li class="list__item" id="z3y4w6l_101"><p id="z3y4w6l_110">Si l'utilisateur clique sur la notification, l'application doit afficher une alerte ou naviguer vers un &eacute;cran &quot;Pause&quot;.</p></li></ol><p id="z3y4w6l_94"><span class="control" id="z3y4w6l_111">Conseils :</span></p><ul class="list _bullet" id="z3y4w6l_95"><li class="list__item" id="z3y4w6l_112"><p id="z3y4w6l_114">Utilisez <code class="code" id="z3y4w6l_115">scheduleNotificationAsync</code> pour la fin du timer.</p></li><li class="list__item" id="z3y4w6l_113"><p id="z3y4w6l_116">Utilisez <code class="code" id="z3y4w6l_117">addNotificationResponseReceivedListener</code> pour d&eacute;tecter le clic.</p></li></ul><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h3></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React, { useState, useEffect, useRef } from 'react';
+import { StyleSheet, Text, View, Button, Alert, Platform } from 'react-native';
+import * as Notifications from 'expo-notifications';
+
+// Configuration Handler
+Notifications.setNotificationHandler({
+  handleNotification: async () =&gt; ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+  }),
+});
+
+export default function PomodoroApp() {
+  const [timeLeft, setTimeLeft] = useState(10); // 10 secondes pour le test
+  const [isRunning, setIsRunning] = useState(false);
+  const notificationListener = useRef&lt;any&gt;();
+
+  // 1. Setup Listeners
+  useEffect(() =&gt; {
+    // Demande permission au montage
+    registerForPushNotificationsAsync();
+
+    // Écoute le clic sur la notif
+    notificationListener.current = Notifications.addNotificationResponseReceivedListener(response =&gt; {
+      // Logique de redirection ou d'action
+      const type = response.notification.request.content.data.type;
+      if (type === 'timer_end') {
+        Alert.alert(&quot;Bien joué !&quot;, &quot;Prenez 5 minutes de pause maintenant.&quot;);
+      }
+    });
+
+    return () =&gt; {
+      Notifications.removeNotificationSubscription(notificationListener.current);
+    };
+  }, []);
+
+  // 2. Logique du Timer
+  useEffect(() =&gt; {
+    let interval: NodeJS.Timeout;
+    if (isRunning &amp;&amp; timeLeft &gt; 0) {
+      interval = setInterval(() =&gt; {
+        setTimeLeft((prev) =&gt; prev - 1);
+      }, 1000);
+    } else if (timeLeft === 0 &amp;&amp; isRunning) {
+      // Temps écoulé
+      setIsRunning(false);
+      triggerAlarm();
+    }
+    return () =&gt; clearInterval(interval);
+  }, [isRunning, timeLeft]);
+
+  const startTimer = () =&gt; {
+    setTimeLeft(10); // Reset pour démo
+    setIsRunning(true);
+  };
+
+  const triggerAlarm = async () =&gt; {
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: &quot;Session terminée 🍅&quot;,
+        body: &quot;Bravo ! Il est temps de faire une pause.&quot;,
+        data: { type: 'timer_end' }, // Données cachées pour le listener
+      },
+      trigger: null, // null = immédiat
+    });
+  };
+
+  async function registerForPushNotificationsAsync() {
+    const { status } = await Notifications.requestPermissionsAsync();
+    if (status !== 'granted') {
+      alert('Permission refusée pour les notifications!');
+    }
+  }
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.title}&gt;Pomodoro&lt;/Text&gt;
+      &lt;Text style={styles.timer}&gt;{timeLeft} s&lt;/Text&gt;
+      
+      &lt;Button 
+        title={isRunning ? &quot;En cours...&quot; : &quot;Lancer Session&quot;} 
+        onPress={startTimer} 
+        disabled={isRunning}
+      /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  title: { fontSize: 32, fontWeight: 'bold', marginBottom: 20 },
+  timer: { fontSize: 64, marginBottom: 30, color: '#333' },
+});
+</div></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-auto-valuation" data-toc="correction-auto-valuation">Correction Auto-&eacute;valuation</h3></div><div class="collapse__content"><ol class="list _decimal" id="z3y4w6l_163" type="1"><li class="list__item" id="z3y4w6l_164"><p id="z3y4w6l_169"><span class="control" id="z3y4w6l_170">2. La locale est programm&eacute;e par le t&eacute;l&eacute;phone...</span>: C'est la distinction cl&eacute; d'architecture.</p></li><li class="list__item" id="z3y4w6l_165"><p id="z3y4w6l_171"><span class="control" id="z3y4w6l_172">2. Une adresse unique...</span>: C'est l'&eacute;quivalent d'une adresse postale pour le t&eacute;l&eacute;phone.</p></li><li class="list__item" id="z3y4w6l_166"><p id="z3y4w6l_173"><span class="control" id="z3y4w6l_174">2. Non, il faut configurer le <code class="code" id="z3y4w6l_175">NotificationHandler</code>...</span>: Par d&eacute;faut, l'OS consid&egrave;re que si l'utilisateur est d&eacute;j&agrave; sur l'app, il n'a pas besoin d'&ecirc;tre notifi&eacute;.</p></li><li class="list__item" id="z3y4w6l_167"><p id="z3y4w6l_176"><span class="control" id="z3y4w6l_177">3. Dans l'objet <code class="code" id="z3y4w6l_178">data</code>...</span>: Cet objet JSON est transmis au listener lors du clic.</p></li><li class="list__item" id="z3y4w6l_168"><p id="z3y4w6l_179"><span class="control" id="z3y4w6l_180">R&eacute;ponse ouverte :</span> Les simulateurs iOS ne peuvent pas se connecter aux serveurs APNS (Apple Push Notification Service). Apple restreint cette fonctionnalit&eacute; aux appareils physiques. (Note : Xcode 14+ permet une simulation limit&eacute;e, mais le test sur appareil r&eacute;el reste la norme).</p></li></ol></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z3y4w6l_181">Vous savez maintenant capter l'attention de l'utilisateur, qu'il soit dans votre application ou non. Les notifications sont un outil puissant pour :</p><ul class="list _bullet" id="z3y4w6l_182"><li class="list__item" id="z3y4w6l_185"><p id="z3y4w6l_188">Les rappels (Locales).</p></li><li class="list__item" id="z3y4w6l_186"><p id="z3y4w6l_189">L'engagement social et les alertes (Push).</p></li><li class="list__item" id="z3y4w6l_187"><p id="z3y4w6l_190">La navigation profonde (Deep Linking via le clic).</p></li></ul><p id="z3y4w6l_183">Utilisez ce pouvoir avec sagesse : un utilisateur spamm&eacute; est un utilisateur perdu.</p></section><div class="last-modified">17 décembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-22.html" class="navigation-links__prev">Module 23 : Cartographie Interactive et G&eacute;olocalisation</a><a href="module-25.html" class="navigation-links__next">Module 25 : D&eacute;ploiement et CI/CD avec EAS</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

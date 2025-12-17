@@ -1,0 +1,268 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-12-17T08:49:26.144166"><title>Module 23 : Cartographie Interactive et G&eacute;olocalisation | react native avec Expo</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs Pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-ne-perdez-pas-le-nord","level":0,"title":"Introduction : Ne perdez pas le Nord","anchor":"#introduction-ne-perdez-pas-le-nord"},{"id":"notions-abord-es","level":0,"title":"Notions Abordées","anchor":"#notions-abord-es"},{"id":"1-le-standard-react-native-maps","level":0,"title":"1. Le Standard : react-native-maps","anchor":"#1-le-standard-react-native-maps"},{"id":"2-contr-ler-la-cam-ra-r-gion-et-delta","level":0,"title":"2. Contrôler la Caméra (Région et Delta)","anchor":"#2-contr-ler-la-cam-ra-r-gion-et-delta"},{"id":"3-g-olocalisation-avec-expo-location","level":0,"title":"3. Géolocalisation avec expo-location","anchor":"#3-g-olocalisation-avec-expo-location"},{"id":"4-marqueurs-et-personnalisation","level":0,"title":"4. Marqueurs et Personnalisation","anchor":"#4-marqueurs-et-personnalisation"},{"id":"tp-r-capitulatif-cin-map","level":0,"title":"TP Récapitulatif : CinéMap","anchor":"#tp-r-capitulatif-cin-map"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"suggestions-de-projets","level":0,"title":"Suggestions de Projets","anchor":"#suggestions-de-projets"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 23 : Cartographie Interactive et G&eacute;olocalisation | react native avec Expo"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="react native avec Expo Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-22.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 23 : Cartographie Interactive et G&eacute;olocalisation | react native avec Expo"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-22.html#webpage",
+    "url": "writerside-documentation/module-22.html",
+    "name": "Module 23 : Cartographie Interactive et G&eacute;olocalisation | react native avec Expo",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "react native avec Expo Help"
+}</script><!-- End Schema.org --></head><body data-id="module-22" data-main-title="Module 23 : Cartographie Interactive et Géolocalisation" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>react native avec Expo  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-22" id="module-22.md">Module 23 : Cartographie Interactive et Géolocalisation</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs P&eacute;dagogiques</h2><p id="z3y3m7j_14">&Agrave; la fin de ce module, vous serez capables de :</p><ul class="list _bullet" id="z3y3m7j_15"><li class="list__item" id="z3y3m7j_16"><p id="z3y3m7j_20">Int&eacute;grer des cartes natives (Google Maps sur Android, Apple Maps sur iOS) avec <code class="code" id="z3y3m7j_21">react-native-maps</code>.</p></li><li class="list__item" id="z3y3m7j_17"><p id="z3y3m7j_22">Configurer correctement les cl&eacute;s d'API Google (le point critique).</p></li><li class="list__item" id="z3y3m7j_18"><p id="z3y3m7j_23">G&eacute;olocaliser l'utilisateur et suivre ses d&eacute;placements avec <code class="code" id="z3y3m7j_24">expo-location</code>.</p></li><li class="list__item" id="z3y3m7j_19"><p id="z3y3m7j_25">Placer des marqueurs personnalis&eacute;s et dessiner sur la carte.</p></li></ul></section><section class="chapter"><h2 id="introduction-ne-perdez-pas-le-nord" data-toc="introduction-ne-perdez-pas-le-nord">Introduction : Ne perdez pas le Nord</h2><p id="z3y3m7j_26">Imaginez que vous deviez guider un touriste dans votre ville. Option A : Vous lui donnez une photo statique d'un plan papier. Il ne peut pas zoomer, il ne sait pas o&ugrave; il est, et le plan ne se met pas &agrave; jour. Option B : Vous lui donnez un GPS moderne. Il voit sa position (le point bleu), il peut rechercher des restaurants et voir le trafic.</p><p id="z3y3m7j_27">Dans le d&eacute;veloppement mobile, afficher une image de carte ne suffit pas. Les utilisateurs s'attendent &agrave; l' interactivit&eacute; : pincer pour zoomer, pivoter, cliquer sur des points d'int&eacute;r&ecirc;t. Cependant, contrairement au web o&ugrave; une simple <code class="code" id="z3y3m7j_28">&lt;iframe&gt;</code> suffit, sur mobile, nous utilisons les composants natifs ultra-performants du t&eacute;l&eacute;phone. Cela demande une configuration rigoureuse, notamment pour les cl&eacute;s de s&eacute;curit&eacute;.</p></section><section class="chapter"><h2 id="notions-abord-es" data-toc="notions-abord-es">Notions Abord&eacute;es</h2><div class="table-wrapper"><table class="wide" id="z3y3m7j_29"><thead><tr class="ijRowHead" id="z3y3m7j_30"><th id="z3y3m7j_35"><p>Notion</p></th><th id="z3y3m7j_36"><p>Comp&eacute;tence Vis&eacute;e (REAC)</p></th></tr></thead><tbody><tr id="z3y3m7j_31"><td id="z3y3m7j_37"><p><code class="code" id="z3y3m7j_39">react-native-maps</code></p></td><td id="z3y3m7j_38"><p>Int&eacute;grer des services de cartographie.</p></td></tr><tr id="z3y3m7j_32"><td id="z3y3m7j_40"><p>API Keys (Google Cloud)</p></td><td id="z3y3m7j_41"><p>Configurer l'environnement technique et s&eacute;curiser les acc&egrave;s.</p></td></tr><tr id="z3y3m7j_33"><td id="z3y3m7j_42"><p><code class="code" id="z3y3m7j_44">Region</code> &amp; <code class="code" id="z3y3m7j_45">Delta</code></p></td><td id="z3y3m7j_43"><p>Ma&icirc;triser l'affichage et l'&eacute;chelle des donn&eacute;es g&eacute;ographiques.</p></td></tr><tr id="z3y3m7j_34"><td id="z3y3m7j_46"><p><code class="code" id="z3y3m7j_48">expo-location</code></p></td><td id="z3y3m7j_47"><p>Exploiter les capteurs du terminal mobile.</p></td></tr></tbody></table></div></section><section class="chapter"><h2 id="1-le-standard-react-native-maps" data-toc="1-le-standard-react-native-maps">1. Le Standard : react-native-maps</h2><section class="chapter"><h3 id="l-histoire" data-toc="l-histoire">L'histoire</h3><p id="z3y3m7j_53">React Native ne poss&egrave;de pas de composant &quot;Carte&quot; par d&eacute;faut. La communaut&eacute; a cr&eacute;&eacute; <code class="code" id="z3y3m7j_55">react-native-maps</code> qui est devenu le standard officiel, support&eacute; par Expo. Sous le capot, ce composant est un cam&eacute;l&eacute;on :</p><ul class="list _bullet" id="z3y3m7j_54"><li class="list__item" id="z3y3m7j_56"><p id="z3y3m7j_58">Sur <span class="control" id="z3y3m7j_59">iOS</span>, il utilise <span class="control" id="z3y3m7j_60">Apple Maps</span> (MapKit) par d&eacute;faut.</p></li><li class="list__item" id="z3y3m7j_57"><p id="z3y3m7j_61">Sur <span class="control" id="z3y3m7j_62">Android</span>, il utilise <span class="control" id="z3y3m7j_63">Google Maps</span>.</p></li></ul></section><section class="chapter"><h3 id="configuration-critique-attention" data-toc="configuration-critique-attention">Configuration Critique (Attention !)</h3><p id="z3y3m7j_64">C'est ici que 80% des &eacute;tudiants bloquent. Sur Android, Google Maps ne s'affiche pas sans une cl&eacute; API valide. Si la cl&eacute; est mauvaise, l'application plante ou affiche une carte vide (grise/beige) avec le logo Google.</p><p id="z3y3m7j_65"><span class="control" id="z3y3m7j_69">Les &eacute;tapes cl&eacute;s :</span></p><ol class="list _decimal" id="z3y3m7j_66" type="1"><li class="list__item" id="z3y3m7j_70"><p id="z3y3m7j_74">Aller sur Google Cloud Console.</p></li><li class="list__item" id="z3y3m7j_71"><p id="z3y3m7j_75">Cr&eacute;er un projet et activer le <span class="control" id="z3y3m7j_76">&quot;Maps SDK for Android&quot;</span>.</p></li><li class="list__item" id="z3y3m7j_72"><p id="z3y3m7j_77">Cr&eacute;er une <span class="control" id="z3y3m7j_78">API Key</span>.</p></li><li class="list__item" id="z3y3m7j_73"><p id="z3y3m7j_79">L'ajouter dans <code class="code" id="z3y3m7j_80">app.json</code>.</p></li></ol><div class="code-block" data-lang="json">
+{
+  &quot;expo&quot;: {
+    &quot;android&quot;: {
+      &quot;config&quot;: {
+        &quot;googleMaps&quot;: {
+          &quot;apiKey&quot;: &quot;VOTRE_CLE_API_GOOGLE_CLOUD&quot;
+        }
+      }
+    }
+  }
+}
+</div><aside class="prompt" data-type="warning" data-title="" id="z3y3m7j_68"><p>Cette configuration n&eacute;cessite un nouveau build de d&eacute;veloppement (Prebuild) pour &ecirc;tre prise en compte sur Android. Un simple rechargement JS ne suffit pas car on touche aux fichiers natifs (AndroidManifest.xml).</p></aside></section><section class="chapter"><h3 id="diagramme-d-architecture" data-toc="diagramme-d-architecture">Diagramme d'Architecture</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="403px" preserveAspectRatio="none" style="width:444px;height:403px;background:#FFFFFF;" version="1.1" viewBox="0 0 444 403" width="444px" zoomAndPan="magnify"><defs/><g><!--cluster React Native Code--><g id="cluster_React Native Code"><path d="M129.5,6 L261.5,6 A3.75,3.75 0 0 1 264,8.5 L271,28.4883 L271.5,28.4883 A2.5,2.5 0 0 1 274,30.9883 L274,100.98 A2.5,2.5 0 0 1 271.5,103.48 L129.5,103.48 A2.5,2.5 0 0 1 127,100.98 L127,8.5 A2.5,2.5 0 0 1 129.5,6 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="127" x2="271" y1="28.4883" y2="28.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="131" x="131" y="21.5352">React Native Code</text></g><!--cluster Native Layer--><g id="cluster_Native Layer"><path d="M11.5,152.48 L101.5,152.48 A3.75,3.75 0 0 1 104,154.98 L111,174.9683 L355.5,174.9683 A2.5,2.5 0 0 1 358,177.4683 L358,247.47 A2.5,2.5 0 0 1 355.5,249.97 L11.5,249.97 A2.5,2.5 0 0 1 9,247.47 L9,154.98 A2.5,2.5 0 0 1 11.5,152.48 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="9" x2="111" y1="174.9683" y2="174.9683"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="89" x="13" y="168.0152">Native Layer</text></g><!--cluster Providers--><g id="cluster_Providers"><path d="M8.5,298.97 L77.5,298.97 A3.75,3.75 0 0 1 80,301.47 L87,321.4583 L360.5,321.4583 A2.5,2.5 0 0 1 363,323.9583 L363,393.96 A2.5,2.5 0 0 1 360.5,396.46 L8.5,396.46 A2.5,2.5 0 0 1 6,393.96 L6,301.47 A2.5,2.5 0 0 1 8.5,298.97 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="6" x2="87" y1="321.4583" y2="321.4583"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="68" x="10" y="314.5052">Providers</text></g><!--entity MapView--><g id="elem_MapView"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="101" x="149.5" y="41"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="230.5" y="46"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="228.5" y="48"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="228.5" y="52"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="61" x="164.5" y="74.5352">MapView</text></g><!--entity Wrapper Android--><g id="elem_Wrapper Android"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="158" x="25" y="187.48"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="163" y="192.48"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="161" y="194.48"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="161" y="198.48"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="118" x="40" y="221.0152">Wrapper Android</text></g><!--entity Wrapper iOS--><g id="elem_Wrapper iOS"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="125" x="217.5" y="187.48"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="322.5" y="192.48"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="320.5" y="194.48"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="320.5" y="198.48"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="85" x="232.5" y="221.0152">Wrapper iOS</text></g><!--entity Google Maps SDK--><g id="elem_Google Maps SDK"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="160" x="22" y="333.97"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="162" y="338.97"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="160" y="340.97"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="160" y="344.97"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="120" x="37" y="367.5052">Google Maps SDK</text></g><!--entity Apple MapKit--><g id="elem_Apple MapKit"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="131" x="216.5" y="333.97"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="327.5" y="338.97"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="325.5" y="340.97"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="325.5" y="344.97"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="91" x="231.5" y="367.5052">Apple MapKit</text></g><!--link MapView to Wrapper Android--><g id="link_MapView_Wrapper Android"><path d="M179.79,87.76 C171.68,97.25 162.5,108.6 155,119.48 C139.78,141.56 127.764,163.1846 118.074,181.8546 " fill="none" id="MapView-to-Wrapper Android" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="115.31,187.18,123.0063,181.0345,117.6133,182.7421,115.9057,177.3492,115.31,187.18" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="65" x="156" y="133.0484">Si Android</text></g><!--link MapView to Wrapper iOS--><g id="link_MapView_Wrapper iOS"><path d="M212.5,87.82 C227.53,114.96 249.6934,154.991 264.6834,182.061 " fill="none" id="MapView-to-Wrapper iOS" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="267.59,187.31,266.7294,177.4988,265.1678,182.9359,259.7308,181.3743,267.59,187.31" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="36" x="238.6" y="133.0484">Si iOS</text></g><!--link Wrapper Android to Google Maps SDK--><g id="link_Wrapper Android_Google Maps SDK"><path d="M103.69,234.3 C103.31,261.45 102.7742,300.7206 102.3942,327.8006 " fill="none" id="Wrapper Android-to-Google Maps SDK" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="102.31,333.8,106.4359,324.857,102.3802,328.8005,98.4367,324.7448,102.31,333.8" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="102" x="104.24" y="279.5384">Requiert API Key</text></g><!--link Wrapper iOS to Apple MapKit--><g id="link_Wrapper iOS_Apple MapKit"><path d="M280.31,234.3 C280.69,261.45 281.2258,300.7206 281.6058,327.8006 " fill="none" id="Wrapper iOS-to-Apple MapKit" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="281.69,333.8,285.5633,324.7448,281.6198,328.8005,277.5641,324.857,281.69,333.8" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="155" x="281.94" y="279.5384">Natif (Pas de cl&#233; requise)</text></g><!--SRC=[TP1D2i8m48NtESN3bIvw0HT2KH2fFyM2BiH5Q4O95XEJg8Xu8C_XnKpJAbPnbmpVz-OnckSxlYMqviHpXobtyaJeAq4jN1cmcd2za7HUinjZ-WNNs9XVoDJSqd2joI3U2wEaM7_Ev2nh-gbH9od8s5eUAhKj27wNHJP8WXnhNOqIwOBzhe8ewlqkH1UPVFt-mMMJ2lGl7_aJ4kZlEjwOq-4eoJZ4wGW9NLWpCcYDnjufhxH1E-KMWf0NZpjC6MEfymG0]--></g></svg></div></section><section class="chapter"><h3 id="exemple-de-code-simple" data-toc="exemple-de-code-simple">Exemple de Code Simple</h3><div class="code-block" data-lang="tsx">
+import React from 'react';
+import MapView from 'react-native-maps';
+import {StyleSheet, View} from 'react-native';
+
+export default function BasicMap() {
+    return (
+        &lt;View style={styles.container}&gt;
+            &lt;MapView style={styles.map}/&gt;
+        &lt;/View&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {flex: 1},
+    map: {width: '100%', height: '100%'},
+});
+</div></section></section><section class="chapter"><h2 id="2-contr-ler-la-cam-ra-r-gion-et-delta" data-toc="2-contr-ler-la-cam-ra-r-gion-et-delta">2. Contr&ocirc;ler la Cam&eacute;ra (R&eacute;gion et Delta)</h2><section class="chapter"><h3 id="l-histoire_3" data-toc="l-histoire_3">L'histoire</h3><p id="z3y3m7j_86">Afficher la carte du monde, c'est bien. Afficher la rue de l'utilisateur, c'est mieux. Pour cadrer la carte, on d&eacute;finit une <code class="code" id="z3y3m7j_88">Region</code>. Une r&eacute;gion est compos&eacute;e de :</p><ul class="list _bullet" id="z3y3m7j_87"><li class="list__item" id="z3y3m7j_89"><p id="z3y3m7j_91"><code class="code" id="z3y3m7j_92">latitude</code>/<code class="code" id="z3y3m7j_93">longitude</code>: Le centre de la carte.</p></li><li class="list__item" id="z3y3m7j_90"><p id="z3y3m7j_94"><code class="code" id="z3y3m7j_95">latitudeDelta</code>/<code class="code" id="z3y3m7j_96">longitudeDelta</code>: Le niveau de zoom. Plus le delta est petit, plus on est zoom&eacute; (on voit une petite portion de latitude).</p></li></ul></section><section class="chapter"><h3 id="analogie-du-delta" data-toc="analogie-du-delta">Analogie du Delta</h3><p id="z3y3m7j_97">Imaginez que vous tenez un cadre photo devant une carte murale.</p><ul class="list _bullet" id="z3y3m7j_98"><li class="list__item" id="z3y3m7j_99"><p id="z3y3m7j_101">Si vous plaquez le cadre contre la carte (Delta petit), vous ne voyez que Paris.</p></li><li class="list__item" id="z3y3m7j_100"><p id="z3y3m7j_102">Si vous reculez de 2 m&egrave;tres (Delta grand), vous voyez toute la France dans le cadre.</p></li></ul></section><section class="chapter"><h3 id="exercice-1-centrer-sur-la-tour-eiffel" data-toc="exercice-1-centrer-sur-la-tour-eiffel">Exercice 1 : Centrer sur la Tour Eiffel</h3><p id="z3y3m7j_103">Affichez une carte centr&eacute;e sur la Tour Eiffel (Lat: 48.8584, Long: 2.2945). Le zoom doit &ecirc;tre assez proche pour voir le Champ de Mars (Delta environ 0.01).</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React from 'react';
+import MapView from 'react-native-maps';
+import {StyleSheet, View} from 'react-native';
+
+export default function EiffelTowerMap() {
+    return (
+        &lt;View style={styles.container}&gt;
+            &lt;MapView
+                style={styles.map}
+                initialRegion={{
+                    latitude: 48.8584,
+                    longitude: 2.2945,
+                    latitudeDelta: 0.01, // Zoom vertical
+                    longitudeDelta: 0.01, // Zoom horizontal
+                }}
+            /&gt;
+        &lt;/View&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {flex: 1},
+    map: {width: '100%', height: '100%'},
+});
+</div></div></div></section></section></section><section class="chapter"><h2 id="3-g-olocalisation-avec-expo-location" data-toc="3-g-olocalisation-avec-expo-location">3. G&eacute;olocalisation avec expo-location</h2><section class="chapter"><h3 id="l-histoire_2" data-toc="l-histoire_2">L'histoire</h3><p id="z3y3m7j_108">Pour centrer la carte sur l'utilisateur, il faut d'abord savoir o&ugrave; il est. Cela implique des donn&eacute;es priv&eacute;es, donc : * <span class="emphasis" id="z3y3m7j_109">Permissions</span>*. Le module <code class="code" id="z3y3m7j_110">expo-location</code> permet de demander l'acc&egrave;s et de r&eacute;cup&eacute;rer les coordonn&eacute;es GPS.</p></section><section class="chapter"><h3 id="exemple-de-suivi-tracking" data-toc="exemple-de-suivi-tracking">Exemple de suivi (Tracking)</h3><div class="code-block" data-lang="tsx">
+import React, {useEffect, useState} from 'react';
+import {Text, View} from 'react-native';
+import * as Location from 'expo-location';
+
+export default function GpsTracker() {
+    const [location, setLocation] = useState&lt;Location.LocationObject | null&gt;(null);
+    const [errorMsg, setErrorMsg] = useState&lt;string | null&gt;(null);
+
+    useEffect(() =&gt; {
+        (async () =&gt; {
+            // 1. Demander la permission
+            let {status} = await Location.requestForegroundPermissionsAsync();
+            if (status !== 'granted') {
+                setErrorMsg('Permission refusée');
+                return;
+            }
+
+            // 2. Récupérer la position actuelle
+            let location = await Location.getCurrentPositionAsync({});
+            setLocation(location);
+        })();
+    }, []);
+
+    if (errorMsg) return &lt;Text&gt;{errorMsg}&lt;/Text&gt;;
+
+    return (
+        &lt;View&gt;
+            &lt;Text&gt;Latitude: {location?.coords.latitude}&lt;/Text&gt;
+            &lt;Text&gt;Longitude: {location?.coords.longitude}&lt;/Text&gt;
+        &lt;/View&gt;
+    );
+}
+</div></section></section><section class="chapter"><h2 id="4-marqueurs-et-personnalisation" data-toc="4-marqueurs-et-personnalisation">4. Marqueurs et Personnalisation</h2><section class="chapter"><h3 id="l-histoire_1" data-toc="l-histoire_1">L'histoire</h3><p id="z3y3m7j_115">Les &eacute;pingles rouges par d&eacute;faut (Markers) sont ennuyeuses et ne donnent pas d'information contextuelle. Si vous faites une app pour trouver des bornes de recharge &eacute;lectrique, vous voulez une ic&ocirc;ne d'&eacute;clair, pas une &eacute;pingle rouge. <code class="code" id="z3y3m7j_116">react-native-maps</code> permet d'utiliser n'importe quel composant React comme marqueur.</p></section><section class="chapter"><h3 id="structure-du-marqueur" data-toc="structure-du-marqueur">Structure du Marqueur</h3><ul class="list _bullet" id="z3y3m7j_117"><li class="list__item" id="z3y3m7j_118"><p id="z3y3m7j_120"><code class="code" id="z3y3m7j_121">&lt;Marker&gt;</code>: Le point sur la carte.</p></li><li class="list__item" id="z3y3m7j_119"><p id="z3y3m7j_122"><code class="code" id="z3y3m7j_123">&lt;Callout&gt;</code>: La bulle d'information qui s'ouvre au clic (natif iOS/Android).</p></li></ul></section><section class="chapter"><h3 id="exemple-concret" data-toc="exemple-concret">Exemple Concret</h3><div class="code-block" data-lang="tsx">
+&lt;MapView region={...}&gt;
+    &lt;Marker
+        coordinate={{latitude: 48.8584, longitude: 2.2945}}
+        title=&quot;Tour Eiffel&quot;
+        description=&quot;Le symbole de Paris&quot;
+    &gt;
+        {/* Contenu visuel personnalisé du marqueur */}
+        &lt;View style={{backgroundColor: 'blue', padding: 5, borderRadius: 5}}&gt;
+            &lt;Text style={{color: 'white'}}&gt;🗼&lt;/Text&gt;
+        &lt;/View&gt;
+
+        {/* Bulle d'info personnalisée (optionnel) */}
+        &lt;Callout&gt;
+            &lt;View style={{width: 100}}&gt;
+                &lt;Text style={{fontWeight: 'bold'}}&gt;Info&lt;/Text&gt;
+                &lt;Text&gt;Il y a du monde aujourd'hui.&lt;/Text&gt;
+            &lt;/View&gt;
+        &lt;/Callout&gt;
+    &lt;/Marker&gt;
+&lt;/MapView&gt;
+</div></section></section><section class="chapter"><h2 id="tp-r-capitulatif-cin-map" data-toc="tp-r-capitulatif-cin-map">TP R&eacute;capitulatif : Cin&eacute;Map</h2><p id="z3y3m7j_125">Vous allez cr&eacute;er une application pour trouver les cin&eacute;mas autour de soi.</p><p id="z3y3m7j_126"><span class="control" id="z3y3m7j_132">Donn&eacute;es simul&eacute;es :</span></p><div class="code-block" data-lang="ts">
+const CINEMAS = [
+    {id: 1, name: &quot;Le Grand Rex&quot;, lat: 48.870, lon: 2.348},
+    {id: 2, name: &quot;UGC Les Halles&quot;, lat: 48.862, lon: 2.346},
+    {id: 3, name: &quot;MK2 Bibliothèque&quot;, lat: 48.833, lon: 2.378},
+];
+</div><p id="z3y3m7j_128"><span class="control" id="z3y3m7j_133">Objectifs :</span></p><ol class="list _decimal" id="z3y3m7j_129" type="1"><li class="list__item" id="z3y3m7j_134"><p id="z3y3m7j_139">Demander la permission de localisation au lancement.</p></li><li class="list__item" id="z3y3m7j_135"><p id="z3y3m7j_140">Afficher la carte centr&eacute;e sur l'utilisateur (ou Paris par d&eacute;faut si refus).</p></li><li class="list__item" id="z3y3m7j_136"><p id="z3y3m7j_141">Afficher un Marqueur pour chaque cin&eacute;ma.</p><ul class="list _bullet" id="z3y3m7j_142"><li class="list__item" id="z3y3m7j_143"><p id="z3y3m7j_144">Le marqueur doit &ecirc;tre un carr&eacute; violet.</p></li></ul></li><li class="list__item" id="z3y3m7j_137"><p id="z3y3m7j_145">Au clic sur un marqueur, afficher le nom du cin&eacute;ma dans une bulle (<code class="code" id="z3y3m7j_146">Callout</code>).</p></li><li class="list__item" id="z3y3m7j_138"><p id="z3y3m7j_147">Ajouter un bouton flottant (FAB) &quot;Me localiser&quot; qui recentre la carte sur la position GPS de l'utilisateur.</p></li></ol><aside class="prompt" data-type="note" data-title="" id="z3y3m7j_130"><p>Pour recentrer la carte par programmation, vous aurez besoin d'une `ref` vers le MapView et de la m&eacute;thode `animateToRegion`.</p></aside><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h3></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React, {useEffect, useState, useRef} from 'react';
+import {StyleSheet, View, Text, TouchableOpacity, Alert} from 'react-native';
+import MapView, {Marker, Callout, Region} from 'react-native-maps';
+import * as Location from 'expo-location';
+
+// Données
+const CINEMAS = [
+    {id: 1, name: &quot;Le Grand Rex&quot;, lat: 48.870, lon: 2.348},
+    {id: 2, name: &quot;UGC Les Halles&quot;, lat: 48.862, lon: 2.346},
+    {id: 3, name: &quot;MK2 Bibliothèque&quot;, lat: 48.833, lon: 2.378},
+];
+
+const PARIS_REGION = {
+    latitude: 48.8566,
+    longitude: 2.3522,
+    latitudeDelta: 0.1,
+    longitudeDelta: 0.1,
+};
+
+export default function CineMap() {
+    const [location, setLocation] = useState&lt;Location.LocationObject | null&gt;(null);
+    const mapRef = useRef&lt;MapView&gt;(null);
+
+    useEffect(() =&gt; {
+        (async () =&gt; {
+            let {status} = await Location.requestForegroundPermissionsAsync();
+            if (status !== 'granted') {
+                Alert.alert('Permission refusée', 'La carte sera centrée sur Paris.');
+                return;
+            }
+
+            let userLocation = await Location.getCurrentPositionAsync({});
+            setLocation(userLocation);
+        })();
+    }, []);
+
+    const centerOnUser = () =&gt; {
+        if (location &amp;&amp; mapRef.current) {
+            const userRegion: Region = {
+                latitude: location.coords.latitude,
+                longitude: location.coords.longitude,
+                latitudeDelta: 0.05,
+                longitudeDelta: 0.05,
+            };
+            mapRef.current.animateToRegion(userRegion, 1000); // Animation 1s
+        } else {
+            Alert.alert(&quot;Position inconnue&quot;, &quot;Attendez que le GPS vous localise.&quot;);
+        }
+    };
+
+    return (
+        &lt;View style={styles.container}&gt;
+            &lt;MapView
+                ref={mapRef}
+                style={styles.map}
+                initialRegion={PARIS_REGION}
+                showsUserLocation={true} // Affiche le point bleu natif
+                showsMyLocationButton={false} // On fait notre propre bouton
+            &gt;
+                {CINEMAS.map((cinema) =&gt; (
+                    &lt;Marker
+                        key={cinema.id}
+                        coordinate={{latitude: cinema.lat, longitude: cinema.lon}}
+                        title={cinema.name}
+                    &gt;
+                        {/* Custom Marker View */}
+                        &lt;View style={styles.markerContainer}&gt;
+                            &lt;View style={styles.markerSquare}/&gt;
+                            &lt;View style={styles.markerArrow}/&gt;
+                        &lt;/View&gt;
+
+                        &lt;Callout&gt;
+                            &lt;View style={styles.callout}&gt;
+                                &lt;Text style={styles.calloutTitle}&gt;{cinema.name}&lt;/Text&gt;
+                                &lt;Text&gt;Cinéma partenaire&lt;/Text&gt;
+                            &lt;/View&gt;
+                        &lt;/Callout&gt;
+                    &lt;/Marker&gt;
+                ))}
+            &lt;/MapView&gt;
+
+            {/* Bouton FAB &quot;Me Localiser&quot; */}
+            &lt;TouchableOpacity style={styles.fab} onPress={centerOnUser}&gt;
+                &lt;Text style={styles.fabText}&gt;📍 Moi&lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+        &lt;/View&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {flex: 1},
+    map: {width: '100%', height: '100%'},
+
+    // Styles du Marqueur
+    markerContainer: {alignItems: 'center'},
+    markerSquare: {
+        width: 30,
+        height: 30,
+        backgroundColor: '#8e44ad', // Violet
+        borderRadius: 5,
+        borderWidth: 2,
+        borderColor: 'white',
+    },
+    markerArrow: {
+        width: 0,
+        height: 0,
+        backgroundColor: 'transparent',
+        borderStyle: 'solid',
+        borderLeftWidth: 5,
+        borderRightWidth: 5,
+        borderTopWidth: 8,
+        borderLeftColor: 'transparent',
+        borderRightColor: 'transparent',
+        borderTopColor: '#8e44ad',
+    },
+
+    // Styles du Callout
+    callout: {padding: 5, alignItems: 'center'},
+    calloutTitle: {fontWeight: 'bold', fontSize: 16},
+
+    // Styles du Bouton Flottant
+    fab: {
+        position: 'absolute',
+        bottom: 30,
+        right: 30,
+        backgroundColor: 'white',
+        paddingVertical: 15,
+        paddingHorizontal: 20,
+        borderRadius: 30,
+        elevation: 5, // Ombre Android
+        shadowColor: '#000', // Ombre iOS
+        shadowOffset: {width: 0, height: 2},
+        shadowOpacity: 0.25,
+        shadowRadius: 3.84,
+    },
+    fabText: {fontWeight: 'bold', color: '#333'}
+});
+</div></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-auto-valuation" data-toc="correction-auto-valuation">Correction Auto-&eacute;valuation</h3></div><div class="collapse__content"><ol class="list _decimal" id="z3y3m7j_200" type="1"><li class="list__item" id="z3y3m7j_201"><p id="z3y3m7j_206"><span class="control" id="z3y3m7j_207">2. <code class="code" id="z3y3m7j_209">app.json</code></span>: Dans la section <code class="code" id="z3y3m7j_208">android.config.googleMaps.apiKey</code>.</p></li><li class="list__item" id="z3y3m7j_202"><p id="z3y3m7j_210"><span class="control" id="z3y3m7j_211">2. L'&eacute;tendue verticale...</span>: Plus le delta est petit, plus le zoom est fort.</p></li><li class="list__item" id="z3y3m7j_203"><p id="z3y3m7j_212"><span class="control" id="z3y3m7j_213">2. En imbriquant un composant <code class="code" id="z3y3m7j_214">&lt;Callout&gt;</code>...</span>: C'est le standard pour afficher les info-bulles.</p></li><li class="list__item" id="z3y3m7j_204"><p id="z3y3m7j_215"><span class="control" id="z3y3m7j_216">2. G&eacute;rer le cas gracieusement</span>: L'exp&eacute;rience utilisateur ne doit pas &ecirc;tre bris&eacute;e par un refus de permission.</p></li><li class="list__item" id="z3y3m7j_205"><p id="z3y3m7j_217"><span class="control" id="z3y3m7j_218">R&eacute;ponse ouverte :</span> C'est g&eacute;n&eacute;ralement un probl&egrave;me de cl&eacute; API Google Maps (absente, invalide, ou restrictions SHA-1 incorrectes dans la console Google Cloud), ou parce que les Google Play Services ne sont pas &agrave; jour sur l'&eacute;mulateur. iOS utilise Apple Maps qui ne n&eacute;cessite pas de cl&eacute; API tierce pour l'affichage de base.</p></li></ol></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z3y3m7j_219">Vous savez maintenant int&eacute;grer le monde r&eacute;el dans vos applications.</p><ul class="list _bullet" id="z3y3m7j_220"><li class="list__item" id="z3y3m7j_223"><p id="z3y3m7j_226">Vous ma&icirc;trisez l'affichage de cartes natives.</p></li><li class="list__item" id="z3y3m7j_224"><p id="z3y3m7j_227">Vous savez g&eacute;rer la position de l'utilisateur.</p></li><li class="list__item" id="z3y3m7j_225"><p id="z3y3m7j_228">Vous pouvez annoter la carte avec des informations pertinentes.</p></li></ul><p id="z3y3m7j_221">La cartographie est une comp&eacute;tence tr&egrave;s demand&eacute;e (Logistique, Food Tech, Voyage, Immobilier). La difficult&eacute; principale reste la configuration des cl&eacute;s API : soyez rigoureux sur cette &eacute;tape, et le reste suivra.</p><section class="chapter"><h3 id="pour-aller-plus-loin" data-toc="pour-aller-plus-loin">Pour aller plus loin</h3><ul class="list _bullet" id="z3y3m7j_229"><li class="list__item" id="z3y3m7j_230"><p id="z3y3m7j_232"><span class="control" id="z3y3m7j_233">Trac&eacute; d'itin&eacute;raires (Polylines) :</span> Dessiner le chemin entre le point A et le point B (n&eacute;cessite d'interroger une API de routing comme Google Directions API pour obtenir les points).</p></li><li class="list__item" id="z3y3m7j_231"><p id="z3y3m7j_234"><span class="control" id="z3y3m7j_235">Clustering :</span> Quand il y a 1000 cin&eacute;mas, regrouper les marqueurs proches en une seule bulle &quot;100&quot; qui s'&eacute;clate au zoom (librairie <code class="code" id="z3y3m7j_236">react-native-map-clustering</code>).</p></li></ul></section></section><section class="chapter"><h2 id="suggestions-de-projets" data-toc="suggestions-de-projets">Suggestions de Projets</h2><ul class="list _bullet" id="z3y3m7j_237"><li class="list__item" id="z3y3m7j_238"><p id="z3y3m7j_241"><span class="control" id="z3y3m7j_243">Niveau D&eacute;butant : &quot;Carnet de Vacances&quot;</span></p><ul class="list _bullet" id="z3y3m7j_242"><li class="list__item" id="z3y3m7j_244"><p id="z3y3m7j_246">L'utilisateur appuie longuement sur la carte (<code class="code" id="z3y3m7j_247">onLongPress</code>) pour ajouter un marqueur &quot;J'&eacute;tais ici&quot;.</p></li><li class="list__item" id="z3y3m7j_245"><p id="z3y3m7j_248">Les marqueurs sont sauvegard&eacute;s dans <code class="code" id="z3y3m7j_249">AsyncStorage</code> ou SQLite.</p></li></ul></li><li class="list__item" id="z3y3m7j_239"><p id="z3y3m7j_250"><span class="control" id="z3y3m7j_252">Niveau Interm&eacute;diaire : &quot;Tracker de Running&quot;</span></p><ul class="list _bullet" id="z3y3m7j_251"><li class="list__item" id="z3y3m7j_253"><p id="z3y3m7j_255">Utiliser <code class="code" id="z3y3m7j_256">watchPositionAsync</code> pour enregistrer la position chaque seconde.</p></li><li class="list__item" id="z3y3m7j_254"><p id="z3y3m7j_257">Dessiner une <code class="code" id="z3y3m7j_258">&lt;Polyline&gt;</code> qui suit le parcours de l'utilisateur en temps r&eacute;el.</p></li></ul></li><li class="list__item" id="z3y3m7j_240"><p id="z3y3m7j_259"><span class="control" id="z3y3m7j_261">Niveau Avanc&eacute; : &quot;Clone Uber (Vue Carte)&quot;</span></p><ul class="list _bullet" id="z3y3m7j_260"><li class="list__item" id="z3y3m7j_262"><p id="z3y3m7j_264">Afficher une voiture (image personnalis&eacute;e) qui se d&eacute;place doucement entre deux points (animation de coordonn&eacute;es).</p></li><li class="list__item" id="z3y3m7j_263"><p id="z3y3m7j_265">G&eacute;rer l'orientation de la voiture (rotation du marqueur) selon la direction.</p></li></ul></li></ul></section><div class="last-modified">17 décembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-21.html" class="navigation-links__prev">Module 21 : Base de Donn&eacute;es Relationnelle Locale (SQLite &amp; ORM)</a><a href="module-24.html" class="navigation-links__next">Module 24 : Notifications (Locales et Push)</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

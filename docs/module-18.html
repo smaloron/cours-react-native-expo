@@ -1,0 +1,577 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-12-17T08:49:26.144347"><title>Module 18 : Strat&eacute;gie Offline-First (TanStack Query) | react native avec Expo</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs Pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-l-effet-tunnel-de-m-tro","level":0,"title":"Introduction : L\u0027effet \"Tunnel de Métro\"","anchor":"#introduction-l-effet-tunnel-de-m-tro"},{"id":"notions-abord-es","level":0,"title":"Notions Abordées","anchor":"#notions-abord-es"},{"id":"1-d-tection-r-seau-avec-netinfo","level":0,"title":"1. Détection Réseau avec NetInfo","anchor":"#1-d-tection-r-seau-avec-netinfo"},{"id":"2-tanstack-query-la-fin-des-useeffect-manuels","level":0,"title":"2. TanStack Query : La fin des useEffect manuels","anchor":"#2-tanstack-query-la-fin-des-useeffect-manuels"},{"id":"3-ui-optimiste-mentir-l-utilisateur-pour-son-bien","level":0,"title":"3. UI Optimiste : Mentir à l\u0027utilisateur (pour son bien)","anchor":"#3-ui-optimiste-mentir-l-utilisateur-pour-son-bien"},{"id":"tp-r-capitulatif-le-carnet-d-explorateur","level":0,"title":"TP Récapitulatif : \"Le Carnet d\u0027Explorateur\"","anchor":"#tp-r-capitulatif-le-carnet-d-explorateur"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"suggestions-de-projets","level":0,"title":"Suggestions de Projets","anchor":"#suggestions-de-projets"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 18 : Strat&eacute;gie Offline-First (TanStack Query) | react native avec Expo"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="react native avec Expo Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-18.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 18 : Strat&eacute;gie Offline-First (TanStack Query) | react native avec Expo"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-18.html#webpage",
+    "url": "writerside-documentation/module-18.html",
+    "name": "Module 18 : Strat&eacute;gie Offline-First (TanStack Query) | react native avec Expo",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "react native avec Expo Help"
+}</script><!-- End Schema.org --></head><body data-id="module-18" data-main-title="Module 18 : Stratégie Offline-First (TanStack Query)" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>react native avec Expo  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-18" id="module-18.md">Module 18 : Stratégie Offline-First (TanStack Query)</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs P&eacute;dagogiques</h2><p id="z3xnnjc_13">&Agrave; la fin de ce module, vous serez capables de :</p><ul class="list _bullet" id="z3xnnjc_14"><li class="list__item" id="z3xnnjc_15"><p id="z3xnnjc_19">D&eacute;tecter l'&eacute;tat de la connexion r&eacute;seau (Online/Offline) et adapter l'interface.</p></li><li class="list__item" id="z3xnnjc_16"><p id="z3xnnjc_20">Mettre en place TanStack Query (React Query) pour g&eacute;rer l'&eacute;tat serveur et le cache.</p></li><li class="list__item" id="z3xnnjc_17"><p id="z3xnnjc_21">Impl&eacute;menter le pattern &quot;Stale-While-Revalidate&quot; pour afficher des donn&eacute;es m&ecirc;me sans connexion.</p></li><li class="list__item" id="z3xnnjc_18"><p id="z3xnnjc_22">Cr&eacute;er une &quot;Optimistic UI&quot; pour rendre l'application ultra-r&eacute;active, masquant la latence r&eacute;seau.</p></li></ul></section><section class="chapter"><h2 id="introduction-l-effet-tunnel-de-m-tro" data-toc="introduction-l-effet-tunnel-de-m-tro">Introduction : L'effet &quot;Tunnel de M&eacute;tro&quot;</h2><p id="z3xnnjc_23">Vous utilisez une application de prise de notes. Vous entrez dans un ascenseur ou un tunnel de m&eacute;tro. Vous appuyez sur &quot; Sauvegarder&quot;.</p><ul class="list _bullet" id="z3xnnjc_24"><li class="list__item" id="z3xnnjc_26"><p id="z3xnnjc_28"><span class="control" id="z3xnnjc_29">Sc&eacute;nario A (Mauvais) :</span> Un loader tourne ind&eacute;finiment, puis une alerte surgit : &quot;Erreur r&eacute;seau&quot;. Vos donn&eacute;es sont perdues.</p></li><li class="list__item" id="z3xnnjc_27"><p id="z3xnnjc_30"><span class="control" id="z3xnnjc_31">Sc&eacute;nario B (Offline-First) :</span> L'application confirme la sauvegarde imm&eacute;diatement. Elle garde la note en m&eacute;moire et la synchronisera silencieusement quand le r&eacute;seau reviendra.</p></li></ul><p id="z3xnnjc_25">Le mobile est un environnement instable par nature. Une application qui ne fonctionne que lorsque la 4G est parfaite est une application frustrante. Dans ce module, nous allons apprendre &agrave; ne plus faire attendre l'utilisateur.</p></section><section class="chapter"><h2 id="notions-abord-es" data-toc="notions-abord-es">Notions Abord&eacute;es</h2><div class="table-wrapper"><table class="wide" id="z3xnnjc_32"><thead><tr class="ijRowHead" id="z3xnnjc_33"><th id="z3xnnjc_38"><p>Notion</p></th><th id="z3xnnjc_39"><p>Comp&eacute;tence Vis&eacute;e (REAC)</p></th></tr></thead><tbody><tr id="z3xnnjc_34"><td id="z3xnnjc_40"><p><code class="code" id="z3xnnjc_42">NetInfo</code></p></td><td id="z3xnnjc_41"><p>G&eacute;rer les contraintes techniques de mobilit&eacute;.</p></td></tr><tr id="z3xnnjc_35"><td id="z3xnnjc_43"><p>TanStack Query (<code class="code" id="z3xnnjc_45">useQuery</code>)</p></td><td id="z3xnnjc_44"><p>Interagir avec une base de donn&eacute;es distante et g&eacute;rer le cache.</p></td></tr><tr id="z3xnnjc_36"><td id="z3xnnjc_46"><p>Optimistic Updates (<code class="code" id="z3xnnjc_48">useMutation</code>)</p></td><td id="z3xnnjc_47"><p>Am&eacute;liorer l'exp&eacute;rience utilisateur et la fluidit&eacute;.</p></td></tr><tr id="z3xnnjc_37"><td id="z3xnnjc_49"><p>Invalidations &amp; Refetch</p></td><td id="z3xnnjc_50"><p>Assurer la coh&eacute;rence des donn&eacute;es.</p></td></tr></tbody></table></div></section><section class="chapter"><h2 id="1-d-tection-r-seau-avec-netinfo" data-toc="1-d-tection-r-seau-avec-netinfo">1. D&eacute;tection R&eacute;seau avec NetInfo</h2><section class="chapter"><h3 id="l-histoire" data-toc="l-histoire">L'histoire</h3><p id="z3xnnjc_55">Avant de vouloir g&eacute;rer le mode hors-ligne, l'application doit savoir si elle est connect&eacute;e. C'est la base. Sans cette information, vous tentez d'envoyer des requ&ecirc;tes qui sont vou&eacute;es &agrave; l'&eacute;chec, gaspillant de la batterie et frustrant l'utilisateur.</p></section><section class="chapter"><h3 id="la-solution-technique" data-toc="la-solution-technique">La Solution Technique</h3><p id="z3xnnjc_56">La librairie standard de la communaut&eacute; est <code class="code" id="z3xnnjc_57">@react-native-community/netinfo</code>. Elle permet d'&eacute;couter les changements d' &eacute;tat (Wifi, Cellulaire, Aucune connexion).</p></section><section class="chapter"><h3 id="exemple-concret" data-toc="exemple-concret">Exemple Concret</h3><div class="code-block" data-lang="tsx">
+import React, {useEffect, useState} from 'react';
+import {View, Text, StyleSheet} from 'react-native';
+import NetInfo from '@react-native-community/netinfo';
+
+export default function NetworkStatus() {
+    const [isConnected, setIsConnected] = useState&lt;boolean | null&gt;(true);
+
+    useEffect(() =&gt; {
+        // S'abonner aux changements d'état
+        const unsubscribe = NetInfo.addEventListener(state =&gt; {
+            console.log(&quot;Type de connexion&quot;, state.type);
+            console.log(&quot;Est connecté ?&quot;, state.isConnected);
+            setIsConnected(state.isConnected);
+        });
+
+        // Nettoyage à la destruction du composant
+        return () =&gt; unsubscribe();
+    }, []);
+
+    if (isConnected) {
+        return null; // Tout va bien, on n'affiche rien
+    }
+
+    return (
+        &lt;View style={styles.offlineContainer}&gt;
+            &lt;Text style={styles.offlineText}&gt;
+                Pas de connexion Internet
+            &lt;/Text&gt;
+        &lt;/View&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    offlineContainer: {
+        backgroundColor: '#b91c1c', // Rouge foncé
+        padding: 10,
+        alignItems: 'center',
+    },
+    offlineText: {
+        color: 'white',
+        fontWeight: 'bold',
+    }
+});
+</div></section><section class="chapter"><h3 id="exercice-1-le-gardien-du-r-seau" data-toc="exercice-1-le-gardien-du-r-seau">Exercice 1 : Le Gardien du R&eacute;seau</h3><p id="z3xnnjc_59">Cr&eacute;ez un composant <code class="code" id="z3xnnjc_62">ConnectivityBanner</code> qui s'affiche en haut de l'&eacute;cran (position absolute ou en haut d'une SafeView).</p><ul class="list _bullet" id="z3xnnjc_60"><li class="list__item" id="z3xnnjc_63"><p id="z3xnnjc_65">Si connect&eacute; : Banni&egrave;re verte &quot;En ligne&quot; qui dispara&icirc;t apr&egrave;s 2 secondes.</p></li><li class="list__item" id="z3xnnjc_64"><p id="z3xnnjc_66">Si d&eacute;connect&eacute; : Banni&egrave;re rouge &quot;Hors ligne&quot; qui reste affich&eacute;e tant que la connexion n'est pas revenue.</p></li></ul><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React, {useEffect, useState} from 'react';
+import {View, Text, StyleSheet} from 'react-native';
+import NetInfo from '@react-native-community/netinfo';
+
+export default function ConnectivityBanner() {
+    const [isConnected, setIsConnected] = useState&lt;boolean | null&gt;(true);
+    const [showOnlineMessage, setShowOnlineMessage] = useState(false);
+
+    useEffect(() =&gt; {
+        const unsubscribe = NetInfo.addEventListener(state =&gt; {
+            const online = state.isConnected;
+
+            // Si on passe de hors ligne à en ligne
+            if (isConnected === false &amp;&amp; online === true) {
+                setShowOnlineMessage(true);
+                setTimeout(() =&gt; setShowOnlineMessage(false), 2000);
+            }
+
+            setIsConnected(online);
+        });
+
+        return () =&gt; unsubscribe();
+    }, [isConnected]);
+
+    if (isConnected === false) {
+        return (
+            &lt;View style={[styles.banner, styles.error]}&gt;
+                &lt;Text style={styles.text}&gt;Vous êtes hors ligne&lt;/Text&gt;
+            &lt;/View&gt;
+        );
+    }
+
+    if (showOnlineMessage) {
+        return (
+            &lt;View style={[styles.banner, styles.success]}&gt;
+                &lt;Text style={styles.text}&gt;Connexion rétablie&lt;/Text&gt;
+            &lt;/View&gt;
+        );
+    }
+
+    return null;
+}
+
+const styles = StyleSheet.create({
+    banner: {
+        padding: 12,
+        alignItems: 'center',
+        width: '100%',
+    },
+    error: {backgroundColor: '#ef4444'}, // Rouge
+    success: {backgroundColor: '#22c55e'}, // Vert
+    text: {color: 'white', fontWeight: '600'}
+});
+</div></div></div></section></section></section><section class="chapter"><h2 id="2-tanstack-query-la-fin-des-useeffect-manuels" data-toc="2-tanstack-query-la-fin-des-useeffect-manuels">2. TanStack Query : La fin des <code class="code" id="z3xnnjc_75">useEffect</code> manuels</h2><section class="chapter"><h3 id="l-histoire_2" data-toc="l-histoire_2">L'histoire</h3><p id="z3xnnjc_76">Traditionnellement, pour charger des donn&eacute;es, vous cr&eacute;ez un state <code class="code" id="z3xnnjc_77">data</code>, un state <code class="code" id="z3xnnjc_78">loading</code>, un state <code class="code" id="z3xnnjc_79">error</code>, et un <code class="code" id="z3xnnjc_80">useEffect</code>. C'est verbeux. De plus, si l'utilisateur change d'&eacute;cran et revient, vous rechargez tout. L'application para&icirc;t lente. <span class="control" id="z3xnnjc_81">TanStack Query</span> (anciennement React Query) agit comme une couche de gestion de m&eacute;moire cache intelligente entre votre serveur et votre UI.</p></section><section class="chapter"><h3 id="le-concept-stale-while-revalidate" data-toc="le-concept-stale-while-revalidate">Le concept : Stale-While-Revalidate</h3><p id="z3xnnjc_82">Cette strat&eacute;gie signifie : &quot;Affiche imm&eacute;diatement les vieilles donn&eacute;es (Stale) que tu as en cache, pendant que tu vas v&eacute;rifier en arri&egrave;re-plan (Revalidate) s'il y a du nouveau&quot;.</p></section><section class="chapter"><h3 id="diagramme-de-flux" data-toc="diagramme-de-flux">Diagramme de flux</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="368px" preserveAspectRatio="none" style="width:609px;height:368px;background:#FFFFFF;" version="1.1" viewBox="0 0 609 368" width="609px" zoomAndPan="magnify"><defs/><g><polygon fill="none" points="10,82.7988,10,83.009,20.0424,82.3845,30.0847,82.9921,40.1271,83.1985,50.1695,82.0854,60.2119,82.7211,70.2542,82.3723,80.2966,82.4153,90.339,82.7307,100.3814,82.1075,110.4237,83.3525,120.4661,82.1685,130.5085,82.6011,140.5508,83.2308,150.5932,82.7131,160.6356,82.8671,170.678,82.7669,180.7203,82.9774,190.7627,83.038,200.8051,83.3845,210.8475,83.4699,220.8898,83.4781,230.9322,83.0535,240.9746,83.2624,251.0169,83.5011,261.0593,82.0776,271.1017,83.4773,281.1441,82.5023,291.1864,83.3326,301.2288,82.3038,311.2712,82.7303,321.3136,83.5404,331.3559,82.7501,341.3983,82.9041,351.4407,83.1375,361.4831,83.2151,371.5254,82.7949,381.5678,83.086,391.6102,82.2264,401.6525,83.0832,411.6949,83.347,421.7373,83.2434,431.7797,83.4119,441.822,82.3157,451.8644,82.1466,461.9068,82.1774,471.9492,82.7399,481.9915,82.6023,492.0339,83.4802,502.0763,82.6242,512.1186,82.4558,522.161,83.0271,532.2034,82.132,542.2458,82.2797,552.2881,83.4478,562.3305,83.2345,572.3729,83.5333,582.4153,82.477,592.4576,83.118,602.5,82.7988,603.0904,82.7988,602.0276,92.4875,602.4041,102.1762,602.626,111.8648,603.1518,121.5535,602.4958,131.2422,602.9626,140.9309,601.9462,150.6195,601.8227,160.3082,603.0036,169.9969,602.5,179.6855,602.5,178.9686,592.4576,180.1945,582.4153,179.8922,572.3729,179.4176,562.3305,179.3318,552.2881,180.1443,542.2458,179.3862,532.2034,180.2774,522.161,179.1328,512.1186,180.303,502.0763,180.1699,492.0339,179.9305,481.9915,179.7328,471.9492,180.4122,461.9068,180.2991,451.8644,179.8548,441.822,179.9537,431.7797,179.5553,421.7373,180.402,411.6949,179.8404,401.6525,179.8581,391.6102,179.0772,381.5678,179.2803,371.5254,180.2163,361.4831,180.1153,351.4407,179.6426,341.3983,179.3634,331.3559,179.4666,321.3136,178.9994,311.2712,180.1003,301.2288,180.4251,291.1864,180.2119,281.1441,180.3805,271.1017,179.5488,261.0593,179.7728,251.0169,179.298,240.9746,179.9696,230.9322,179.9323,220.8898,180.2379,210.8475,179.4559,200.8051,179.5511,190.7627,180.129,180.7203,180.2529,170.678,179.173,160.6356,179.4917,150.5932,179.8348,140.5508,179.0747,130.5085,180.0389,120.4661,179.9435,110.4237,179.5848,100.3814,179.8278,90.339,180.4142,80.2966,179.3727,70.2542,180.0005,60.2119,179.9712,50.1695,179.8013,40.1271,179.8265,30.0847,179.799,20.0424,179.0614,10,179.6855,9.5992,179.6855,9.5385,169.9969,10.0638,160.3082,10.0881,150.6195,10.1617,140.9309,9.709,131.2422,9.9325,121.5535,9.8798,111.8648,10.5769,102.1762,10.4266,92.4875,10,82.7988" style="stroke:#000000;stroke-width:1.5;"/><path d="M67,36.4883 L67.2802,36.4883 L66.4476,46.3696 L67.2577,56.2509 L67.5329,66.1322 L66.0488,76.0135 L66.8964,85.8949 L66.4313,95.7762 L66.4887,105.6575 L66.9091,115.5388 L66.0782,125.4201 L67.7382,135.3014 L66.1596,145.1827 L66.7363,155.0641 L67.5759,164.9454 L66.8856,174.8267 L67.091,184.708 L66.9574,194.5893 L67.238,204.4706 L67.3188,214.352 L67.7809,224.2333 L67.8947,234.1146 L67.9057,243.9959 L67.3395,253.8772 L67.6181,263.7585 L67.9363,273.6398 L66.0384,283.5212 L67.9047,293.4025 L66.6047,303.2838 L67.7117,313.1651 L66.34,323.0464 L67,332.9277 " fill="none" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;"/><path d="M287.5,36.4883 L287.7802,36.4883 L286.9476,46.3696 L287.7577,56.2509 L288.0329,66.1322 L286.5488,76.0135 L287.3964,85.8949 L286.9313,95.7762 L286.9887,105.6575 L287.4091,115.5388 L286.5782,125.4201 L288.2382,135.3014 L286.6596,145.1827 L287.2363,155.0641 L288.0759,164.9454 L287.3856,174.8267 L287.591,184.708 L287.4574,194.5893 L287.738,204.4706 L287.8188,214.352 L288.2809,224.2333 L288.3947,234.1146 L288.4057,243.9959 L287.8395,253.8772 L288.1181,263.7585 L288.4363,273.6398 L286.5384,283.5212 L288.4047,293.4025 L287.1047,303.2838 L288.2117,313.1651 L286.84,323.0464 L287.5,332.9277 " fill="none" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;"/><path d="M465,36.4883 L465.2802,36.4883 L464.4476,46.3696 L465.2577,56.2509 L465.5329,66.1322 L464.0488,76.0135 L464.8964,85.8949 L464.4313,95.7762 L464.4887,105.6575 L464.9091,115.5388 L464.0782,125.4201 L465.7382,135.3014 L464.1596,145.1827 L464.7363,155.0641 L465.5759,164.9454 L464.8856,174.8267 L465.091,184.708 L464.9574,194.5893 L465.238,204.4706 L465.3188,214.352 L465.7809,224.2333 L465.8947,234.1146 L465.9057,243.9959 L465.3395,253.8772 L465.6181,263.7585 L465.9363,273.6398 L464.0384,283.5212 L465.9047,293.4025 L464.6047,303.2838 L465.7117,313.1651 L464.34,323.0464 L465,332.9277 " fill="none" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;"/><polygon fill="#E2E2F0" points="22.5,5,22.5,5.2102,32.5,4.5857,42.5,5.1933,52.5,5.3997,62.5,4.2866,72.5,4.9223,82.5,4.5735,92.5,4.6165,102.5,4.9318,112.5,5,112.4118,4.7871,112.9242,5.3169,113.1267,5.0988,113.5354,5.3784,113.9693,5.7188,114.2678,5.7322,114.2414,5.7213,114.4352,6.0945,114.5508,6.4353,114.7621,6.8157,114.9272,7.177,115,7.5,115.1952,7.5,115.2237,12.5977,115.2264,17.6953,115.0849,22.793,115.1545,27.8906,115,32.9883,115.2163,33.0779,114.6315,33.2498,114.9161,33.7819,114.4693,34.0111,114.5786,34.4706,114.2678,34.756,114.2046,34.6036,113.9055,34.8814,113.6553,35.2773,113.2009,35.1804,112.867,35.3743,112.5,35.4883,112.5,35.8269,102.5,35.9045,92.5,35.4844,82.5,35.7755,72.5,34.9159,62.5,35.7727,52.5,36.0365,42.5,35.9328,32.5,36.1013,22.5,35.4883,22.4384,35.3395,22.0633,35.141,21.7136,35.004,21.4318,35.0308,21.0607,34.842,20.7322,34.756,20.9421,34.843,20.532,34.3802,20.3337,34.0052,20.3632,33.7245,19.9411,33.2568,20,32.9883,19.827,32.9883,20.2163,27.8906,20.1452,22.793,20.2448,17.6953,19.8927,12.5977,20,7.5,20.0983,7.5407,20.3283,7.2218,20.1474,6.7326,20.4098,6.4271,20.6246,6.1019,20.7322,5.7322,20.8154,5.9329,21.0853,5.5845,21.4983,5.5818,21.7223,5.1223,22.0601,4.9379,22.5,5" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="81" x="27" y="25.5352">Component</text><polygon fill="#E2E2F0" points="22.5,331.9277,22.5,332.1379,32.5,331.5134,42.5,332.121,52.5,332.3274,62.5,331.2143,72.5,331.85,82.5,331.5012,92.5,331.5442,102.5,331.8596,112.5,331.9277,112.4118,331.7148,112.9242,332.2447,113.1267,332.0265,113.5354,332.3062,113.9693,332.6465,114.2678,332.66,114.2414,332.649,114.4352,333.0222,114.5508,333.363,114.7621,333.7434,114.9272,334.1047,115,334.4277,115.1952,334.4277,115.2237,339.5254,115.2264,344.623,115.0849,349.7207,115.1545,354.8184,115,359.916,115.2163,360.0056,114.6315,360.1776,114.9161,360.7097,114.4693,360.9389,114.5786,361.3983,114.2678,361.6838,114.2046,361.5313,113.9055,361.8091,113.6553,362.2051,113.2009,362.1081,112.867,362.302,112.5,362.416,112.5,362.7546,102.5,362.8322,92.5,362.4121,82.5,362.7032,72.5,361.8436,62.5,362.7004,52.5,362.9642,42.5,362.8605,32.5,363.029,22.5,362.416,22.4384,362.2672,22.0633,362.0687,21.7136,361.9318,21.4318,361.9585,21.0607,361.7697,20.7322,361.6838,20.9421,361.7707,20.532,361.3079,20.3337,360.9329,20.3632,360.6522,19.9411,360.1845,20,359.916,19.827,359.916,20.2163,354.8184,20.1452,349.7207,20.2448,344.623,19.8927,339.5254,20,334.4277,20.0983,334.4685,20.3283,334.1495,20.1474,333.6604,20.4098,333.3548,20.6246,333.0296,20.7322,332.66,20.8154,332.8607,21.0853,332.5122,21.4983,332.5095,21.7223,332.0501,22.0601,331.8656,22.5,331.9277" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="81" x="27" y="352.4629">Component</text><polygon fill="#E2E2F0" points="262,5,262,5.2102,272.2,4.5857,282.4,5.1933,292.6,5.3997,302.8,4.2866,313,5,312.9901,4.9761,313.2991,5.0151,313.6582,5.1748,314.052,5.4184,314.326,5.3729,314.7678,5.7322,314.9383,5.8029,314.7201,6.0054,314.9998,6.4141,315.3401,6.848,315.3271,7.1355,315.5,7.5,315.5227,7.5,315.4894,12.5977,315.5595,17.6953,315.5797,22.793,315.6952,27.8906,315.5,32.9883,315.7067,33.0739,315.5627,33.4285,315.2855,33.7279,315.2034,34.1081,315.1305,34.4921,314.7678,34.756,314.6758,34.534,314.5008,35.1114,314.0228,34.9576,313.7752,35.3598,313.2904,35.1894,313,35.4883,313,35.4198,302.8,36.2299,292.6,35.4395,282.4,35.5936,272.2,35.8269,262,35.4883,262.0531,35.6165,261.6459,35.3406,261.3295,35.2838,260.8663,34.8727,260.6221,34.9901,260.2322,34.756,260.4011,34.826,260.2227,34.4592,260.1281,34.1271,259.6441,33.6338,259.4456,33.2586,259.5,32.9883,259.2929,32.9883,259.4804,27.8906,259.4345,22.793,259.7271,17.6953,259.4418,12.5977,259.5,7.5,259.3944,7.4562,259.7167,7.1756,259.5875,6.7078,259.7795,6.3731,260.2856,6.1686,260.2322,5.7322,260.2878,5.8664,260.6795,5.812,260.8983,5.3402,261.3336,5.3912,261.7218,5.3283,262,5" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="42" x="266.5" y="25.5352">Cache</text><polygon fill="#E2E2F0" points="262,331.9277,262,332.1379,272.2,331.5134,282.4,332.121,292.6,332.3274,302.8,331.2143,313,331.9277,312.9901,331.9038,313.2991,331.9428,313.6582,332.1025,314.052,332.3461,314.326,332.3006,314.7678,332.66,314.9383,332.7306,314.7201,332.9331,314.9998,333.3418,315.3401,333.7757,315.3271,334.0632,315.5,334.4277,315.5227,334.4277,315.4894,339.5254,315.5595,344.623,315.5797,349.7207,315.6952,354.8184,315.5,359.916,315.7067,360.0016,315.5627,360.3562,315.2855,360.6556,315.2034,361.0358,315.1305,361.4198,314.7678,361.6838,314.6758,361.4617,314.5008,362.0392,314.0228,361.8854,313.7752,362.2875,313.2904,362.1171,313,362.416,313,362.3475,302.8,363.1576,292.6,362.3673,282.4,362.5213,272.2,362.7546,262,362.416,262.0531,362.5442,261.6459,362.2684,261.3295,362.2116,260.8663,361.8004,260.6221,361.9178,260.2322,361.6838,260.4011,361.7537,260.2227,361.3869,260.1281,361.0549,259.6441,360.5615,259.4456,360.1864,259.5,359.916,259.2929,359.916,259.4804,354.8184,259.4345,349.7207,259.7271,344.623,259.4418,339.5254,259.5,334.4277,259.3944,334.384,259.7167,334.1033,259.5875,333.6356,259.7795,333.3009,260.2856,333.0963,260.2322,332.66,260.2878,332.7941,260.6795,332.7397,260.8983,332.268,261.3336,332.3189,261.7218,332.256,262,331.9277" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="42" x="266.5" y="352.4629">Cache</text><polygon fill="#E2E2F0" points="439.5,5,439.5,5.2102,449.9,4.5857,460.3,5.1933,470.7,5.3997,481.1,4.2866,491.5,5,491.4901,4.9761,491.7991,5.0151,492.1582,5.1748,492.552,5.4184,492.826,5.3729,493.2678,5.7322,493.4383,5.8029,493.2201,6.0054,493.4998,6.4141,493.8401,6.848,493.8271,7.1355,494,7.5,494.0227,7.5,493.9894,12.5977,494.0595,17.6953,494.0797,22.793,494.1952,27.8906,494,32.9883,494.2067,33.0739,494.0627,33.4285,493.7855,33.7279,493.7034,34.1081,493.6305,34.4921,493.2678,34.756,493.1758,34.534,493.0008,35.1114,492.5228,34.9576,492.2752,35.3598,491.7904,35.1894,491.5,35.4883,491.5,35.4198,481.1,36.2299,470.7,35.4395,460.3,35.5936,449.9,35.8269,439.5,35.4883,439.5531,35.6165,439.1459,35.3406,438.8295,35.2838,438.3663,34.8727,438.1221,34.9901,437.7322,34.756,437.9011,34.826,437.7227,34.4592,437.6281,34.1271,437.1441,33.6338,436.9456,33.2586,437,32.9883,436.7929,32.9883,436.9804,27.8906,436.9345,22.793,437.2271,17.6953,436.9418,12.5977,437,7.5,436.8944,7.4562,437.2167,7.1756,437.0875,6.7078,437.2795,6.3731,437.7856,6.1686,437.7322,5.7322,437.7878,5.8664,438.1795,5.812,438.3983,5.3402,438.8336,5.3912,439.2218,5.3283,439.5,5" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="43" x="444" y="25.5352">Server</text><polygon fill="#E2E2F0" points="439.5,331.9277,439.5,332.1379,449.9,331.5134,460.3,332.121,470.7,332.3274,481.1,331.2143,491.5,331.9277,491.4901,331.9038,491.7991,331.9428,492.1582,332.1025,492.552,332.3461,492.826,332.3006,493.2678,332.66,493.4383,332.7306,493.2201,332.9331,493.4998,333.3418,493.8401,333.7757,493.8271,334.0632,494,334.4277,494.0227,334.4277,493.9894,339.5254,494.0595,344.623,494.0797,349.7207,494.1952,354.8184,494,359.916,494.2067,360.0016,494.0627,360.3562,493.7855,360.6556,493.7034,361.0358,493.6305,361.4198,493.2678,361.6838,493.1758,361.4617,493.0008,362.0392,492.5228,361.8854,492.2752,362.2875,491.7904,362.1171,491.5,362.416,491.5,362.3475,481.1,363.1576,470.7,362.3673,460.3,362.5213,449.9,362.7546,439.5,362.416,439.5531,362.5442,439.1459,362.2684,438.8295,362.2116,438.3663,361.8004,438.1221,361.9178,437.7322,361.6838,437.9011,361.7537,437.7227,361.3869,437.6281,361.0549,437.1441,360.5615,436.9456,360.1864,437,359.916,436.7929,359.916,436.9804,354.8184,436.9345,349.7207,437.2271,344.623,436.9418,339.5254,437,334.4277,436.8944,334.384,437.2167,334.1033,437.0875,333.6356,437.2795,333.3009,437.7856,333.0963,437.7322,332.66,437.7878,332.7941,438.1795,332.7397,438.3983,332.268,438.8336,332.3189,439.2218,332.256,439.5,331.9277" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="43" x="444" y="352.4629">Server</text><polygon fill="#181818" points="275.5,63.7988,275.526,63.8639,277.4487,64.4706,279.5239,65.4586,281.5495,66.3225,283.4117,66.778,285.5,67.7988,285.4904,67.7748,283.4472,68.4668,281.4525,69.2801,279.4916,70.1777,277.4144,70.7849,275.5,71.7988,275.6305,71.9293,276.1514,70.8503,277.0534,70.1522,278.0018,69.5006,278.6798,68.5786,279.5,67.7988,279.5161,67.8149,278.6925,66.9913,277.9421,66.2409,277.1564,65.4552,276.438,64.7369,275.5,63.7988" style="stroke:#181818;stroke-width:1.0;"/><path d="M67.5,67.7988 L67.5,68.0791 L77.6905,67.2464 L87.881,68.0565 L98.0714,68.3317 L108.2619,66.8476 L118.4524,67.6952 L128.6429,67.2302 L138.8333,67.2875 L149.0238,67.708 L159.2143,66.877 L169.4048,68.537 L179.5952,66.9585 L189.7857,67.5351 L199.9762,68.3748 L210.1667,67.6845 L220.3571,67.8898 L230.5476,67.7562 L240.7381,68.0369 L250.9286,68.1177 L261.119,68.5797 L271.3095,68.6936 L281.5,67.7988 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="196" x="74.5" y="63.0566">Demande donn&#233;es (cl&#233;: 'todos')</text><path d="M10,82.7988 L10,83.3593 L20.3333,81.694 L30.6667,83.3143 L41,83.8646 L51.3333,80.8964 L61.6667,82.5916 L72,82.7988 L71.6209,82.7988 L71.6591,84.2609 L71.9394,85.723 L71.3854,87.1852 L72.4921,88.6473 L72,90.1094 L71.6038,89.7132 L69.8757,91.9851 L68.2715,94.3809 L65.9461,96.0555 L64.0429,98.1523 L62,100.1094 L62,100.0242 L51.6,100.5854 L41.2,100.7471 L30.8,101.6712 L20.4,101.8989 L10,100.1094 L10.6038,100.1094 L10.2263,96.6473 L10.4121,93.1852 L10.6242,89.723 L9.3589,86.2609 L10,82.7988 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.5;"/><polygon fill="none" points="10,82.7988,10,83.009,20.0424,82.3845,30.0847,82.9921,40.1271,83.1985,50.1695,82.0854,60.2119,82.7211,70.2542,82.3723,80.2966,82.4153,90.339,82.7307,100.3814,82.1075,110.4237,83.3525,120.4661,82.1685,130.5085,82.6011,140.5508,83.2308,150.5932,82.7131,160.6356,82.8671,170.678,82.7669,180.7203,82.9774,190.7627,83.038,200.8051,83.3845,210.8475,83.4699,220.8898,83.4781,230.9322,83.0535,240.9746,83.2624,251.0169,83.5011,261.0593,82.0776,271.1017,83.4773,281.1441,82.5023,291.1864,83.3326,301.2288,82.3038,311.2712,82.7303,321.3136,83.5404,331.3559,82.7501,341.3983,82.9041,351.4407,83.1375,361.4831,83.2151,371.5254,82.7949,381.5678,83.086,391.6102,82.2264,401.6525,83.0832,411.6949,83.347,421.7373,83.2434,431.7797,83.4119,441.822,82.3157,451.8644,82.1466,461.9068,82.1774,471.9492,82.7399,481.9915,82.6023,492.0339,83.4802,502.0763,82.6242,512.1186,82.4558,522.161,83.0271,532.2034,82.132,542.2458,82.2797,552.2881,83.4478,562.3305,83.2345,572.3729,83.5333,582.4153,82.477,592.4576,83.118,602.5,82.7988,603.0904,82.7988,602.0276,92.4875,602.4041,102.1762,602.626,111.8648,603.1518,121.5535,602.4958,131.2422,602.9626,140.9309,601.9462,150.6195,601.8227,160.3082,603.0036,169.9969,602.5,179.6855,602.5,178.9686,592.4576,180.1945,582.4153,179.8922,572.3729,179.4176,562.3305,179.3318,552.2881,180.1443,542.2458,179.3862,532.2034,180.2774,522.161,179.1328,512.1186,180.303,502.0763,180.1699,492.0339,179.9305,481.9915,179.7328,471.9492,180.4122,461.9068,180.2991,451.8644,179.8548,441.822,179.9537,431.7797,179.5553,421.7373,180.402,411.6949,179.8404,401.6525,179.8581,391.6102,179.0772,381.5678,179.2803,371.5254,180.2163,361.4831,180.1153,351.4407,179.6426,341.3983,179.3634,331.3559,179.4666,321.3136,178.9994,311.2712,180.1003,301.2288,180.4251,291.1864,180.2119,281.1441,180.3805,271.1017,179.5488,261.0593,179.7728,251.0169,179.298,240.9746,179.9696,230.9322,179.9323,220.8898,180.2379,210.8475,179.4559,200.8051,179.5511,190.7627,180.129,180.7203,180.2529,170.678,179.173,160.6356,179.4917,150.5932,179.8348,140.5508,179.0747,130.5085,180.0389,120.4661,179.9435,110.4237,179.5848,100.3814,179.8278,90.339,180.4142,80.2966,179.3727,70.2542,180.0005,60.2119,179.9712,50.1695,179.8013,40.1271,179.8265,30.0847,179.799,20.0424,179.0614,10,179.6855,9.5992,179.6855,9.5385,169.9969,10.0638,160.3082,10.0881,150.6195,10.1617,140.9309,9.709,131.2422,9.9325,121.5535,9.8798,111.8648,10.5769,102.1762,10.4266,92.4875,10,82.7988" style="stroke:#000000;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="25" y="96.3672">alt</text><text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="117" x="87" y="95.4336">[Donn&#233;es en cache ?]</text><polygon fill="#181818" points="78.5,120.4199,78.526,120.485,76.4487,121.0917,74.5239,122.0797,72.5495,122.9436,70.4117,123.3991,68.5,124.4199,68.4904,124.3959,70.4472,125.0879,72.4525,125.9012,74.4916,126.7988,76.4144,127.4059,78.5,128.4199,78.6305,128.5504,77.5514,127.4714,76.8534,126.7733,76.2018,126.1217,75.2798,125.1997,74.5,124.4199,74.5161,124.436,75.2925,123.6124,76.1421,122.862,76.9564,122.0763,77.838,121.358,78.5,120.4199" style="stroke:#181818;stroke-width:1.0;"/><path d="M72.5,124.4199 L72.5,124.7002 L82.6905,123.8675 L92.881,124.6776 L103.0714,124.9528 L113.2619,123.4687 L123.4524,124.3163 L133.6429,123.8513 L143.8333,123.9086 L154.0238,124.329 L164.2143,123.4981 L174.4048,125.1581 L184.5952,123.5795 L194.7857,124.1562 L204.9762,124.9959 L215.1667,124.3056 L225.3571,124.5109 L235.5476,124.3773 L245.7381,124.658 L255.9286,124.7388 L266.119,125.2008 L276.3095,125.3147 L286.5,124.4199 " fill="none" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="190" x="84.5" y="119.6777">Retourne donn&#233;es imm&#233;diates</text><path d="M292,105.1094 L292.1868,105.1094 L291.6317,110.1094 L292.1718,115.1094 L292.3553,120.1094 L291.3659,125.1094 L292,130.1094 L292,129.9021 L301.8333,128.9721 L311.6667,129.0867 L321.5,129.9276 L331.3333,128.2657 L341.1667,131.5858 L351,128.4286 L360.8333,129.582 L370.6667,131.2612 L380.5,129.8806 L390.3333,130.2913 L400.1667,130.0242 L410,130.5854 L419.8333,130.7471 L429.6667,131.6712 L439.5,131.8989 L449.3333,131.9207 L459.1667,130.7884 L469,131.3456 L478.8333,131.982 L488.6667,128.1862 L498.5,131.9187 L508.3333,129.3187 L518.1667,131.5329 L528,128.7893 L537.8333,129.9267 L547.6667,132.087 L557.5,129.9794 L567.3333,130.3902 L577.1667,131.0124 L587,130.1094 L587.37,130.1094 L586.9965,127.1094 L587.2553,124.1094 L586.4912,121.1094 L587.2528,118.1094 L587,115.1094 L587.3446,115.4539 L585.2794,113.3888 L583.3853,111.4947 L580.6964,108.8057 L578.5901,106.6995 L577,105.1094 L577,103.4523 L567.1724,104.9524 L557.3448,104.5853 L547.5172,106.9265 L537.6897,104.6436 L527.8621,104.1946 L518.0345,105.7181 L508.2069,103.3311 L498.3793,103.725 L488.5517,106.8399 L478.7241,106.2712 L468.8966,107.068 L459.069,104.2513 L449.2414,105.9606 L439.4138,106.6838 L429.5862,103.8496 L419.7586,104.8537 L409.931,105.4453 L400.1034,106.8474 L390.2759,105.0982 L380.4483,106.3429 L370.6207,103.6326 L360.7931,103.3034 L350.9655,106.4523 L341.1379,103.1975 L331.3103,106.4666 L321.4828,105.6604 L311.6552,104.3949 L301.8276,104.166 L292,105.1094 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M577,105.1094 L577.4078,105.1094 L576.7339,107.1094 L577.5261,109.1094 L576.5087,111.1094 L577.5488,113.1094 L577,115.1094 L577,115.5399 L579,115.3271 L581,115.1513 L583,115.7553 L585,115.6548 L587,115.1094 L587.1064,115.2158 L585.1686,113.2779 L582.9181,111.0275 L581.4503,109.5597 L579.0973,107.2067 L577,105.1094 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="274" x="298" y="122.6777">L'utilisateur voit le contenu instantan&#233;ment</text><path d="M10,136.4199 L10,136.7002 L20.0424,135.8675 L30.0847,136.6776 L40.1271,136.9528 L50.1695,135.4687 L60.2119,136.3163 L70.2542,135.8513 L80.2966,135.9086 L90.339,136.329 L100.3814,135.4981 L110.4237,137.1581 L120.4661,135.5795 L130.5085,136.1562 L140.5508,136.9959 L150.5932,136.3056 L160.6356,136.5109 L170.678,136.3773 L180.7203,136.658 L190.7627,136.7388 L200.8051,137.2008 L210.8475,137.3147 L220.8898,137.3256 L230.9322,136.7594 L240.9746,137.038 L251.0169,137.3562 L261.0593,135.4583 L271.1017,137.3246 L281.1441,136.0246 L291.1864,137.1317 L301.2288,135.7599 L311.2712,136.3286 L321.3136,137.4087 L331.3559,136.3549 L341.3983,136.5603 L351.4407,136.8714 L361.4831,136.9749 L371.5254,136.4147 L381.5678,136.8029 L391.6102,135.6567 L401.6525,136.7991 L411.6949,137.1508 L421.7373,137.0126 L431.7797,137.2373 L441.822,135.7758 L451.8644,135.5503 L461.9068,135.5914 L471.9492,136.3414 L481.9915,136.1579 L492.0339,137.3285 L502.0763,136.187 L512.1186,135.9625 L522.161,136.7243 L532.2034,135.5308 L542.2458,135.7278 L552.2881,137.2852 L562.3305,137.0008 L572.3729,137.3992 L582.4153,135.9909 L592.4576,136.8455 L602.5,136.4199 " fill="none" style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="79" x="15" y="147.0547">[Pas de cache]</text><polygon fill="#181818" points="78.5,167.6855,78.526,167.7506,76.4487,168.3573,74.5239,169.3454,72.5495,170.2092,70.4117,170.6648,68.5,171.6855,68.4904,171.6615,70.4472,172.3536,72.4525,173.1669,74.4916,174.0645,76.4144,174.6716,78.5,175.6855,78.6305,175.816,77.5514,174.737,76.8534,174.0389,76.2018,173.3874,75.2798,172.4653,74.5,171.6855,74.5161,171.7016,75.2925,170.878,76.1421,170.1276,76.9564,169.3419,77.838,168.6236,78.5,167.6855" style="stroke:#181818;stroke-width:1.0;"/><path d="M72.5,171.6855 L72.5,171.9658 L82.6905,171.1331 L92.881,171.9433 L103.0714,172.2185 L113.2619,170.7344 L123.4524,171.5819 L133.6429,171.1169 L143.8333,171.1742 L154.0238,171.5947 L164.2143,170.7637 L174.4048,172.4237 L184.5952,170.8452 L194.7857,171.4219 L204.9762,172.2615 L215.1667,171.5712 L225.3571,171.7765 L235.5476,171.643 L245.7381,171.9236 L255.9286,172.0044 L266.119,172.4665 L276.3095,172.5803 L286.5,171.6855 " fill="none" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="146" x="84.5" y="166.9434">Retourne null / loading</text><polygon fill="#181818" points="453.5,203.9961,453.526,204.0611,455.4487,204.6679,457.5239,205.6559,459.5495,206.5198,461.4117,206.9753,463.5,207.9961,463.4904,207.972,461.4472,208.6641,459.4525,209.4774,457.4916,210.375,455.4144,210.9821,453.5,211.9961,453.6305,212.1266,454.1514,211.0475,455.0534,210.3495,456.0018,209.6979,456.6798,208.7759,457.5,207.9961,457.5161,208.0122,456.6925,207.1886,455.9421,206.4382,455.1564,205.6525,454.438,204.9341,453.5,203.9961" style="stroke:#181818;stroke-width:1.0;"/><path d="M287.5,207.9961 L287.5,208.2763 L297.6176,207.4437 L307.7353,208.2538 L317.8529,208.529 L327.9706,207.0449 L338.0882,207.8925 L348.2059,207.4274 L358.3235,207.4848 L368.4412,207.9052 L378.5588,207.0743 L388.6765,208.7343 L398.7941,207.1557 L408.9118,207.7324 L419.0294,208.572 L429.1471,207.8817 L439.2647,208.0871 L449.3824,207.9535 L459.5,207.9961 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="132" x="294.5" y="203.2539">Fetch en arri&#232;re-plan</text><polygon fill="#181818" points="298.5,233.3066,298.526,233.3717,296.4487,233.9784,294.5239,234.9665,292.5495,235.8303,290.4117,236.2859,288.5,237.3066,288.4904,237.2826,290.4472,237.9746,292.4525,238.788,294.4916,239.6855,296.4144,240.2927,298.5,241.3066,298.6305,241.4371,297.5514,240.3581,296.8534,239.66,296.2018,239.0085,295.2798,238.0864,294.5,237.3066,294.5161,237.3227,295.2925,236.4991,296.1421,235.7487,296.9564,234.963,297.838,234.2447,298.5,233.3066" style="stroke:#181818;stroke-width:1.0;"/><path d="M292.5,237.3066 L292.5,237.5869 L302.6176,236.7542 L312.7353,237.5644 L322.8529,237.8395 L332.9706,236.3554 L343.0882,237.203 L353.2059,236.738 L363.3235,236.7953 L373.4412,237.2158 L383.5588,236.3848 L393.6765,238.0448 L403.7941,236.4663 L413.9118,237.043 L424.0294,237.8826 L434.1471,237.1923 L444.2647,237.3976 L454.3824,237.264 L464.5,237.3066 " fill="none" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="154" x="304.5" y="232.5645">Nouvelles donn&#233;es JSON</text><path d="M287.5,266.6172 L287.5,266.7106 L295.9,266.433 L304.3,266.7031 L312.7,266.7948 L321.1,266.3001 L329.5,266.6172 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M329.5,266.6172 L329.5934,266.6172 L329.3159,269.2172 L329.5859,271.8172 L329.6776,274.4172 L329.1829,277.0172 L329.5,279.6172 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M288.5,279.6172 L288.5,279.7106 L296.7,279.433 L304.9,279.7031 L313.1,279.7948 L321.3,279.3001 L329.5,279.6172 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="298.5,275.6172,298.526,275.6822,296.4487,276.289,294.5239,277.277,292.5495,278.1409,290.4117,278.5964,288.5,279.6172,288.4904,279.5931,290.4472,280.2852,292.4525,281.0985,294.4916,281.9961,296.4144,282.6032,298.5,283.6172,298.6305,283.7477,297.5514,282.6686,296.8534,281.9706,296.2018,281.319,295.2798,280.397,294.5,279.6172,294.5161,279.6333,295.2925,278.8097,296.1421,278.0593,296.9564,277.2736,297.838,276.5552,298.5,275.6172" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="118" x="294.5" y="261.875">Met &#224; jour le cache</text><polygon fill="#181818" points="78.5,307.9277,78.526,307.9928,76.4487,308.5995,74.5239,309.5876,72.5495,310.4514,70.4117,310.9069,68.5,311.9277,68.4904,311.9037,70.4472,312.5957,72.4525,313.409,74.4916,314.3066,76.4144,314.9138,78.5,315.9277,78.6305,316.0582,77.5514,314.9792,76.8534,314.2811,76.2018,313.6295,75.2798,312.7075,74.5,311.9277,74.5161,311.9438,75.2925,311.1202,76.1421,310.3698,76.9564,309.5841,77.838,308.8658,78.5,307.9277" style="stroke:#181818;stroke-width:1.0;"/><path d="M72.5,311.9277 L72.5,312.208 L82.6905,311.3753 L92.881,312.1854 L103.0714,312.4606 L113.2619,310.9765 L123.4524,311.8241 L133.6429,311.3591 L143.8333,311.4164 L154.0238,311.8369 L164.2143,311.0059 L174.4048,312.6659 L184.5952,311.0874 L194.7857,311.664 L204.9762,312.5037 L215.1667,311.8134 L225.3571,312.0187 L235.5476,311.8851 L245.7381,312.1658 L255.9286,312.2466 L266.119,312.7087 L276.3095,312.8225 L286.5,311.9277 " fill="none" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="133" x="84.5" y="307.1855">Pousse la mise &#224; jour</text><path d="M292,292.6172 L292.1868,292.6172 L291.6317,297.6172 L292.1718,302.6172 L292.3553,307.6172 L291.3659,312.6172 L292,317.6172 L292,317.41 L301.9524,316.4799 L311.9048,316.5945 L321.8571,317.4354 L331.8095,315.7735 L341.7619,319.0936 L351.7143,315.9364 L361.6667,317.0898 L371.619,318.769 L381.5714,317.3884 L391.5238,317.7992 L401.4762,317.532 L411.4286,318.0933 L421.381,318.2549 L431.3333,319.179 L441.2857,319.4067 L451.2381,319.4285 L461.1905,318.2962 L471.1429,318.8534 L481.0952,319.4898 L491.0476,315.694 L501,317.6172 L501.6031,317.6172 L500.7364,314.6172 L501.4745,311.6172 L500.56,308.6172 L500.9391,305.6172 L501,302.6172 L501.4661,303.0833 L498.9694,300.5866 L497.0662,298.6834 L495.2128,296.83 L493.2616,294.8788 L491,292.6172 L491,292.6068 L481.05,293.3831 L471.1,291.0907 L461.15,293.3756 L451.2,294.079 L441.25,293.8026 L431.3,294.2519 L421.35,291.329 L411.4,290.878 L401.45,290.9601 L391.5,292.4602 L381.55,292.0931 L371.6,294.4343 L361.65,292.1514 L351.7,291.7024 L341.75,293.2259 L331.8,290.839 L321.85,291.2329 L311.9,294.3477 L301.95,293.779 L292,292.6172 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M491,292.6172 L491.6529,292.6172 L490.714,294.6172 L491.2837,296.6172 L491.5248,298.6172 L490.5801,300.6172 L491,302.6172 L491,302.532 L493,302.7292 L495,303.1965 L497,302.6135 L499,303.0284 L501,302.6172 L500.6519,302.2691 L498.5743,300.1915 L497.3165,298.9337 L494.5494,296.1666 L493.3199,294.9371 L491,292.6172 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="188" x="298" y="310.1855">L'UI se rafra&#238;chit discr&#232;tement</text><!--SRC=[XL0xJWCn4ErzYka2nOf-Yr0G8O4WH4GSmBA7x81tlBB7uJgKISCbzcBCRZQ1I4XKbkPz_DxBxyITJRQ5nhB_I2I2398A6ZqBEUei2zp4jekCBETNwvfptXhJ5fCn9pvKymCDQbXWgtyW-CZSxp73XGlzleQPH1_pxDBO8B0uWXh3ZS9h0vD5DPYTd6juHeabyIz7Qjj-xyaAPbLn58H4cqPgU9WLeK1PeP9W6qaW8BZ8shS0SHRDRzMb7LfYo0Whcq7ZZYd-py0b1BY24AqdtXXahpCS9FDf5wNVehXcw6PJedwNiEg2PJFXrQ-rbh5iCGGjTMftltvQ_dWUYOyeq7_2cyOOAurn_mwxYYLhiM2X9NqdbJdVwUKE54lsDTd-opKwbAViKhyJ7BRv1W00]--></g></svg></div></section><section class="chapter"><h3 id="mise-en-place" data-toc="mise-en-place">Mise en place</h3><p id="z3xnnjc_84">Il faut envelopper l'application avec un <code class="code" id="z3xnnjc_86">QueryClientProvider</code>.</p><div class="code-block" data-lang="tsx">
+// App.tsx
+import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
+
+const queryClient = new QueryClient();
+
+export default function App() {
+    return (
+        &lt;QueryClientProvider client={queryClient}&gt;
+            &lt;MonApplication/&gt;
+        &lt;/QueryClientProvider&gt;
+    );
+}
+</div></section><section class="chapter"><h3 id="utilisation-de-usequery" data-toc="utilisation-de-usequery">Utilisation de <code class="code" id="z3xnnjc_89">useQuery</code></h3><div class="code-block" data-lang="tsx">
+import {useQuery} from '@tanstack/react-query';
+import {Text, View, ActivityIndicator} from 'react-native';
+
+// Fonction de fetch standard (découplée du composant)
+const fetchTodos = async () =&gt; {
+    const res = await fetch('https://jsonplaceholder.typicode.com/todos');
+    if (!res.ok) throw new Error('Erreur réseau');
+    return res.json();
+};
+
+export default function TodoList() {
+    const {data, isLoading, isError, error} = useQuery({
+        queryKey: ['todos'], // Clé unique pour le cache
+        queryFn: fetchTodos,
+        staleTime: 1000 * 60, // Les données restent &quot;fraîches&quot; 1 minute
+    });
+
+    if (isLoading) return &lt;ActivityIndicator/&gt;;
+    if (isError) return &lt;Text&gt;Erreur : {error.message}&lt;/Text&gt;;
+
+    return (
+        &lt;View&gt;
+            {/* data est typé automatiquement si fetchTodos l'est */}
+            &lt;Text&gt;Nombre de tâches : {data.length}&lt;/Text&gt;
+        &lt;/View&gt;
+    );
+}
+</div></section><section class="chapter"><h3 id="exercice-2-liste-d-utilisateurs-avec-cache" data-toc="exercice-2-liste-d-utilisateurs-avec-cache">Exercice 2 : Liste d'utilisateurs avec Cache</h3><ol class="list _decimal" id="z3xnnjc_90" type="1"><li class="list__item" id="z3xnnjc_92"><p id="z3xnnjc_96">Utilisez l'API publique <code class="code" id="z3xnnjc_97">https://jsonplaceholder.typicode.com/users</code>.</p></li><li class="list__item" id="z3xnnjc_93"><p id="z3xnnjc_98">Affichez la liste des noms.</p></li><li class="list__item" id="z3xnnjc_94"><p id="z3xnnjc_99">Ajoutez un bouton &quot;Rafra&icirc;chir&quot; qui utilise la m&eacute;thode <code class="code" id="z3xnnjc_100">refetch</code> fournie par <code class="code" id="z3xnnjc_101">useQuery</code>.</p></li><li class="list__item" id="z3xnnjc_95"><p id="z3xnnjc_102">Observez le comportement : quand vous rechargez le composant, les donn&eacute;es apparaissent instantan&eacute;ment (gr&acirc;ce au cache) avant m&ecirc;me la fin de la requ&ecirc;te r&eacute;seau.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h4></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React from 'react';
+import {
+    View, Text, FlatList, Button, ActivityIndicator, StyleSheet
+} from 'react-native';
+import {useQuery} from '@tanstack/react-query';
+
+interface User {
+    id: number;
+    name: string;
+    email: string;
+}
+
+const fetchUsers = async (): Promise&lt;User[]&gt; =&gt; {
+    // Simulation d'un délai pour bien voir le cache
+    await new Promise(resolve =&gt; setTimeout(resolve, 1000));
+
+    const response = await fetch('https://jsonplaceholder.typicode.com/users');
+    if (!response.ok) throw new Error('Network response was not ok');
+    return response.json();
+};
+
+export default function CachedUsers() {
+    const {
+        data,
+        error,
+        isLoading,
+        isFetching, // Vrai si une requête est en cours (même si on a des données)
+        refetch
+    } = useQuery({
+        queryKey: ['users'],
+        queryFn: fetchUsers,
+    });
+
+    if (isLoading) {
+        return &lt;ActivityIndicator size=&quot;large&quot; color=&quot;#0000ff&quot;/&gt;;
+    }
+
+    if (error) {
+        return &lt;Text&gt;Une erreur est survenue&lt;/Text&gt;;
+    }
+
+    return (
+        &lt;View style={styles.container}&gt;
+            &lt;View style={styles.header}&gt;
+                &lt;Text style={styles.title}&gt;Utilisateurs&lt;/Text&gt;
+                {/* Petit indicateur discret de chargement arrière-plan */}
+                {isFetching &amp;&amp; &lt;ActivityIndicator size=&quot;small&quot;/&gt;}
+            &lt;/View&gt;
+
+            &lt;FlatList
+                data={data}
+                keyExtractor={(item) =&gt; item.id.toString()}
+                renderItem={({item}) =&gt; (
+                    &lt;View style={styles.item}&gt;
+                        &lt;Text style={styles.name}&gt;{item.name}&lt;/Text&gt;
+                        &lt;Text style={styles.email}&gt;{item.email}&lt;/Text&gt;
+                    &lt;/View&gt;
+                )}
+            /&gt;
+
+            &lt;Button title=&quot;Forcer le rafraîchissement&quot; onPress={() =&gt; refetch()}/&gt;
+        &lt;/View&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {flex: 1, padding: 20, paddingTop: 50},
+    header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        marginBottom: 20
+    },
+    title: {fontSize: 24, fontWeight: 'bold'},
+    item: {
+        padding: 15,
+        backgroundColor: '#f0f0f0',
+        marginBottom: 10,
+        borderRadius: 8
+    },
+    name: {fontWeight: 'bold', fontSize: 16},
+    email: {color: '#666'}
+});
+</div></div></div></section></section></section><section class="chapter"><h2 id="3-ui-optimiste-mentir-l-utilisateur-pour-son-bien" data-toc="3-ui-optimiste-mentir-l-utilisateur-pour-son-bien">3. UI Optimiste : Mentir &agrave; l'utilisateur (pour son bien)</h2><section class="chapter"><h3 id="l-histoire_1" data-toc="l-histoire_1">L'histoire</h3><p id="z3xnnjc_108">Sur Instagram, quand vous &quot;likez&quot; une photo, le c&oelig;ur devient rouge instantan&eacute;ment. L'application n'attend pas que le serveur en Californie r&eacute;ponde &quot;OK, like enregistr&eacute;&quot;. Elle suppose que &ccedil;a va marcher. C'est l' <span class="control" id="z3xnnjc_109">Optimistic UI</span>. Si jamais la requ&ecirc;te &eacute;choue 2 secondes plus tard, le c&oelig;ur redevient blanc et un message d'erreur appara&icirc;t. Mais dans 99% des cas, l'utilisateur a ressenti une fluidit&eacute; parfaite.</p></section><section class="chapter"><h3 id="diagramme-de-s-quence" data-toc="diagramme-de-s-quence">Diagramme de s&eacute;quence</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="611px" preserveAspectRatio="none" style="width:648px;height:611px;background:#FFFFFF;" version="1.1" viewBox="0 0 648 611" width="648px" zoomAndPan="magnify"><defs/><g><polygon fill="none" points="103.5,321.6621,103.5,321.8723,113.4537,321.2478,123.4074,321.8554,133.3611,322.0618,143.3148,320.9487,153.2685,321.5844,163.2222,321.2356,173.1759,321.2786,183.1296,321.594,193.0833,320.9707,203.037,322.2158,212.9907,321.0318,222.9444,321.4643,232.8981,322.0941,242.8519,321.5763,252.8056,321.7303,262.7593,321.6302,272.713,321.8406,282.6667,321.9012,292.6204,322.2478,302.5741,322.3332,312.5278,322.3414,322.4815,321.9167,332.4352,322.1257,342.3889,322.3643,352.3426,320.9409,362.2963,322.3406,372.25,321.3656,382.2037,322.1959,392.1574,321.1671,402.1111,321.5936,412.0648,322.4037,422.0185,321.6134,431.9722,321.7674,441.9259,322.0007,451.8796,322.0783,461.8333,321.6582,471.787,321.9493,481.7407,321.0897,491.6944,321.9465,501.6481,322.2103,511.6019,322.1066,521.5556,322.2751,531.5093,321.179,541.463,321.0099,551.4167,321.0407,561.3704,321.6032,571.3241,321.4656,581.2778,322.3435,591.2315,321.4874,601.1852,321.3191,611.1389,321.8904,621.0926,320.9953,631.0463,321.143,641,321.6621,641.649,321.6621,641.4357,331.7578,641.7345,341.8535,640.6782,351.9492,641.3192,362.0449,641.5904,372.1406,640.5276,382.2363,640.9041,392.332,641.126,402.4277,641.6518,412.5234,640.9958,422.6191,641.4626,432.7148,640.4462,442.8105,640.3227,452.9063,641.5036,463.002,640.2831,473.0977,641.509,483.1934,641.2066,493.2891,640.7321,503.3848,641,513.4805,641,513.1267,631.0463,513.9392,621.0926,513.1811,611.1389,514.0723,601.1852,512.9277,591.2315,514.0979,581.2778,513.9648,571.3241,513.7254,561.3704,513.5277,551.4167,514.2071,541.463,514.094,531.5093,513.6497,521.5556,513.7487,511.6019,513.3502,501.6481,514.1969,491.6944,513.6353,481.7407,513.653,471.787,512.8721,461.8333,513.0752,451.8796,514.0112,441.9259,513.9102,431.9722,513.4375,422.0185,513.1583,412.0648,513.2615,402.1111,512.7943,392.1574,513.8952,382.2037,514.22,372.25,514.0069,362.2963,514.1754,352.3426,513.3437,342.3889,513.5677,332.4352,513.0929,322.4815,513.7645,312.5278,513.7272,302.5741,514.0329,292.6204,513.2508,282.6667,513.3461,272.713,513.9239,262.7593,514.0478,252.8056,512.9679,242.8519,513.2866,232.8981,513.6297,222.9444,512.8696,212.9907,513.8339,203.037,513.7385,193.0833,513.3797,183.1296,513.6227,173.1759,514.2091,163.2222,513.1676,153.2685,513.7955,143.3148,513.7661,133.3611,513.5962,123.4074,513.6214,113.4537,513.5939,103.5,513.4805,102.8758,513.4805,103.0992,503.3848,103.0385,493.2891,103.5638,483.1934,103.5881,473.0977,103.6617,463.002,103.209,452.9063,103.4325,442.8105,103.3798,432.7148,104.0769,422.6191,103.9266,412.5234,103.0145,402.4277,103.4271,392.332,102.9228,382.2363,103.7884,372.1406,104.1085,362.0449,104.0446,351.9492,103.0644,341.8535,103.964,331.7578,103.5,321.6621" style="stroke:#000000;stroke-width:1.5;"/><path d="M23,81.4883 L23.2802,81.4883 L22.4476,91.4659 L23.2577,101.4435 L23.5329,111.4211 L22.0488,121.3987 L22.8964,131.3763 L22.4313,141.3539 L22.4887,151.3315 L22.9091,161.3091 L22.0782,171.2867 L23.7382,181.2643 L22.1596,191.2419 L22.7363,201.2195 L23.5759,211.1971 L22.8856,221.1747 L23.091,231.1523 L22.9574,241.1299 L23.238,251.1076 L23.3188,261.0852 L23.7809,271.0628 L23.8947,281.0404 L23.9057,291.018 L23.3395,300.9956 L23.6181,310.9732 L23.9363,320.9508 L22.0384,330.9284 L23.9047,340.906 L22.6047,350.8836 L23.7117,360.8612 L22.34,370.8388 L22.9087,380.8164 L23.9888,390.794 L22.935,400.7716 L23.1404,410.7492 L23.4515,420.7268 L23.555,430.7044 L22.9948,440.682 L23.383,450.6596 L22.2368,460.6372 L23.3792,470.6148 L23.7309,480.5924 L23.5927,490.5701 L23.8174,500.5477 L22.3559,510.5253 L22.1304,520.5029 L23,530.4805 " fill="none" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;"/><path d="M127.5,81.4883 L127.7802,81.4883 L126.9476,91.4659 L127.7577,101.4435 L128.0329,111.4211 L126.5488,121.3987 L127.3964,131.3763 L126.9313,141.3539 L126.9887,151.3315 L127.4091,161.3091 L126.5782,171.2867 L128.2382,181.2643 L126.6596,191.2419 L127.2363,201.2195 L128.0759,211.1971 L127.3856,221.1747 L127.591,231.1523 L127.4574,241.1299 L127.738,251.1076 L127.8188,261.0852 L128.2809,271.0628 L128.3947,281.0404 L128.4057,291.018 L127.8395,300.9956 L128.1181,310.9732 L128.4363,320.9508 L126.5384,330.9284 L128.4047,340.906 L127.1047,350.8836 L128.2117,360.8612 L126.84,370.8388 L127.4087,380.8164 L128.4888,390.794 L127.435,400.7716 L127.6404,410.7492 L127.9515,420.7268 L128.055,430.7044 L127.4948,440.682 L127.883,450.6596 L126.7368,460.6372 L127.8792,470.6148 L128.2309,480.5924 L128.0927,490.5701 L128.3174,500.5477 L126.8559,510.5253 L126.6304,520.5029 L127.5,530.4805 " fill="none" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;"/><path d="M361,81.4883 L361.2802,81.4883 L360.4476,91.4659 L361.2577,101.4435 L361.5329,111.4211 L360.0488,121.3987 L360.8964,131.3763 L360.4313,141.3539 L360.4887,151.3315 L360.9091,161.3091 L360.0782,171.2867 L361.7382,181.2643 L360.1596,191.2419 L360.7363,201.2195 L361.5759,211.1971 L360.8856,221.1747 L361.091,231.1523 L360.9574,241.1299 L361.238,251.1076 L361.3188,261.0852 L361.7809,271.0628 L361.8947,281.0404 L361.9057,291.018 L361.3395,300.9956 L361.6181,310.9732 L361.9363,320.9508 L360.0384,330.9284 L361.9047,340.906 L360.6047,350.8836 L361.7117,360.8612 L360.34,370.8388 L360.9087,380.8164 L361.9888,390.794 L360.935,400.7716 L361.1404,410.7492 L361.4515,420.7268 L361.555,430.7044 L360.9948,440.682 L361.383,450.6596 L360.2368,460.6372 L361.3792,470.6148 L361.7309,480.5924 L361.5927,490.5701 L361.8174,500.5477 L360.3559,510.5253 L360.1304,520.5029 L361,530.4805 " fill="none" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;"/><path d="M602,81.4883 L602.2802,81.4883 L601.4476,91.4659 L602.2577,101.4435 L602.5329,111.4211 L601.0488,121.3987 L601.8964,131.3763 L601.4313,141.3539 L601.4887,151.3315 L601.9091,161.3091 L601.0782,171.2867 L602.7382,181.2643 L601.1596,191.2419 L601.7363,201.2195 L602.5759,211.1971 L601.8856,221.1747 L602.091,231.1523 L601.9574,241.1299 L602.238,251.1076 L602.3188,261.0852 L602.7809,271.0628 L602.8947,281.0404 L602.9057,291.018 L602.3395,300.9956 L602.6181,310.9732 L602.9363,320.9508 L601.0384,330.9284 L602.9047,340.906 L601.6047,350.8836 L602.7117,360.8612 L601.34,370.8388 L601.9087,380.8164 L602.9888,390.794 L601.935,400.7716 L602.1404,410.7492 L602.4515,420.7268 L602.555,430.7044 L601.9948,440.682 L602.383,450.6596 L601.2368,460.6372 L602.3792,470.6148 L602.7309,480.5924 L602.5927,490.5701 L602.8174,500.5477 L601.3559,510.5253 L601.1304,520.5029 L602,530.4805 " fill="none" style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="31" x="5" y="78.5352">User</text><polygon fill="#E2E2F0" points="31.5442,15.4459,30.3715,17.0482,28.9845,19.3951,27.0008,20.9767,24.9163,21.8415,23.2542,21.9166,21.118,20.8349,19.1023,20.1283,17.5724,18.6936,16.7699,17.0511,16.2939,15.7433,15.8277,14.0351,15.0709,12.5651,15.6525,11.1298,16.162,9.5576,18.074,8.3142,19.4192,6.7008,21.0843,6.165,23.0637,5.7037,25.6021,5.9778,26.9924,6.6335,28.6089,6.9307,30.5743,8.9443,31.2595,11.0701,31.5571,12.5206,31.22,14.9108" style="stroke:#181818;stroke-width:0.5;"/><path d="M23.5,21.5 L23.6868,21.5 L23.1317,26.9 L23.6718,32.3 L23.8553,37.7 L22.8659,43.1 L23.5,48.5 M10.5,29.5 L10.5,29.4309 L15.7,29.1209 L20.9,29.1591 L26.1,29.4394 L31.3,28.8854 L36.5,29.5 M23.5,48.5 L23.8719,48.8223 L20.4766,51.1331 L18.1672,54.3849 L15.9901,57.7515 L13.0424,60.4501 L10.5,63.5 M23.5,48.5 L23.5458,48.5397 L26.0785,51.4814 L28.8199,54.6039 L31.4606,57.6392 L34.2934,60.841 L36.5,63.5 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="31" x="5" y="543.0156">User</text><polygon fill="#E2E2F0" points="31.5442,556.4147,30.3715,558.017,28.9845,560.3638,27.0008,561.9454,24.9163,562.8103,23.2542,562.8853,21.118,561.8037,19.1023,561.0971,17.5724,559.6623,16.7699,558.0199,16.2939,556.712,15.8277,555.0038,15.0709,553.5338,15.6525,552.0986,16.162,550.5264,18.074,549.2829,19.4192,547.6695,21.0843,547.1338,23.0637,546.6724,25.6021,546.9465,26.9924,547.6022,28.6089,547.8994,30.5743,549.9131,31.2595,552.0389,31.5571,553.4894,31.22,555.8796" style="stroke:#181818;stroke-width:0.5;"/><path d="M23.5,562.4688 L23.6868,562.4688 L23.1317,567.8688 L23.6718,573.2688 L23.8553,578.6688 L22.8659,584.0688 L23.5,589.4688 M10.5,570.4688 L10.5,570.3997 L15.7,570.0896 L20.9,570.1279 L26.1,570.4082 L31.3,569.8542 L36.5,570.4688 M23.5,589.4688 L23.8719,589.7911 L20.4766,592.1018 L18.1672,595.3536 L15.9901,598.7202 L13.0424,601.4188 L10.5,604.4688 M23.5,589.4688 L23.5458,589.5085 L26.0785,592.4502 L28.8199,595.5727 L31.4606,598.608 L34.2934,601.8097 L36.5,604.4688 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><polygon fill="#E2E2F0" points="116,50,116,50.0701,120.6,49.8619,125.2,50.0644,129.8,50.1332,134.4,49.7622,139,50,138.9901,49.9761,139.2991,50.0151,139.6582,50.1748,140.052,50.4184,140.326,50.3729,140.7678,50.7322,140.9383,50.8029,140.7201,51.0054,140.9998,51.4141,141.3401,51.848,141.3271,52.1355,141.5,52.5,141.5227,52.5,141.4894,57.5977,141.5595,62.6953,141.5797,67.793,141.6952,72.8906,141.5,77.9883,141.7067,78.0739,141.5627,78.4285,141.2855,78.7279,141.2034,79.1081,141.1305,79.4921,140.7678,79.756,140.6758,79.534,140.5008,80.1114,140.0228,79.9576,139.7752,80.3598,139.2904,80.1894,139,80.4883,139,80.4654,134.4,80.7355,129.8,80.472,125.2,80.5234,120.6,80.6012,116,80.4883,116.0531,80.6165,115.6459,80.3406,115.3295,80.2838,114.8663,79.8727,114.6221,79.9901,114.2322,79.756,114.4011,79.826,114.2227,79.4592,114.1281,79.1271,113.6441,78.6338,113.4456,78.2586,113.5,77.9883,113.2929,77.9883,113.4804,72.8906,113.4345,67.793,113.7271,62.6953,113.4418,57.5977,113.5,52.5,113.3944,52.4562,113.7167,52.1756,113.5875,51.7078,113.7795,51.3731,114.2856,51.1686,114.2322,50.7322,114.2878,50.8664,114.6795,50.812,114.8983,50.3402,115.3336,50.3912,115.7218,50.3283,116,50" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="14" x="120.5" y="70.5352">UI</text><polygon fill="#E2E2F0" points="116,529.4805,116,529.5505,120.6,529.3424,125.2,529.5449,129.8,529.6137,134.4,529.2427,139,529.4805,138.9901,529.4565,139.2991,529.4956,139.6582,529.6553,140.052,529.8988,140.326,529.8533,140.7678,530.2127,140.9383,530.2833,140.7201,530.4859,140.9998,530.8946,141.3401,531.3285,141.3271,531.616,141.5,531.9805,141.5227,531.9805,141.4894,537.0781,141.5595,542.1758,141.5797,547.2734,141.6952,552.3711,141.5,557.4688,141.7067,557.5544,141.5627,557.909,141.2855,558.2083,141.2034,558.5885,141.1305,558.9725,140.7678,559.2365,140.6758,559.0144,140.5008,559.5919,140.0228,559.4381,139.7752,559.8402,139.2904,559.6699,139,559.9688,139,559.9459,134.4,560.216,129.8,559.9525,125.2,560.0039,120.6,560.0816,116,559.9688,116.0531,560.0969,115.6459,559.8211,115.3295,559.7643,114.8663,559.3531,114.6221,559.4705,114.2322,559.2365,114.4011,559.3064,114.2227,558.9397,114.1281,558.6076,113.6441,558.1142,113.4456,557.7391,113.5,557.4688,113.2929,557.4688,113.4804,552.3711,113.4345,547.2734,113.7271,542.1758,113.4418,537.0781,113.5,531.9805,113.3944,531.9367,113.7167,531.656,113.5875,531.1883,113.7795,530.8536,114.2856,530.649,114.2322,530.2127,114.2878,530.3469,114.6795,530.2924,114.8983,529.8207,115.3336,529.8717,115.7218,529.8087,116,529.4805" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="14" x="120.5" y="550.0156">UI</text><polygon fill="#E2E2F0" points="286.5,50,286.5,50.2102,296.5,49.5857,306.5,50.1933,316.5,50.3997,326.5,49.2866,336.5,49.9223,346.5,49.5735,356.5,49.6165,366.5,49.9318,376.5,49.3086,386.5,50.5536,396.5,49.3697,406.5,49.8022,416.5,50.4319,426.5,49.9142,436.5,50,436.5087,50.021,436.8495,50.1366,437.2299,50.3479,437.5912,50.513,437.9889,50.7662,438.2678,50.7322,438.4744,50.8178,438.6234,51.1724,438.6391,51.4718,438.8499,51.852,439.0698,52.236,439,52.5,438.7596,52.5,439.2262,57.5977,438.9012,62.6953,439.1779,67.793,438.835,72.8906,439,77.9883,438.9789,77.9795,439.0819,78.4364,438.6921,78.6892,438.5931,79.0624,438.5185,79.4457,438.2678,79.756,438.3209,79.8842,437.9137,79.9013,437.5973,80.1374,437.1341,80.0191,436.8898,80.4294,436.5,80.4883,436.5,81.0365,426.5,80.9328,416.5,81.1013,406.5,80.0052,396.5,79.8361,386.5,79.8669,376.5,80.4294,366.5,80.2918,356.5,81.1697,346.5,80.3136,336.5,80.1452,326.5,80.7165,316.5,79.8214,306.5,79.9692,296.5,81.1372,286.5,80.4883,286.5556,80.6224,286.2401,80.568,285.7518,80.0963,285.4801,80.1472,285.1611,80.0843,284.7322,79.756,284.5868,79.6958,284.5563,79.3903,284.4781,79.065,284.4936,78.7785,284.1452,78.3413,284,77.9883,284.1542,77.9883,283.8154,72.8906,283.7742,67.793,284.1679,62.6953,283.761,57.5977,284,52.5,284.1567,52.5649,284.2101,52.1728,284.2104,51.7587,284.3304,51.3942,284.7271,51.1443,284.7322,50.7322,284.694,50.6401,285.1613,50.7681,285.3688,50.2691,285.8717,50.483,286.2082,50.2956,286.5,50" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="141" x="291" y="70.5352">React Query Context</text><polygon fill="#E2E2F0" points="286.5,529.4805,286.5,529.6907,296.5,529.0661,306.5,529.6738,316.5,529.8801,326.5,528.7671,336.5,529.4028,346.5,529.054,356.5,529.097,366.5,529.4123,376.5,528.7891,386.5,530.0341,396.5,528.8502,406.5,529.2827,416.5,529.9124,426.5,529.3947,436.5,529.4805,436.5087,529.5015,436.8495,529.6171,437.2299,529.8283,437.5912,529.9935,437.9889,530.2466,438.2678,530.2127,438.4744,530.2983,438.6234,530.6529,438.6391,530.9523,438.8499,531.3325,439.0698,531.7165,439,531.9805,438.7596,531.9805,439.2262,537.0781,438.9012,542.1758,439.1779,547.2734,438.835,552.3711,439,557.4688,438.9789,557.46,439.0819,557.9169,438.6921,558.1696,438.5931,558.5428,438.5185,558.9262,438.2678,559.2365,438.3209,559.3647,437.9137,559.3818,437.5973,559.6179,437.1341,559.4996,436.8898,559.9099,436.5,559.9688,436.5,560.5169,426.5,560.4133,416.5,560.5818,406.5,559.4857,396.5,559.3166,386.5,559.3473,376.5,559.9099,366.5,559.7722,356.5,560.6502,346.5,559.7941,336.5,559.6257,326.5,560.197,316.5,559.3019,306.5,559.4496,296.5,560.6177,286.5,559.9688,286.5556,560.1029,286.2401,560.0485,285.7518,559.5768,285.4801,559.6277,285.1611,559.5648,284.7322,559.2365,284.5868,559.1763,284.5563,558.8707,284.4781,558.5455,284.4936,558.259,284.1452,557.8218,284,557.4688,284.1542,557.4688,283.8154,552.3711,283.7742,547.2734,284.1679,542.1758,283.761,537.0781,284,531.9805,284.1567,532.0454,284.2101,531.6533,284.2104,531.2392,284.3304,530.8747,284.7271,530.6248,284.7322,530.2127,284.694,530.1205,285.1613,530.2485,285.3688,529.7496,285.8717,529.9635,286.2082,529.7761,286.5,529.4805" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="141" x="291" y="550.0156">React Query Context</text><polygon fill="#E2E2F0" points="576.5,50,576.5,50.2102,586.9,49.5857,597.3,50.1933,607.7,50.3997,618.1,49.2866,628.5,50,628.4901,49.9761,628.7991,50.0151,629.1582,50.1748,629.552,50.4184,629.826,50.3729,630.2678,50.7322,630.4383,50.8029,630.2201,51.0054,630.4998,51.4141,630.8401,51.848,630.8271,52.1355,631,52.5,631.0227,52.5,630.9894,57.5977,631.0595,62.6953,631.0797,67.793,631.1952,72.8906,631,77.9883,631.2067,78.0739,631.0627,78.4285,630.7855,78.7279,630.7034,79.1081,630.6305,79.4921,630.2678,79.756,630.1758,79.534,630.0008,80.1114,629.5228,79.9576,629.2752,80.3598,628.7904,80.1894,628.5,80.4883,628.5,80.4198,618.1,81.2299,607.7,80.4395,597.3,80.5936,586.9,80.8269,576.5,80.4883,576.5531,80.6165,576.1459,80.3406,575.8295,80.2838,575.3663,79.8727,575.1221,79.9901,574.7322,79.756,574.9011,79.826,574.7227,79.4592,574.6281,79.1271,574.1441,78.6338,573.9456,78.2586,574,77.9883,573.7929,77.9883,573.9804,72.8906,573.9345,67.793,574.2271,62.6953,573.9418,57.5977,574,52.5,573.8944,52.4562,574.2167,52.1756,574.0875,51.7078,574.2795,51.3731,574.7856,51.1686,574.7322,50.7322,574.7878,50.8664,575.1795,50.812,575.3983,50.3402,575.8336,50.3912,576.2218,50.3283,576.5,50" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="43" x="581" y="70.5352">Server</text><polygon fill="#E2E2F0" points="576.5,529.4805,576.5,529.6907,586.9,529.0661,597.3,529.6738,607.7,529.8801,618.1,528.7671,628.5,529.4805,628.4901,529.4565,628.7991,529.4956,629.1582,529.6553,629.552,529.8988,629.826,529.8533,630.2678,530.2127,630.4383,530.2833,630.2201,530.4859,630.4998,530.8946,630.8401,531.3285,630.8271,531.616,631,531.9805,631.0227,531.9805,630.9894,537.0781,631.0595,542.1758,631.0797,547.2734,631.1952,552.3711,631,557.4688,631.2067,557.5544,631.0627,557.909,630.7855,558.2083,630.7034,558.5885,630.6305,558.9725,630.2678,559.2365,630.1758,559.0144,630.0008,559.5919,629.5228,559.4381,629.2752,559.8402,628.7904,559.6699,628.5,559.9688,628.5,559.9003,618.1,560.7104,607.7,559.92,597.3,560.0741,586.9,560.3074,576.5,559.9688,576.5531,560.0969,576.1459,559.8211,575.8295,559.7643,575.3663,559.3531,575.1221,559.4705,574.7322,559.2365,574.9011,559.3064,574.7227,558.9397,574.6281,558.6076,574.1441,558.1142,573.9456,557.7391,574,557.4688,573.7929,557.4688,573.9804,552.3711,573.9345,547.2734,574.2271,542.1758,573.9418,537.0781,574,531.9805,573.8944,531.9367,574.2167,531.656,574.0875,531.1883,574.2795,530.8536,574.7856,530.649,574.7322,530.2127,574.7878,530.3469,575.1795,530.2924,575.3983,529.8207,575.8336,529.8717,576.2218,529.8087,576.5,529.4805" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="43" x="581" y="550.0156">Server</text><polygon fill="#181818" points="115.5,108.7988,115.526,108.8639,117.4487,109.4706,119.5239,110.4586,121.5495,111.3225,123.4117,111.778,125.5,112.7988,125.4904,112.7748,123.4472,113.4668,121.4525,114.2801,119.4916,115.1777,117.4144,115.7849,115.5,116.7988,115.6305,116.9293,116.1514,115.8503,117.0534,115.1522,118.0018,114.5006,118.6798,113.5786,119.5,112.7988,119.5161,112.8149,118.6925,111.9913,117.9421,111.2409,117.1564,110.4552,116.438,109.7369,115.5,108.7988" style="stroke:#181818;stroke-width:1.0;"/><path d="M23.5,112.7988 L23.5,113.0791 L33.3,112.2464 L43.1,113.0565 L52.9,113.3317 L62.7,111.8476 L72.5,112.6952 L82.3,112.2302 L92.1,112.2875 L101.9,112.708 L111.7,111.877 L121.5,112.7988 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="80" x="30.5" y="108.0566">Clique "Like"</text><polygon fill="#181818" points="349.5,138.1094,349.526,138.1744,351.4487,138.7811,353.5239,139.7692,355.5495,140.6331,357.4117,141.0886,359.5,142.1094,359.4904,142.0853,357.4472,142.7774,355.4525,143.5907,353.4916,144.4883,351.4144,145.0954,349.5,146.1094,349.6305,146.2399,350.1514,145.1608,351.0534,144.4628,352.0018,143.8112,352.6798,142.8892,353.5,142.1094,353.5161,142.1255,352.6925,141.3018,351.9421,140.5515,351.1564,139.7657,350.438,139.0474,349.5,138.1094" style="stroke:#181818;stroke-width:1.0;"/><path d="M127.5,142.1094 L127.5,142.3896 L137.413,141.5569 L147.3261,142.3671 L157.2391,142.6423 L167.1522,141.1582 L177.0652,142.0058 L186.9783,141.5407 L196.8913,141.598 L206.8043,142.0185 L216.7174,141.1875 L226.6304,142.8476 L236.5435,141.269 L246.4565,141.8457 L256.3696,142.6853 L266.2826,141.995 L276.1957,142.2004 L286.1087,142.0668 L296.0217,142.3474 L305.9348,142.4282 L315.8478,142.8903 L325.7609,143.0041 L335.6739,143.0151 L345.587,142.4489 L355.5,142.1094 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="67" x="134.5" y="137.3672">onMutate()</text><path d="M361.5,171.4199 L361.5,171.5133 L369.9,171.2358 L378.3,171.5058 L386.7,171.5976 L395.1,171.1029 L403.5,171.4199 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M403.5,171.4199 L403.5934,171.4199 L403.3159,174.0199 L403.5859,176.6199 L403.6776,179.2199 L403.1829,181.8199 L403.5,184.4199 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M362.5,184.4199 L362.5,184.5133 L370.7,184.2358 L378.9,184.5058 L387.1,184.5976 L395.3,184.1029 L403.5,184.4199 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="372.5,180.4199,372.526,180.485,370.4487,181.0917,368.5239,182.0797,366.5495,182.9436,364.4117,183.3991,362.5,184.4199,362.4904,184.3959,364.4472,185.0879,366.4525,185.9012,368.4916,186.7988,370.4144,187.4059,372.5,188.4199,372.6305,188.5504,371.5514,187.4714,370.8534,186.7733,370.2018,186.1217,369.2798,185.1997,368.5,184.4199,368.5161,184.436,369.2925,183.6124,370.1421,182.862,370.9564,182.0763,371.838,181.358,372.5,180.4199" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="176" x="368.5" y="166.6777">1. Annule requ&#234;tes en cours</text><path d="M361.5,213.7305 L361.5,213.8239 L369.9,213.5463 L378.3,213.8164 L386.7,213.9081 L395.1,213.4134 L403.5,213.7305 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M403.5,213.7305 L403.5934,213.7305 L403.3159,216.3305 L403.5859,218.9305 L403.6776,221.5305 L403.1829,224.1305 L403.5,226.7305 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M362.5,226.7305 L362.5,226.8239 L370.7,226.5463 L378.9,226.8164 L387.1,226.9081 L395.3,226.4134 L403.5,226.7305 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="372.5,222.7305,372.526,222.7955,370.4487,223.4022,368.5239,224.3903,366.5495,225.2542,364.4117,225.7097,362.5,226.7305,362.4904,226.7064,364.4472,227.3985,366.4525,228.2118,368.4916,229.1094,370.4144,229.7165,372.5,230.7305,372.6305,230.861,371.5514,229.7819,370.8534,229.0839,370.2018,228.4323,369.2798,227.5103,368.5,226.7305,368.5161,226.7466,369.2925,225.9229,370.1421,225.1725,370.9564,224.3868,371.838,223.6685,372.5,222.7305" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="227" x="368.5" y="208.9883">2. Snapshot (sauvegarde &#233;tat actuel)</text><polygon fill="#181818" points="138.5,262.6963,138.526,262.7613,136.4487,263.3681,134.5239,264.3561,132.5495,265.22,130.4117,265.6755,128.5,266.6963,128.4904,266.6722,130.4472,267.3643,132.4525,268.1776,134.4916,269.0752,136.4144,269.6823,138.5,270.6963,138.6305,270.8268,137.5514,269.7477,136.8534,269.0497,136.2018,268.3981,135.2798,267.4761,134.5,266.6963,134.5161,266.7124,135.2925,265.8888,136.1421,265.1384,136.9564,264.3527,137.838,263.6343,138.5,262.6963" style="stroke:#181818;stroke-width:1.0;"/><path d="M132.5,266.6963 L132.5,266.9765 L142.413,266.1439 L152.3261,266.954 L162.2391,267.2292 L172.1522,265.7451 L182.0652,266.5927 L191.9783,266.1276 L201.8913,266.185 L211.8043,266.6054 L221.7174,265.7745 L231.6304,267.4345 L241.5435,265.8559 L251.4565,266.4326 L261.3696,267.2722 L271.2826,266.5819 L281.1957,266.7873 L291.1087,266.6537 L301.0217,266.9343 L310.9348,267.0151 L320.8478,267.4772 L330.7609,267.591 L340.6739,267.602 L350.587,267.0358 L360.5,266.6963 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="210" x="144.5" y="261.9541">3. Force l'&#233;tat &#224; "Lik&#233;" (Optimiste)</text><path d="M366,239.7305 L366.1868,239.7305 L365.6317,247.7305 L366.1718,255.7305 L366.3553,263.7305 L365.3659,271.7305 L366,279.7305 L366,279.5232 L376,278.5932 L386,278.7078 L396,279.5487 L406,277.8868 L416,281.2068 L426,278.0497 L436,279.2031 L446,280.8823 L456,279.5017 L466,279.9124 L476,279.6453 L486,280.2065 L496,280.3682 L506,281.2923 L516,281.5199 L526,281.5418 L536,280.4095 L546,280.9667 L556,279.7305 L556.6242,279.7305 L555.3589,273.7305 L556.6031,267.7305 L555.7364,261.7305 L556.4745,255.7305 L556,249.7305 L555.6889,249.4193 L553.9569,247.6874 L552.4661,246.1966 L549.9694,243.6998 L548.0662,241.7967 L546,239.7305 L546,240.6335 L536,240.8404 L526,239.7201 L516,240.4964 L506,238.204 L496,240.4888 L486,241.1923 L476,240.9159 L466,241.3652 L456,238.4423 L446,237.9913 L436,238.0734 L426,239.5735 L416,239.2064 L406,241.5476 L396,239.2647 L386,238.8157 L376,240.3392 L366,239.7305 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M546,239.7305 L545.4073,239.7305 L545.5386,241.7305 L546.5768,243.7305 L546.3873,245.7305 L546.6529,247.7305 L546,249.7305 L546,249.4444 L548,250.0142 L550,250.2553 L552,249.3106 L554,249.6453 L556,249.7305 L556.0792,249.8097 L554.4097,248.1401 L551.9974,245.7278 L550.2907,244.0212 L547.6519,241.3824 L546,239.7305 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="169" x="372" y="257.2988">L'utilisateur voit le r&#233;sultat</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="118" x="372" y="272.6094">INSTANTAN&#201;MENT</text><polygon fill="#181818" points="590.5,302.6621,590.526,302.7272,592.4487,303.3339,594.5239,304.3219,596.5495,305.1858,598.4117,305.6413,600.5,306.6621,600.4904,306.6381,598.4472,307.3301,596.4525,308.1434,594.4916,309.041,592.4144,309.6481,590.5,310.6621,590.6305,310.7926,591.1514,309.7136,592.0534,309.0155,593.0018,308.3639,593.6798,307.4419,594.5,306.6621,594.5161,306.6782,593.6925,305.8546,592.9421,305.1042,592.1564,304.3185,591.438,303.6002,590.5,302.6621" style="stroke:#181818;stroke-width:1.0;"/><path d="M361.5,306.6621 L361.5,306.9424 L371.2917,306.1097 L381.0833,306.9198 L390.875,307.195 L400.6667,305.7109 L410.4583,306.5585 L420.25,306.0935 L430.0417,306.1508 L439.8333,306.5712 L449.625,305.7403 L459.4167,307.4003 L469.2083,305.8217 L479,306.3984 L488.7917,307.238 L498.5833,306.5477 L508.375,306.7531 L518.1667,306.6195 L527.9583,306.9001 L537.75,306.981 L547.5417,307.443 L557.3333,307.5568 L567.125,307.5678 L576.9167,307.0016 L586.7083,307.2802 L596.5,306.6621 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="128" x="368.5" y="301.9199">Envoie requ&#234;te POST</text><path d="M103.5,321.6621 L103.5,322.2226 L113.8333,320.5573 L124.1667,322.1775 L134.5,322.7279 L144.8333,319.7597 L155.1667,321.4549 L165.5,321.6621 L165.1209,321.6621 L165.1591,323.1242 L165.4394,324.5863 L164.8854,326.0484 L165.9921,327.5105 L165.5,328.9727 L165.1038,328.5765 L163.3757,330.8484 L161.7715,333.2442 L159.4461,334.9187 L157.5429,337.0155 L155.5,338.9727 L155.5,338.8875 L145.1,339.4487 L134.7,339.6103 L124.3,340.5345 L113.9,340.7621 L103.5,338.9727 L104.1038,338.9727 L103.7263,335.5105 L103.9121,332.0484 L104.1242,328.5863 L102.8589,325.1242 L103.5,321.6621 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.5;"/><polygon fill="none" points="103.5,321.6621,103.5,321.8723,113.4537,321.2478,123.4074,321.8554,133.3611,322.0618,143.3148,320.9487,153.2685,321.5844,163.2222,321.2356,173.1759,321.2786,183.1296,321.594,193.0833,320.9707,203.037,322.2158,212.9907,321.0318,222.9444,321.4643,232.8981,322.0941,242.8519,321.5763,252.8056,321.7303,262.7593,321.6302,272.713,321.8406,282.6667,321.9012,292.6204,322.2478,302.5741,322.3332,312.5278,322.3414,322.4815,321.9167,332.4352,322.1257,342.3889,322.3643,352.3426,320.9409,362.2963,322.3406,372.25,321.3656,382.2037,322.1959,392.1574,321.1671,402.1111,321.5936,412.0648,322.4037,422.0185,321.6134,431.9722,321.7674,441.9259,322.0007,451.8796,322.0783,461.8333,321.6582,471.787,321.9493,481.7407,321.0897,491.6944,321.9465,501.6481,322.2103,511.6019,322.1066,521.5556,322.2751,531.5093,321.179,541.463,321.0099,551.4167,321.0407,561.3704,321.6032,571.3241,321.4656,581.2778,322.3435,591.2315,321.4874,601.1852,321.3191,611.1389,321.8904,621.0926,320.9953,631.0463,321.143,641,321.6621,641.649,321.6621,641.4357,331.7578,641.7345,341.8535,640.6782,351.9492,641.3192,362.0449,641.5904,372.1406,640.5276,382.2363,640.9041,392.332,641.126,402.4277,641.6518,412.5234,640.9958,422.6191,641.4626,432.7148,640.4462,442.8105,640.3227,452.9063,641.5036,463.002,640.2831,473.0977,641.509,483.1934,641.2066,493.2891,640.7321,503.3848,641,513.4805,641,513.1267,631.0463,513.9392,621.0926,513.1811,611.1389,514.0723,601.1852,512.9277,591.2315,514.0979,581.2778,513.9648,571.3241,513.7254,561.3704,513.5277,551.4167,514.2071,541.463,514.094,531.5093,513.6497,521.5556,513.7487,511.6019,513.3502,501.6481,514.1969,491.6944,513.6353,481.7407,513.653,471.787,512.8721,461.8333,513.0752,451.8796,514.0112,441.9259,513.9102,431.9722,513.4375,422.0185,513.1583,412.0648,513.2615,402.1111,512.7943,392.1574,513.8952,382.2037,514.22,372.25,514.0069,362.2963,514.1754,352.3426,513.3437,342.3889,513.5677,332.4352,513.0929,322.4815,513.7645,312.5278,513.7272,302.5741,514.0329,292.6204,513.2508,282.6667,513.3461,272.713,513.9239,262.7593,514.0478,252.8056,512.9679,242.8519,513.2866,232.8981,513.6297,222.9444,512.8696,212.9907,513.8339,203.037,513.7385,193.0833,513.3797,183.1296,513.6227,173.1759,514.2091,163.2222,513.1676,153.2685,513.7955,143.3148,513.7661,133.3611,513.5962,123.4074,513.6214,113.4537,513.5939,103.5,513.4805,102.8758,513.4805,103.0992,503.3848,103.0385,493.2891,103.5638,483.1934,103.5881,473.0977,103.6617,463.002,103.209,452.9063,103.4325,442.8105,103.3798,432.7148,104.0769,422.6191,103.9266,412.5234,103.0145,402.4277,103.4271,392.332,102.9228,382.2363,103.7884,372.1406,104.1085,362.0449,104.0446,351.9492,103.0644,341.8535,103.964,331.7578,103.5,321.6621" style="stroke:#000000;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="118.5" y="335.2305">alt</text><text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="45" x="180.5" y="334.2969">[Succ&#232;s]</text><polygon fill="#181818" points="372.5,356.2832,372.526,356.3483,370.4487,356.955,368.5239,357.943,366.5495,358.8069,364.4117,359.2624,362.5,360.2832,362.4904,360.2592,364.4472,360.9512,366.4525,361.7645,368.4916,362.6621,370.4144,363.2692,372.5,364.2832,372.6305,364.4137,371.5514,363.3346,370.8534,362.6366,370.2018,361.985,369.2798,361.063,368.5,360.2832,368.5161,360.2993,369.2925,359.4757,370.1421,358.7253,370.9564,357.9396,371.838,357.2213,372.5,356.2832" style="stroke:#181818;stroke-width:1.0;"/><path d="M366.5,360.2832 L366.5,360.5634 L376.2917,359.7308 L386.0833,360.5409 L395.875,360.8161 L405.6667,359.332 L415.4583,360.1796 L425.25,359.7145 L435.0417,359.7719 L444.8333,360.1923 L454.625,359.3614 L464.4167,361.0214 L474.2083,359.4428 L484,360.0195 L493.7917,360.8591 L503.5833,360.1688 L513.375,360.3742 L523.1667,360.2406 L532.9583,360.5212 L542.75,360.602 L552.5417,361.0641 L562.3333,361.1779 L572.125,361.1889 L581.9167,360.6227 L591.7083,360.9013 L601.5,360.2832 " fill="none" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="46" x="378.5" y="355.541">200 OK</text><path d="M361.5,389.5938 L361.5,389.6872 L369.9,389.4096 L378.3,389.6797 L386.7,389.7714 L395.1,389.2767 L403.5,389.5938 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M403.5,389.5938 L403.5934,389.5938 L403.3159,392.1938 L403.5859,394.7938 L403.6776,397.3938 L403.1829,399.9938 L403.5,402.5938 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M362.5,402.5938 L362.5,402.6872 L370.7,402.4096 L378.9,402.6797 L387.1,402.7714 L395.3,402.2767 L403.5,402.5938 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="372.5,398.5938,372.526,398.6588,370.4487,399.2655,368.5239,400.2536,366.5495,401.1174,364.4117,401.573,362.5,402.5938,362.4904,402.5697,364.4472,403.2618,366.4525,404.0751,368.4916,404.9727,370.4144,405.5798,372.5,406.5938,372.6305,406.7242,371.5514,405.6452,370.8534,404.9471,370.2018,404.2956,369.2798,403.3735,368.5,402.5938,368.5161,402.6098,369.2925,401.7862,370.1421,401.0358,370.9564,400.2501,371.838,399.5318,372.5,398.5938" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="205" x="368.5" y="384.8516">Invalide le cache (refetch propre)</text><path d="M103.5,411.5938 L103.5,411.874 L113.4537,411.0413 L123.4074,411.8515 L133.3611,412.1267 L143.3148,410.6426 L153.2685,411.4901 L163.2222,411.0251 L173.1759,411.0824 L183.1296,411.5029 L193.0833,410.6719 L203.037,412.3319 L212.9907,410.7534 L222.9444,411.3301 L232.8981,412.1697 L242.8519,411.4794 L252.8056,411.6847 L262.7593,411.5512 L272.713,411.8318 L282.6667,411.9126 L292.6204,412.3747 L302.5741,412.4885 L312.5278,412.4994 L322.4815,411.9333 L332.4352,412.2119 L342.3889,412.5301 L352.3426,410.6322 L362.2963,412.4984 L372.25,411.1984 L382.2037,412.3055 L392.1574,410.9337 L402.1111,411.5024 L412.0648,412.5826 L422.0185,411.5288 L431.9722,411.7342 L441.9259,412.0453 L451.8796,412.1487 L461.8333,411.5885 L471.787,411.9767 L481.7407,410.8305 L491.6944,411.9729 L501.6481,412.3247 L511.6019,412.1865 L521.5556,412.4111 L531.5093,410.9496 L541.463,410.7242 L551.4167,410.7652 L561.3704,411.5152 L571.3241,411.3317 L581.2778,412.5023 L591.2315,411.3608 L601.1852,411.1363 L611.1389,411.8981 L621.0926,410.7046 L631.0463,410.9016 L641,411.5938 " fill="none" style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="43" x="108.5" y="422.2285">[Erreur]</text><polygon fill="#181818" points="372.5,442.8594,372.526,442.9244,370.4487,443.5311,368.5239,444.5192,366.5495,445.3831,364.4117,445.8386,362.5,446.8594,362.4904,446.8353,364.4472,447.5274,366.4525,448.3407,368.4916,449.2383,370.4144,449.8454,372.5,450.8594,372.6305,450.9899,371.5514,449.9108,370.8534,449.2128,370.2018,448.5612,369.2798,447.6392,368.5,446.8594,368.5161,446.8755,369.2925,446.0518,370.1421,445.3015,370.9564,444.5157,371.838,443.7974,372.5,442.8594" style="stroke:#181818;stroke-width:1.0;"/><path d="M366.5,446.8594 L366.5,447.1396 L376.2917,446.3069 L386.0833,447.1171 L395.875,447.3923 L405.6667,445.9082 L415.4583,446.7558 L425.25,446.2907 L435.0417,446.348 L444.8333,446.7685 L454.625,445.9375 L464.4167,447.5976 L474.2083,446.019 L484,446.5957 L493.7917,447.4353 L503.5833,446.745 L513.375,446.9504 L523.1667,446.8168 L532.9583,447.0974 L542.75,447.1782 L552.5417,447.6403 L562.3333,447.7541 L572.125,447.7651 L581.9167,447.1989 L591.7083,447.4775 L601.5,446.8594 " fill="none" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="58" x="378.5" y="442.1172">500 Error</text><polygon fill="#181818" points="138.5,472.1699,138.526,472.235,136.4487,472.8417,134.5239,473.8297,132.5495,474.6936,130.4117,475.1491,128.5,476.1699,128.4904,476.1459,130.4472,476.8379,132.4525,477.6512,134.4916,478.5488,136.4144,479.1559,138.5,480.1699,138.6305,480.3004,137.5514,479.2214,136.8534,478.5233,136.2018,477.8717,135.2798,476.9497,134.5,476.1699,134.5161,476.186,135.2925,475.3624,136.1421,474.612,136.9564,473.8263,137.838,473.108,138.5,472.1699" style="stroke:#181818;stroke-width:1.0;"/><path d="M132.5,476.1699 L132.5,476.4502 L142.413,475.6175 L152.3261,476.4276 L162.2391,476.7028 L172.1522,475.2187 L182.0652,476.0663 L191.9783,475.6013 L201.8913,475.6586 L211.8043,476.079 L221.7174,475.2481 L231.6304,476.9081 L241.5435,475.3295 L251.4565,475.9062 L261.3696,476.7459 L271.2826,476.0556 L281.1957,476.2609 L291.1087,476.1273 L301.0217,476.408 L310.9348,476.4888 L320.8478,476.9508 L330.7609,477.0647 L340.6739,477.0756 L350.587,476.5094 L360.5,476.1699 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="197" x="144.5" y="471.4277">Rollback (Restaure le Snapshot)</text><polygon fill="#181818" points="138.5,501.4805,138.526,501.5455,136.4487,502.1522,134.5239,503.1403,132.5495,504.0042,130.4117,504.4597,128.5,505.4805,128.4904,505.4564,130.4472,506.1485,132.4525,506.9618,134.4916,507.8594,136.4144,508.4665,138.5,509.4805,138.6305,509.611,137.5514,508.5319,136.8534,507.8339,136.2018,507.1823,135.2798,506.2603,134.5,505.4805,134.5161,505.4966,135.2925,504.6729,136.1421,503.9225,136.9564,503.1368,137.838,502.4185,138.5,501.4805" style="stroke:#181818;stroke-width:1.0;"/><path d="M132.5,505.4805 L132.5,505.7607 L142.413,504.928 L152.3261,505.7382 L162.2391,506.0134 L172.1522,504.5293 L182.0652,505.3769 L191.9783,504.9118 L201.8913,504.9691 L211.8043,505.3896 L221.7174,504.5586 L231.6304,506.2187 L241.5435,504.6401 L251.4565,505.2168 L261.3696,506.0564 L271.2826,505.3661 L281.1957,505.5715 L291.1087,505.4379 L301.0217,505.7185 L310.9348,505.7993 L320.8478,506.2614 L330.7609,506.3752 L340.6739,506.3861 L350.587,505.82 L360.5,505.4805 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="125" x="144.5" y="500.7383">Affiche Toast Erreur</text><!--SRC=[TL3DJW8n4BxtAIPxOJb8_8aN3oQ4O48KKC2Rbre6jw6sotIA-WY-XKVnDVR57C2DRe993stdc-ylBgqlDUbdABIVlv1bHWzC2PKs70Zk8v8I15jZI-qPxWUDPpP10S9TGdg3Nl2Chvo1ZlMz0PuYhOLERKdXw5Auu09wpguIGdPZbvWf-PB1px9CWnycrenvMzMVZVb91xhU9uT0k4hL5sC4IM12edXuuxG3Kw_BM0I6FEgqnYTDSuHg8peWOHAwXjZEvLa7hW8P1DVQ0wkFdULgaq4-Bja-syZOLZwmMB5F1L_0JIknTJQA_KIm3fPXwxFQnEI4ui4FHjDPToIdUX_sHpFrLtNVbIZtlMp-neFRyNIcj9Csap7LPrHGOu-QEO-FONmjquCj3FnQEoknnP7Hfa382HV8fe2IGaaI1Lr4w1E9-VyqpaL3486QChl69i6vHssMa4ymiawqqwghRn_Ow2uMTkja5dJaMXdz_1i0]--></g></svg></div></section><section class="chapter"><h3 id="exemple-concret-usemutation" data-toc="exemple-concret-usemutation">Exemple Concret : useMutation</h3><p id="z3xnnjc_111">C'est la partie la plus complexe mais la plus puissante. Nous utilisons <code class="code" id="z3xnnjc_113">onMutate</code> pour mettre &agrave; jour le cache manuellement avant m&ecirc;me que la requ&ecirc;te ne parte.</p><div class="code-block" data-lang="tsx">
+import {useMutation, useQueryClient} from '@tanstack/react-query';
+
+const queryClient = useQueryClient();
+
+const mutation = useMutation({
+    mutationFn: (newTodo: string) =&gt; postTodoToServer(newTodo),
+
+    // Appelé AVANT que la mutation ne s'exécute
+    onMutate: async (newTodo) =&gt; {
+        // 1. Annuler les refetchs en cours pour ne pas écraser notre mise à jour optimiste
+        await queryClient.cancelQueries({queryKey: ['todos']});
+
+        // 2. Sauvegarder l'état actuel (pour pouvoir revenir en arrière en cas d'erreur)
+        const previousTodos = queryClient.getQueryData(['todos']);
+
+        // 3. Mettre à jour le cache de manière optimiste
+        queryClient.setQueryData(['todos'], (old: any[]) =&gt; [
+            ...old,
+            {id: Date.now(), title: newTodo, temp: true}, // Fake ID
+        ]);
+
+        // Retourne le contexte pour le rollback
+        return {previousTodos};
+    },
+
+    // En cas d'erreur
+    onError: (err, newTodo, context) =&gt; {
+        // 4. On remet les données comme avant
+        queryClient.setQueryData(['todos'], context?.previousTodos);
+    },
+
+    // Dans tous les cas (succès ou erreur)
+    onSettled: () =&gt; {
+        // 5. On demande au serveur la vraie liste pour être sûr d'être synchro
+        queryClient.invalidateQueries({queryKey: ['todos']});
+    },
+});
+</div></section><section class="chapter"><h3 id="exercice-3-todo-list-optimiste" data-toc="exercice-3-todo-list-optimiste">Exercice 3 : Todo List Optimiste</h3><p id="z3xnnjc_114">Cr&eacute;ez une simple liste de t&acirc;ches. Le bouton &quot;Ajouter&quot; doit ajouter l'&eacute;l&eacute;ment &agrave; la liste <span class="control" id="z3xnnjc_116">imm&eacute;diatement</span>. Simulez une requ&ecirc;te serveur lente (2 secondes) dans <code class="code" id="z3xnnjc_117">mutationFn</code>. L'&eacute;l&eacute;ment doit appara&icirc;tre instantan&eacute;ment.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h4></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React, {useState} from 'react';
+import {
+    View, Text, TextInput, Button, FlatList, StyleSheet
+} from 'react-native';
+import {
+    useQuery, useMutation, useQueryClient, QueryClient, QueryClientProvider
+} from '@tanstack/react-query';
+
+// --- Simulation API ---
+let SERVER_TODOS = [{id: 1, text: &quot;Acheter du pain&quot;}];
+
+const fetchTodos = async () =&gt; {
+    await new Promise(r =&gt; setTimeout(r, 500));
+    return [...SERVER_TODOS];
+};
+
+const addTodoApi = async (text: string) =&gt; {
+    await new Promise(r =&gt; setTimeout(r, 2000)); // 2 secondes de latence !
+    const newTodo = {id: Date.now(), text};
+    SERVER_TODOS.push(newTodo);
+    return newTodo;
+};
+
+// --- Composant Principal ---
+function TodoApp() {
+    const [text, setText] = useState('');
+    const queryClient = useQueryClient();
+
+    const {data: todos} = useQuery({
+        queryKey: ['todos'],
+        queryFn: fetchTodos,
+        initialData: [],
+    });
+
+    const {mutate} = useMutation({
+        mutationFn: addTodoApi,
+        onMutate: async (newText) =&gt; {
+            // 1. Stop background sync
+            await queryClient.cancelQueries({queryKey: ['todos']});
+
+            // 2. Snapshot
+            const previousTodos = queryClient.getQueryData(['todos']);
+
+            // 3. Update Optimiste
+            queryClient.setQueryData(['todos'], (old: any[]) =&gt; [
+                ...old,
+                {id: Math.random(), text: newText, opacity: 0.5} // Opacité pour montrer que c'est temporaire
+            ]);
+
+            return {previousTodos};
+        },
+        onError: (err, newTodo, context) =&gt; {
+            queryClient.setQueryData(['todos'], context?.previousTodos);
+            alert(&quot;Échec de l'ajout !&quot;);
+        },
+        onSettled: () =&gt; {
+            queryClient.invalidateQueries({queryKey: ['todos']});
+            setText('');
+        }
+    });
+
+    return (
+        &lt;View style={styles.container}&gt;
+            &lt;View style={styles.inputRow}&gt;
+                &lt;TextInput
+                    value={text}
+                    onChangeText={setText}
+                    style={styles.input}
+                    placeholder=&quot;Nouvelle tâche&quot;
+                /&gt;
+                &lt;Button title=&quot;Ajouter&quot; onPress={() =&gt; mutate(text)}/&gt;
+            &lt;/View&gt;
+
+            &lt;FlatList
+                data={todos}
+                keyExtractor={(item) =&gt; item.id.toString()}
+                renderItem={({item}) =&gt; (
+                    &lt;View style={[styles.item, item.opacity ? {opacity: 0.5} : {}]}&gt;
+                        &lt;Text&gt;{item.text} {item.opacity ? '(Envoi...)' : ''}&lt;/Text&gt;
+                    &lt;/View&gt;
+                )}
+            /&gt;
+        &lt;/View&gt;
+    );
+}
+
+// Wrapper pour fournir le client
+const client = new QueryClient();
+export default function Wrapper() {
+    return (
+        &lt;QueryClientProvider client={client}&gt;
+            &lt;TodoApp/&gt;
+        &lt;/QueryClientProvider&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {flex: 1, padding: 20, paddingTop: 50},
+    inputRow: {flexDirection: 'row', marginBottom: 20},
+    input: {flex: 1, borderWidth: 1, padding: 10, marginRight: 10, borderRadius: 5},
+    item: {padding: 15, borderBottomWidth: 1, borderColor: '#eee'}
+});
+</div></div></div></section></section></section><section class="chapter"><h2 id="tp-r-capitulatif-le-carnet-d-explorateur" data-toc="tp-r-capitulatif-le-carnet-d-explorateur">TP R&eacute;capitulatif : &quot;Le Carnet d'Explorateur&quot;</h2><p id="z3xnnjc_119">Vous allez cr&eacute;er une application simple pour prendre des notes de terrain.</p><p id="z3xnnjc_120"><span class="control" id="z3xnnjc_125">Sc&eacute;nario :</span> Un explorateur est en pleine jungle (connexion intermittente). Il doit pouvoir consulter ses notes pr&eacute;c&eacute;dentes et en ajouter de nouvelles.</p><p id="z3xnnjc_121"><span class="control" id="z3xnnjc_126">&Eacute;tapes :</span></p><ol class="list _decimal" id="z3xnnjc_122" type="1"><li class="list__item" id="z3xnnjc_127"><p id="z3xnnjc_131"><span class="control" id="z3xnnjc_132">Configuration :</span> Installez React Query et configurez le Provider.</p></li><li class="list__item" id="z3xnnjc_128"><p id="z3xnnjc_133"><span class="control" id="z3xnnjc_134">Lecture (Query) :</span> Affichez une liste de notes (Titre + Date). Utilisez une fausse API qui renvoie un tableau JSON. Activez un <code class="code" id="z3xnnjc_135">staleTime</code> de 5 minutes.</p></li><li class="list__item" id="z3xnnjc_129"><p id="z3xnnjc_136"><span class="control" id="z3xnnjc_137">&Eacute;criture (Mutation) :</span> Cr&eacute;ez un formulaire pour ajouter une note. Impl&eacute;mentez une <span class="control" id="z3xnnjc_138">Optimistic Update</span> pour que la note apparaisse imm&eacute;diatement dans la liste lors du clic sur &quot;Sauvegarder&quot;.</p></li><li class="list__item" id="z3xnnjc_130"><p id="z3xnnjc_139"><span class="control" id="z3xnnjc_140">Feedback R&eacute;seau :</span> Utilisez <code class="code" id="z3xnnjc_141">NetInfo</code> pour afficher un petit point rouge ou vert dans le header selon l'&eacute;tat de la connexion.</p></li></ol><aside class="prompt" data-type="note" data-title="" id="z3xnnjc_123"><p>Pour le TP, simulez l'API avec des `setTimeout` et une variable globale ou un tableau local, comme dans l'exercice 3.</p></aside><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h3></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React, {useState, useEffect} from 'react';
+import {
+    View, Text, TextInput, TouchableOpacity, FlatList, StyleSheet, SafeAreaView
+} from 'react-native';
+import {
+    useQuery, useMutation, useQueryClient, QueryClient, QueryClientProvider
+} from '@tanstack/react-query';
+import NetInfo from '@react-native-community/netinfo';
+
+// --- Simulation API &amp; DB ---
+interface Note {
+    id: string;
+    content: string;
+    date: string;
+}
+
+let DB: Note[] = [
+    {id: '1', content: 'Observation des oiseaux rares', date: new Date().toISOString()},
+    {id: '2', content: 'Source d\'eau trouvée au nord', date: new Date().toISOString()}
+];
+
+const getNotes = async (): Promise&lt;Note[]&gt; =&gt; {
+    console.log(&quot;Fetching notes...&quot;);
+    await new Promise(r =&gt; setTimeout(r, 1000)); // Latence réseau
+    return [...DB];
+};
+
+const postNote = async (content: string): Promise&lt;Note&gt; =&gt; {
+    console.log(&quot;Posting note...&quot;);
+    await new Promise(r =&gt; setTimeout(r, 1500)); // Latence réseau
+    const newNote = {
+        id: Date.now().toString(),
+        content,
+        date: new Date().toISOString()
+    };
+    DB.push(newNote);
+    return newNote;
+};
+
+// --- Composant Principal ---
+function ExplorerApp() {
+    const [input, setInput] = useState('');
+    const [isOnline, setIsOnline] = useState&lt;boolean | null&gt;(true);
+    const queryClient = useQueryClient();
+
+    // Gestion réseau
+    useEffect(() =&gt; {
+        const unsub = NetInfo.addEventListener(state =&gt; setIsOnline(state.isConnected));
+        return () =&gt; unsub();
+    }, []);
+
+    // 1. Lecture
+    const {data: notes} = useQuery({
+        queryKey: ['notes'],
+        queryFn: getNotes,
+        staleTime: 1000 * 60 * 5, // 5 min de cache
+        initialData: [],
+    });
+
+    // 2. Écriture Optimiste
+    const {mutate} = useMutation({
+        mutationFn: postNote,
+        onMutate: async (newContent) =&gt; {
+            await queryClient.cancelQueries({queryKey: ['notes']});
+
+            const previousNotes = queryClient.getQueryData&lt;Note[]&gt;(['notes']);
+
+            // Création note temporaire
+            const tempNote: Note = {
+                id: Math.random().toString(),
+                content: newContent,
+                date: new Date().toISOString()
+            };
+
+            queryClient.setQueryData(['notes'], (old: Note[] = []) =&gt; [...old, tempNote]);
+
+            return {previousNotes};
+        },
+        onError: (err, vars, context) =&gt; {
+            if (context?.previousNotes) {
+                queryClient.setQueryData(['notes'], context.previousNotes);
+            }
+            alert(&quot;Erreur de sauvegarde&quot;);
+        },
+        onSettled: () =&gt; {
+            queryClient.invalidateQueries({queryKey: ['notes']});
+            setInput('');
+        }
+    });
+
+    return (
+        &lt;SafeAreaView style={styles.container}&gt;
+            {/* Header avec Statut Réseau */}
+            &lt;View style={styles.header}&gt;
+                &lt;Text style={styles.title}&gt;Carnet d'Explorateur&lt;/Text&gt;
+                &lt;View style={[styles.badge, isOnline ? styles.badgeOnline : styles.badgeOffline]}&gt;
+                    &lt;Text style={styles.badgeText}&gt;{isOnline ? 'ONLINE' : 'OFFLINE'}&lt;/Text&gt;
+                &lt;/View&gt;
+            &lt;/View&gt;
+
+            {/* Liste des notes */}
+            &lt;FlatList
+                data={notes}
+                keyExtractor={item =&gt; item.id}
+                contentContainerStyle={styles.list}
+                renderItem={({item}) =&gt; (
+                    &lt;View style={styles.card}&gt;
+                        &lt;Text style={styles.noteContent}&gt;{item.content}&lt;/Text&gt;
+                        &lt;Text style={styles.noteDate}&gt;
+                            {new Date(item.date).toLocaleTimeString()}
+                        &lt;/Text&gt;
+                    &lt;/View&gt;
+                )}
+            /&gt;
+
+            {/* Input Zone */}
+            &lt;View style={styles.footer}&gt;
+                &lt;TextInput
+                    style={styles.input}
+                    value={input}
+                    onChangeText={setInput}
+                    placeholder=&quot;Nouvelle observation...&quot;
+                /&gt;
+                &lt;TouchableOpacity
+                    style={styles.button}
+                    onPress={() =&gt; {
+                        if (input.trim()) mutate(input);
+                    }}
+                &gt;
+                    &lt;Text style={styles.buttonText}&gt;+&lt;/Text&gt;
+                &lt;/TouchableOpacity&gt;
+            &lt;/View&gt;
+        &lt;/SafeAreaView&gt;
+    );
+}
+
+// --- Bootstrap ---
+const client = new QueryClient();
+export default function App() {
+    return (
+        &lt;QueryClientProvider client={client}&gt;
+            &lt;ExplorerApp/&gt;
+        &lt;/QueryClientProvider&gt;
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {flex: 1, backgroundColor: '#f5f5f5'},
+    header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        padding: 20,
+        backgroundColor: 'white',
+        elevation: 2
+    },
+    title: {fontSize: 20, fontWeight: 'bold'},
+    badge: {paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12},
+    badgeOnline: {backgroundColor: '#dcfce7'}, // Vert clair
+    badgeOffline: {backgroundColor: '#fee2e2'}, // Rouge clair
+    badgeText: {fontSize: 10, fontWeight: 'bold', color: '#333'},
+    list: {padding: 20},
+    card: {
+        backgroundColor: 'white',
+        padding: 15,
+        marginBottom: 10,
+        borderRadius: 8,
+        borderLeftWidth: 4,
+        borderLeftColor: '#3b82f6'
+    },
+    noteContent: {fontSize: 16, color: '#333'},
+    noteDate: {fontSize: 12, color: '#999', marginTop: 5},
+    footer: {
+        flexDirection: 'row',
+        padding: 15,
+        backgroundColor: 'white',
+        borderTopWidth: 1,
+        borderTopColor: '#eee'
+    },
+    input: {
+        flex: 1,
+        backgroundColor: '#f0f2f5',
+        borderRadius: 20,
+        paddingHorizontal: 15,
+        height: 45
+    },
+    button: {
+        width: 45,
+        height: 45,
+        backgroundColor: '#3b82f6',
+        borderRadius: 25,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginLeft: 10
+    },
+    buttonText: {color: 'white', fontSize: 24, fontWeight: 'bold'}
+});
+</div></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-auto-valuation" data-toc="correction-auto-valuation">Correction Auto-&eacute;valuation</h3></div><div class="collapse__content"><ol class="list _decimal" id="z3xnnjc_197" type="1"><li class="list__item" id="z3xnnjc_198"><p id="z3xnnjc_203"><span class="control" id="z3xnnjc_204">2. <code class="code" id="z3xnnjc_205">useQuery</code></span>: C'est le hook principal de lecture.</p></li><li class="list__item" id="z3xnnjc_199"><p id="z3xnnjc_206"><span class="control" id="z3xnnjc_207">2. &Agrave; ex&eacute;cuter du code avant...</span>: C'est l&agrave; qu'on manipule le cache pour donner l'illusion de l'imm&eacute;diatet&eacute;.</p></li><li class="list__item" id="z3xnnjc_200"><p id="z3xnnjc_208"><span class="control" id="z3xnnjc_209">3. <code class="code" id="z3xnnjc_210">staleTime</code></span>: D&eacute;finit la dur&eacute;e pendant laquelle les donn&eacute;es sont consid&eacute;r&eacute;es comme valides sans revalidation.</p></li><li class="list__item" id="z3xnnjc_201"><p id="z3xnnjc_211"><span class="control" id="z3xnnjc_212">3. <code class="code" id="z3xnnjc_213">client.invalidateQueries...</code></span>: Marquer une requ&ecirc;te comme &quot;invalide&quot; force React Query &agrave; aller chercher les nouvelles donn&eacute;es imm&eacute;diatement.</p></li><li class="list__item" id="z3xnnjc_202"><p id="z3xnnjc_214"><span class="control" id="z3xnnjc_215">R&eacute;ponse ouverte :</span> Pour conna&icirc;tre l'&eacute;tat de la connexion (Wifi, 4G, hors ligne) et adapter le comportement de l'application (afficher une erreur, bloquer certaines actions, ou passer en mode offline).</p></li></ol></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z3xnnjc_216">Vous venez de faire un grand pas vers le d&eacute;veloppement professionnel. Vous ne vous contentez plus de dire &quot;&Ccedil;a charge...&quot; &agrave; vos utilisateurs.</p><ul class="list _bullet" id="z3xnnjc_217"><li class="list__item" id="z3xnnjc_220"><p id="z3xnnjc_223">Vous savez d&eacute;tecter les pannes de r&eacute;seau.</p></li><li class="list__item" id="z3xnnjc_221"><p id="z3xnnjc_224">Vous savez utiliser le cache pour afficher du contenu instantan&eacute;ment.</p></li><li class="list__item" id="z3xnnjc_222"><p id="z3xnnjc_225">Vous ma&icirc;trisez l'art de l'Optimistic UI pour masquer la latence.</p></li></ul><p id="z3xnnjc_218">Vos applications sont maintenant plus robustes et plus agr&eacute;ables &agrave; utiliser, m&ecirc;me dans le m&eacute;tro !</p><section class="chapter"><h3 id="pour-aller-plus-loin" data-toc="pour-aller-plus-loin">Pour aller plus loin</h3><ul class="list _bullet" id="z3xnnjc_226"><li class="list__item" id="z3xnnjc_227"><p id="z3xnnjc_229"><span class="control" id="z3xnnjc_230">Persistance du cache :</span> Regardez <code class="code" id="z3xnnjc_231">createAsyncStoragePersister</code> pour que le cache de React Query survive m&ecirc;me si l'utilisateur ferme compl&egrave;tement l'application (Restart).</p></li><li class="list__item" id="z3xnnjc_228"><p id="z3xnnjc_232"><span class="control" id="z3xnnjc_233">Offline Queue :</span> Avec <code class="code" id="z3xnnjc_234">useMutation</code>, si le r&eacute;seau est coup&eacute;, comment stocker la requ&ecirc;te dans une file d'attente pour la rejouer quand internet revient ? (React Query le g&egrave;re en partie, mais des libs comme <code class="code" id="z3xnnjc_235">expo-sqlite</code> peuvent aider pour des cas complexes).</p></li></ul></section></section><section class="chapter"><h2 id="suggestions-de-projets" data-toc="suggestions-de-projets">Suggestions de Projets</h2><ul class="list _bullet" id="z3xnnjc_236"><li class="list__item" id="z3xnnjc_237"><p id="z3xnnjc_240"><span class="control" id="z3xnnjc_242">Niveau D&eacute;butant : &quot;App M&eacute;t&eacute;o avec Cache&quot;</span></p><ul class="list _bullet" id="z3xnnjc_241"><li class="list__item" id="z3xnnjc_243"><p id="z3xnnjc_244">R&eacute;cup&eacute;rer la m&eacute;t&eacute;o. Si l'utilisateur relance l'app sans r&eacute;seau, afficher la derni&egrave;re m&eacute;t&eacute;o connue avec une mention &quot;Derni&egrave;re mise &agrave; jour : il y a 2h&quot;.</p></li></ul></li><li class="list__item" id="z3xnnjc_238"><p id="z3xnnjc_245"><span class="control" id="z3xnnjc_247">Niveau Interm&eacute;diaire : &quot;Clone Twitter/X (Read-only)&quot;</span></p><ul class="list _bullet" id="z3xnnjc_246"><li class="list__item" id="z3xnnjc_248"><p id="z3xnnjc_251">Afficher un fil d'actualit&eacute;.</p></li><li class="list__item" id="z3xnnjc_249"><p id="z3xnnjc_252">Impl&eacute;menter le &quot;Pull to Refresh&quot; avec <code class="code" id="z3xnnjc_253">refetch</code>.</p></li><li class="list__item" id="z3xnnjc_250"><p id="z3xnnjc_254">G&eacute;rer la pagination infinie avec <code class="code" id="z3xnnjc_255">useInfiniteQuery</code> (notion avanc&eacute;e de React Query).</p></li></ul></li><li class="list__item" id="z3xnnjc_239"><p id="z3xnnjc_256"><span class="control" id="z3xnnjc_258">Niveau Avanc&eacute; : &quot;Task Manager Offline&quot;</span></p><ul class="list _bullet" id="z3xnnjc_257"><li class="list__item" id="z3xnnjc_259"><p id="z3xnnjc_262">Une Todo List compl&egrave;te.</p></li><li class="list__item" id="z3xnnjc_260"><p id="z3xnnjc_263">Impl&eacute;menter Cr&eacute;ation / &Eacute;dition / Suppression en Optimistic UI.</p></li><li class="list__item" id="z3xnnjc_261"><p id="z3xnnjc_264">Persister le cache dans <code class="code" id="z3xnnjc_265">AsyncStorage</code> pour que les donn&eacute;es soient l&agrave; au red&eacute;marrage en mode avion.</p></li></ul></li></ul></section><div class="last-modified">17 décembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-17.html" class="navigation-links__prev">Module 17 : Syst&egrave;me de Design et Dark Mode avec NativeWind</a><a href="module-19.html" class="navigation-links__next">Module 19 : Tests E2E (End-to-End) avec Maestro</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>
