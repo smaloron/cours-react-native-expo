@@ -252,7 +252,7 @@ blurhash, et une icône vectorielle pour le bouton "Favori".
 Installez les dépendances :
 
 ```bash
-npx expo install expo-image expo-font @expo-google-fonts/pacific expo-splash-screen @expo/vector-icons
+npx expo install expo-image expo-font @expo-google-fonts/pacifico expo-splash-screen @expo/vector-icons
 ```
 
 *(Note : La police 'Pacifico' donne un look vacancier sympa)*

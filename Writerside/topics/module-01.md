@@ -113,20 +113,18 @@ Voici une liste de fichiers/dossiers. Lesquels doivent être dans votre dépôt 
 ### Correction exercice 1
 
 {collapsible="true"}
-> **À garder dans Git (Source) :**
-> *
+#### **À garder dans Git (Source) :**
+
 1. `App.js` (Votre code)
-> *
 4. `app.json` (Votre recette native)
-> *
-6. `package.json` (Vos dépendances)
->
-> **À ignorer (Généré / Jetable) :**
-> *
+6. `package.json` (Vos dépendances)  
+
+
+
+#### **À ignorer (Généré / Jetable) :**
+
 2. `android/` (Généré par Prebuild)
-> *
 3. `node_modules/` (Généré par npm/yarn install)
-> *
 5. `ios/` (Généré par Prebuild)
 
 ---

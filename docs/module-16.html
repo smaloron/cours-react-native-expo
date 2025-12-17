@@ -1,0 +1,419 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-12-17T08:46:44.49724"><title>Module 16 : Animations Natives avec Reanimated | react native avec Expo</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs Pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-la-qu-te-du-60-fps","level":0,"title":"Introduction : La quête du 60 FPS","anchor":"#introduction-la-qu-te-du-60-fps"},{"id":"notions-abord-es","level":0,"title":"Notions Abordées","anchor":"#notions-abord-es"},{"id":"1-le-concept-des-worklets-et-shared-values","level":0,"title":"1. Le concept des \"Worklets\" et Shared Values","anchor":"#1-le-concept-des-worklets-et-shared-values"},{"id":"2-interactions-gestuelles-pangesturehandler","level":0,"title":"2. Interactions Gestuelles (PanGestureHandler)","anchor":"#2-interactions-gestuelles-pangesturehandler"},{"id":"3-layout-animations-entr-e-sortie","level":0,"title":"3. Layout Animations (Entrée / Sortie)","anchor":"#3-layout-animations-entr-e-sortie"},{"id":"tp-r-capitulatif-swipe-to-delete","level":0,"title":"TP Récapitulatif : \"Swipe to Delete\"","anchor":"#tp-r-capitulatif-swipe-to-delete"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"suggestions-de-projets","level":0,"title":"Suggestions de Projets","anchor":"#suggestions-de-projets"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 16 : Animations Natives avec Reanimated | react native avec Expo"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="react native avec Expo Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-16.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 16 : Animations Natives avec Reanimated | react native avec Expo"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-16.html#webpage",
+    "url": "writerside-documentation/module-16.html",
+    "name": "Module 16 : Animations Natives avec Reanimated | react native avec Expo",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "react native avec Expo Help"
+}</script><!-- End Schema.org --></head><body data-id="module-16" data-main-title="Module 16 : Animations Natives avec Reanimated" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>react native avec Expo  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-16" id="module-16.md">Module 16 : Animations Natives avec Reanimated</h1><p id="z3xmdka_2">Voici le support de cours pour le <span class="control" id="z3xmdka_14">Module 16</span>.</p><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs P&eacute;dagogiques</h2><p id="z3xmdka_15">&Agrave; la fin de ce module, vous serez capables de :</p><ul class="list _bullet" id="z3xmdka_16"><li class="list__item" id="z3xmdka_17"><p id="z3xmdka_21">Comprendre la diff&eacute;rence critique entre le thread JavaScript et le thread UI.</p></li><li class="list__item" id="z3xmdka_18"><p id="z3xmdka_22">Cr&eacute;er des animations fluides &agrave; 60 images par seconde (fps) garanties, m&ecirc;me sur des appareils anciens.</p></li><li class="list__item" id="z3xmdka_19"><p id="z3xmdka_23">Manipuler des &eacute;l&eacute;ments &agrave; l'&eacute;cran avec le doigt (Gestures) gr&acirc;ce &agrave; <code class="code" id="z3xmdka_24">react-native-gesture-handler</code>.</p></li><li class="list__item" id="z3xmdka_20"><p id="z3xmdka_25">Animer l'apparition et la disparition d'&eacute;l&eacute;ments de liste (Layout Animations).</p></li></ul></section><section class="chapter"><h2 id="introduction-la-qu-te-du-60-fps" data-toc="introduction-la-qu-te-du-60-fps">Introduction : La qu&ecirc;te du 60 FPS</h2><p id="z3xmdka_26">Avez-vous d&eacute;j&agrave; utilis&eacute; une application o&ugrave;, lorsque vous faites glisser un &eacute;l&eacute;ment, il suit votre doigt avec un l&eacute;ger retard ? Comme s'il &eacute;tait attach&eacute; &agrave; un &eacute;lastique mou ? C'est une exp&eacute;rience utilisateur m&eacute;diocre.</p><p id="z3xmdka_27">Le probl&egrave;me vient de l'architecture historique de React Native. D'un c&ocirc;t&eacute;, vous avez le monde <span class="control" id="z3xmdka_30">JavaScript</span> (votre code, la logique). De l'autre, le monde <span class="control" id="z3xmdka_31">Natif</span> (l'&eacute;cran, le rendu UI). Entre les deux, il y a un pont (le &quot;Bridge&quot;).</p><p id="z3xmdka_28">Quand vous animez avec l'API standard, &agrave; chaque milliseconde, JS envoie un message : &quot;Bouge de 1 pixel&quot;. Le pont est vite satur&eacute;. R&eacute;sultat : l'animation saccade.</p><p id="z3xmdka_29"><span class="control" id="z3xmdka_32">Reanimated</span> change la donne. C'est comme donner une feuille de route compl&egrave;te au monde Natif et dire : &quot;Ex&eacute;cute &ccedil;a tout seul, ne m'appelle plus&quot;. Le code s'ex&eacute;cute directement sur le thread UI. R&eacute;sultat : une fluidit&eacute; parfaite, comme sur une application native pure.</p></section><section class="chapter"><h2 id="notions-abord-es" data-toc="notions-abord-es">Notions Abord&eacute;es</h2><div class="table-wrapper"><table class="wide" id="z3xmdka_33"><thead><tr class="ijRowHead" id="z3xmdka_34"><th id="z3xmdka_38"><p>Notion</p></th><th id="z3xmdka_39"><p>Comp&eacute;tence Vis&eacute;e (REAC)</p></th></tr></thead><tbody><tr id="z3xmdka_35"><td id="z3xmdka_40"><p>Worklets &amp; Shared Values</p></td><td id="z3xmdka_41"><p>Optimiser les performances de l'application mobile.</p></td></tr><tr id="z3xmdka_36"><td id="z3xmdka_42"><p>PanGestureHandler</p></td><td id="z3xmdka_43"><p>D&eacute;velopper des interactions utilisateur avanc&eacute;es.</p></td></tr><tr id="z3xmdka_37"><td id="z3xmdka_44"><p>Layout Animations</p></td><td id="z3xmdka_45"><p>Soigner l'exp&eacute;rience utilisateur (UX) et les transitions.</p></td></tr></tbody></table></div></section><section class="chapter"><h2 id="1-le-concept-des-worklets-et-shared-values" data-toc="1-le-concept-des-worklets-et-shared-values">1. Le concept des &quot;Worklets&quot; et Shared Values</h2><section class="chapter"><h3 id="l-histoire" data-toc="l-histoire">L'histoire</h3><p id="z3xmdka_51">Imaginez que vous &ecirc;tes chef de chantier (Thread JS). Vous avez un ouvrier (Thread UI).</p><ul class="list _bullet" id="z3xmdka_52"><li class="list__item" id="z3xmdka_54"><p id="z3xmdka_56"><span class="control" id="z3xmdka_57">M&eacute;thode classique :</span> Vous criez chaque instruction : &quot;L&egrave;ve le bras&quot;, &quot;Encore un peu&quot;, &quot;Stop&quot;. Si vous &ecirc;tes au t&eacute;l&eacute;phone (calcul lourd en JS), l'ouvrier ne bouge plus.</p></li><li class="list__item" id="z3xmdka_55"><p id="z3xmdka_58"><span class="control" id="z3xmdka_59">M&eacute;thode Worklet :</span> Vous donnez une petite proc&eacute;dure &eacute;crite &agrave; l'ouvrier : &quot;Si je siffle, l&egrave;ve le bras de 10cm&quot;. L'ouvrier le fait tout seul, m&ecirc;me si vous &ecirc;tes occup&eacute; ailleurs.</p></li></ul><p id="z3xmdka_53">Ce petit bout de code qui s'ex&eacute;cute chez l'ouvrier (UI Thread), c'est un <span class="control" id="z3xmdka_60">Worklet</span>.</p></section><section class="chapter"><h3 id="diagramme-de-flux" data-toc="diagramme-de-flux">Diagramme de flux</h3><figure id="z3xmdka_61"><img alt="Animation" src="images/animation.svg" title="Animation" width="1766" height="984"></figure></section><section class="chapter"><h3 id="exemple-concret" data-toc="exemple-concret">Exemple Concret</h3><p id="z3xmdka_62">Pour utiliser Reanimated, on remplace <code class="code" id="z3xmdka_64">useState</code> par <code class="code" id="z3xmdka_65">useSharedValue</code> et on utilise le hook <code class="code" id="z3xmdka_66">useAnimatedStyle</code>.</p><div class="code-block" data-lang="tsx">
+import React, { useEffect } from 'react';
+import { View, Button, StyleSheet } from 'react-native';
+import Animated, { 
+  useSharedValue, 
+  useAnimatedStyle, 
+  withSpring 
+} from 'react-native-reanimated';
+
+export default function WorkletExample() {
+  // 1. Une valeur partagée entre JS et UI Thread
+  const offset = useSharedValue(0);
+
+  // 2. Un style animé (Worklet) qui réagit aux changements
+  const animatedStyles = useAnimatedStyle(() =&gt; {
+    return {
+      transform: [{ translateX: offset.value }],
+    };
+  });
+
+  const moveSquare = () =&gt; {
+    // 3. On modifie la valeur. L'UI réagit instantanément.
+    // withSpring ajoute un effet de rebond physique naturel
+    offset.value = withSpring(Math.random() * 200 - 100);
+  };
+
+  return (
+    &lt;View style={styles.container}&gt;
+      {/* 4. Il faut utiliser une Animated.View */}
+      &lt;Animated.View style={[styles.box, animatedStyles]} /&gt;
+      &lt;Button title=&quot;Bouger&quot; onPress={moveSquare} /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  box: { width: 100, height: 100, backgroundColor: 'blue', marginBottom: 20, borderRadius: 10 },
+});
+</div></section><section class="chapter"><h3 id="th-orie" data-toc="th-orie">Th&eacute;orie</h3><ul class="list _bullet" id="z3xmdka_67"><li class="list__item" id="z3xmdka_68"><p id="z3xmdka_71"><code class="code" id="z3xmdka_72">useSharedValue</code>: Stocke une donn&eacute;e (nombre, string, objet) accessible par le thread UI. Contrairement &agrave; un state React, changer <code class="code" id="z3xmdka_73">.value</code> ne d&eacute;clenche pas un re-render complet du composant React, juste une mise &agrave; jour de la vue.</p></li><li class="list__item" id="z3xmdka_69"><p id="z3xmdka_74"><code class="code" id="z3xmdka_75">useAnimatedStyle</code>: Cr&eacute;e un objet de style qui se met &agrave; jour automatiquement quand la shared value change.</p></li><li class="list__item" id="z3xmdka_70"><p id="z3xmdka_76"><code class="code" id="z3xmdka_77">withSpring</code>/<code class="code" id="z3xmdka_78">withTiming</code>: Fonctions math&eacute;matiques qui calculent les valeurs interm&eacute;diaires pour cr&eacute;er le mouvement.</p></li></ul></section><section class="chapter"><h3 id="exercice-1-le-c-ur-qui-bat" data-toc="exercice-1-le-c-ur-qui-bat">Exercice 1 : Le c&oelig;ur qui bat</h3><p id="z3xmdka_79">Cr&eacute;ez un composant avec une ic&ocirc;ne (ou un carr&eacute; rouge) au centre. Faites en sorte que ce carr&eacute; grossisse (<code class="code" id="z3xmdka_81">scale</code> de 1 &agrave; 1.5) puis revienne &agrave; la normale en boucle, ind&eacute;finiment. <span class="emphasis" id="z3xmdka_82">Indice : utilisez <code class="code" id="z3xmdka_83">withRepeat</code> et <code class="code" id="z3xmdka_84">withSequence</code>.</span></p><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React, { useEffect } from 'react';
+import { View, StyleSheet } from 'react-native';
+import Animated, { 
+  useSharedValue, 
+  useAnimatedStyle, 
+  withRepeat, 
+  withSequence, 
+  withTiming, 
+  Easing 
+} from 'react-native-reanimated';
+
+export default function Heartbeat() {
+  const scale = useSharedValue(1);
+
+  const style = useAnimatedStyle(() =&gt; ({
+    transform: [{ scale: scale.value }],
+  }));
+
+  useEffect(() =&gt; {
+    // Séquence : Grossir à 1.5, puis revenir à 1
+    // Répéter : -1 signifie &quot;infini&quot;
+    // true (reverse) : pour faire l'aller-retour fluide
+    scale.value = withRepeat(
+      withSequence(
+        withTiming(1.5, { duration: 500, easing: Easing.ease }),
+        withTiming(1, { duration: 500, easing: Easing.ease })
+      ),
+      -1, // Répétition infinie
+      false // Pas de reverse automatique ici car géré par sequence
+    );
+  }, []);
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Animated.View style={[styles.heart, style]} /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  heart: {
+    width: 100,
+    height: 100,
+    backgroundColor: 'red',
+    borderRadius: 50, // Pour faire un rond
+  },
+});
+</div></div></div></section></section></section><section class="chapter"><h2 id="2-interactions-gestuelles-pangesturehandler" data-toc="2-interactions-gestuelles-pangesturehandler">2. Interactions Gestuelles (PanGestureHandler)</h2><section class="chapter"><h3 id="l-histoire_2" data-toc="l-histoire_2">L'histoire</h3><p id="z3xmdka_90">Une application mobile sans gestes, c'est comme une voiture sans volant : on ne peut qu'aller tout droit. L'utilisateur veut toucher, glisser, pincer. Le standard actuel combine <code class="code" id="z3xmdka_91">react-native-gesture-handler</code> (qui capte les doigts) avec <code class="code" id="z3xmdka_92">reanimated</code> (qui bouge les pixels).</p></section><section class="chapter"><h3 id="exemple-concret-carr-d-pla-able" data-toc="exemple-concret-carr-d-pla-able">Exemple Concret : Carr&eacute; d&eacute;pla&ccedil;able</h3><p id="z3xmdka_93">Nous allons cr&eacute;er un carr&eacute; que l'on peut attraper et d&eacute;placer, et qui revient &agrave; sa place quand on le l&acirc;che (effet &eacute;lastique).</p><aside class="prompt" data-type="warning" data-title="" id="z3xmdka_94"><p id="z3xmdka_96">N'oubliez pas d'envelopper la racine de votre application (dans <code class="code" id="z3xmdka_97">App.tsx</code> ou <code class="code" id="z3xmdka_98">_layout.tsx</code>) avec <code class="code" id="z3xmdka_99">&lt;GestureHandlerRootView style={{ flex: 1 }}&gt;</code>. Sinon, rien ne marchera sur Android.</p></aside><div class="code-block" data-lang="tsx">
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, { 
+  useAnimatedStyle, 
+  useSharedValue, 
+  withSpring 
+} from 'react-native-reanimated';
+import { GestureDetector, Gesture } from 'react-native-gesture-handler';
+
+export default function DraggableBox() {
+  // Position X et Y
+  const translateX = useSharedValue(0);
+  const translateY = useSharedValue(0);
+  
+  // Mémorise la position de départ lors du geste
+  const contextX = useSharedValue(0);
+  const contextY = useSharedValue(0);
+
+  // Définition du geste
+  const pan = Gesture.Pan()
+    .onStart(() =&gt; {
+      // Au début du clic, on sauvegarde la position actuelle
+      contextX.value = translateX.value;
+      contextY.value = translateY.value;
+    })
+    .onUpdate((event) =&gt; {
+      // On ajoute le déplacement du doigt à la position de départ
+      translateX.value = contextX.value + event.translationX;
+      translateY.value = contextY.value + event.translationY;
+    })
+    .onEnd(() =&gt; {
+      // Quand on lâche, on revient au centre (0,0) avec un ressort
+      translateX.value = withSpring(0);
+      translateY.value = withSpring(0);
+    });
+
+  const animatedStyle = useAnimatedStyle(() =&gt; ({
+    transform: [
+      { translateX: translateX.value },
+      { translateY: translateY.value },
+    ],
+  }));
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;GestureDetector gesture={pan}&gt;
+        &lt;Animated.View style={[styles.box, animatedStyle]} /&gt;
+      &lt;/GestureDetector&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  box: { width: 100, height: 100, backgroundColor: '#8e44ad', borderRadius: 20 },
+});
+</div></section><section class="chapter"><h3 id="th-orie_2" data-toc="th-orie_2">Th&eacute;orie</h3><p id="z3xmdka_100">L'API <code class="code" id="z3xmdka_102">GestureDetector</code> (introduite r&eacute;cemment) permet de d&eacute;finir des gestes de mani&egrave;re d&eacute;clarative.</p><ul class="list _bullet" id="z3xmdka_101"><li class="list__item" id="z3xmdka_103"><p id="z3xmdka_106"><code class="code" id="z3xmdka_107">onStart</code>: Le doigt touche l'&eacute;cran.</p></li><li class="list__item" id="z3xmdka_104"><p id="z3xmdka_108"><code class="code" id="z3xmdka_109">onUpdate</code>: Le doigt bouge (appel&eacute; &agrave; chaque frame, tr&egrave;s rapide).</p></li><li class="list__item" id="z3xmdka_105"><p id="z3xmdka_110"><code class="code" id="z3xmdka_111">onEnd</code>: Le doigt quitte l'&eacute;cran.</p></li></ul></section><section class="chapter"><h3 id="exercice-2-le-switch-manuel" data-toc="exercice-2-le-switch-manuel">Exercice 2 : Le Switch manuel</h3><p id="z3xmdka_112">Cr&eacute;ez un conteneur gris (la piste) et un cercle blanc (le bouton). L'utilisateur doit pouvoir glisser le cercle de gauche &agrave; droite.</p><ul class="list _bullet" id="z3xmdka_113"><li class="list__item" id="z3xmdka_115"><p id="z3xmdka_117">Si on l&acirc;che le cercle apr&egrave;s la moiti&eacute; de la piste, il doit &quot;snapper&quot; (s'aimanter) &agrave; droite (Activ&eacute;).</p></li><li class="list__item" id="z3xmdka_116"><p id="z3xmdka_118">Sinon, il revient &agrave; gauche (D&eacute;sactiv&eacute;). Changez la couleur du cercle en vert quand il est &agrave; droite.</p></li></ul><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h4></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React from 'react';
+import { StyleSheet, View, Dimensions } from 'react-native';
+import Animated, { 
+  useAnimatedStyle, 
+  useSharedValue, 
+  withSpring, 
+  interpolateColor 
+} from 'react-native-reanimated';
+import { GestureDetector, Gesture } from 'react-native-gesture-handler';
+
+const TRACK_WIDTH = 300;
+const KNOB_SIZE = 50;
+const MAX_SLIDE = TRACK_WIDTH - KNOB_SIZE;
+
+export default function SwipeSwitch() {
+  const translateX = useSharedValue(0);
+  const contextX = useSharedValue(0);
+
+  const pan = Gesture.Pan()
+    .onStart(() =&gt; {
+      contextX.value = translateX.value;
+    })
+    .onUpdate((e) =&gt; {
+      // Limiter le mouvement entre 0 et MAX_SLIDE
+      let newValue = contextX.value + e.translationX;
+      if (newValue &lt; 0) newValue = 0;
+      if (newValue &gt; MAX_SLIDE) newValue = MAX_SLIDE;
+      translateX.value = newValue;
+    })
+    .onEnd(() =&gt; {
+      if (translateX.value &gt; MAX_SLIDE / 2) {
+        translateX.value = withSpring(MAX_SLIDE); // Go droite
+      } else {
+        translateX.value = withSpring(0); // Go gauche
+      }
+    });
+
+  const animatedStyle = useAnimatedStyle(() =&gt; ({
+    transform: [{ translateX: translateX.value }],
+    backgroundColor: interpolateColor(
+      translateX.value,
+      [0, MAX_SLIDE],
+      ['white', '#2ecc71'] // Blanc à gauche, Vert à droite
+    ),
+  }));
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;View style={styles.track}&gt;
+        &lt;GestureDetector gesture={pan}&gt;
+          &lt;Animated.View style={[styles.knob, animatedStyle]} /&gt;
+        &lt;/GestureDetector&gt;
+      &lt;/View&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  track: {
+    width: TRACK_WIDTH,
+    height: KNOB_SIZE,
+    backgroundColor: '#ddd',
+    borderRadius: KNOB_SIZE / 2,
+    justifyContent: 'center',
+  },
+  knob: {
+    width: KNOB_SIZE,
+    height: KNOB_SIZE,
+    borderRadius: KNOB_SIZE / 2,
+    borderWidth: 2,
+    borderColor: '#ddd',
+    position: 'absolute', // Important pour le placer dans la track
+  },
+});
+</div></div></div></section></section></section><section class="chapter"><h2 id="3-layout-animations-entr-e-sortie" data-toc="3-layout-animations-entr-e-sortie">3. Layout Animations (Entr&eacute;e / Sortie)</h2><section class="chapter"><h3 id="l-histoire_1" data-toc="l-histoire_1">L'histoire</h3><p id="z3xmdka_123">Supprimer un &eacute;l&eacute;ment d'une liste (ex: une t&acirc;che termin&eacute;e) est souvent brutal : l'&eacute;l&eacute;ment dispara&icirc;t instantan&eacute;ment et ceux du dessous sautent vers le haut. C'est agressif pour l'&oelig;il. Reanimated fournit des animations &quot;cl&eacute; en main&quot; pour g&eacute;rer l'apparition (<code class="code" id="z3xmdka_124">Entering</code>) et la disparition (<code class="code" id="z3xmdka_125">Exiting</code>) ainsi que le r&eacute;agencement (<code class="code" id="z3xmdka_126">Layout</code>).</p></section><section class="chapter"><h3 id="exemple-concret_1" data-toc="exemple-concret_1">Exemple Concret</h3><div class="code-block" data-lang="tsx">
+import React, { useState } from 'react';
+import { View, Text, Button, ScrollView } from 'react-native';
+import Animated, { FadeInUp, FadeOutLeft, Layout } from 'react-native-reanimated';
+
+export default function TodoListAnim() {
+  const [items, setItems] = useState([1, 2, 3]);
+
+  const addItem = () =&gt; setItems([...items, Date.now()]);
+  const removeItem = (id: number) =&gt; setItems(items.filter(i =&gt; i !== id));
+
+  return (
+    &lt;View style={{ flex: 1, padding: 20, paddingTop: 50 }}&gt;
+      &lt;Button title=&quot;Ajouter Item&quot; onPress={addItem} /&gt;
+      &lt;ScrollView style={{ marginTop: 20 }}&gt;
+        {items.map((item) =&gt; (
+          &lt;Animated.View
+            key={item}
+            // Animation d'entrée : fondu + glissement vers le haut
+            entering={FadeInUp}
+            // Animation de sortie : fondu + glissement vers la gauche
+            exiting={FadeOutLeft}
+            // Animation de layout : fluidifie le mouvement des autres items
+            layout={Layout.springify()}
+            style={{ 
+              backgroundColor: '#eee', 
+              padding: 20, 
+              marginVertical: 5, 
+              borderRadius: 10 
+            }}
+          &gt;
+            &lt;Text onPress={() =&gt; removeItem(item)}&gt;Tâche #{item} (Tap to delete)&lt;/Text&gt;
+          &lt;/Animated.View&gt;
+        ))}
+      &lt;/ScrollView&gt;
+    &lt;/View&gt;
+  );
+}
+</div></section><section class="chapter"><h3 id="th-orie_1" data-toc="th-orie_1">Th&eacute;orie</h3><p id="z3xmdka_128">Il suffit d'ajouter les props <code class="code" id="z3xmdka_129">entering</code>, <code class="code" id="z3xmdka_130">exiting</code> ou <code class="code" id="z3xmdka_131">layout</code> &agrave; une <code class="code" id="z3xmdka_132">Animated.View</code>. Reanimated propose une biblioth&egrave;que d'effets pr&eacute;d&eacute;finis : <code class="code" id="z3xmdka_133">FadeIn</code>, <code class="code" id="z3xmdka_134">SlideInRight</code>, <code class="code" id="z3xmdka_135">ZoomOut</code>, <code class="code" id="z3xmdka_136">BounceIn</code>, etc.</p></section></section><section class="chapter"><h2 id="tp-r-capitulatif-swipe-to-delete" data-toc="tp-r-capitulatif-swipe-to-delete">TP R&eacute;capitulatif : &quot;Swipe to Delete&quot;</h2><p id="z3xmdka_137">Vous allez impl&eacute;menter une interface de liste d'emails classique.</p><p id="z3xmdka_138"><span class="control" id="z3xmdka_143">Objectifs :</span></p><ol class="list _decimal" id="z3xmdka_139" type="1"><li class="list__item" id="z3xmdka_144"><p id="z3xmdka_148">Afficher une liste de messages.</p></li><li class="list__item" id="z3xmdka_145"><p id="z3xmdka_149">Permettre &agrave; l'utilisateur de glisser un message vers la gauche.</p></li><li class="list__item" id="z3xmdka_146"><p id="z3xmdka_150">Pendant le glissement, r&eacute;v&eacute;ler un arri&egrave;re-plan rouge avec un texte &quot;Supprimer&quot;.</p></li><li class="list__item" id="z3xmdka_147"><p id="z3xmdka_151">Si l'utilisateur glisse assez loin, l'&eacute;l&eacute;ment dispara&icirc;t avec une animation de Layout, et les &eacute;l&eacute;ments du dessous remontent doucement.</p></li></ol><p id="z3xmdka_140"><span class="control" id="z3xmdka_152">&Eacute;tapes conseill&eacute;es :</span></p><ol class="list _decimal" id="z3xmdka_141" type="1"><li class="list__item" id="z3xmdka_153"><p id="z3xmdka_157">Cr&eacute;ez un composant <code class="code" id="z3xmdka_158">ListItem</code> qui accepte une prop <code class="code" id="z3xmdka_159">onDelete</code>.</p></li><li class="list__item" id="z3xmdka_154"><p id="z3xmdka_160">Dans ce composant, utilisez <code class="code" id="z3xmdka_161">GestureDetector</code> pour g&eacute;rer le <code class="code" id="z3xmdka_162">translateX</code>.</p></li><li class="list__item" id="z3xmdka_155"><p id="z3xmdka_163">Utilisez <code class="code" id="z3xmdka_164">interpolate</code> pour changer l'opacit&eacute; du message pendant qu'il glisse (optionnel).</p></li><li class="list__item" id="z3xmdka_156"><p id="z3xmdka_165">Utilisez <code class="code" id="z3xmdka_166">runOnJS</code> pour appeler la fonction <code class="code" id="z3xmdka_167">onDelete</code> (car on ne peut pas appeler une fonction JS pure directement depuis le thread UI sans cette directive).</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h3></div><div class="collapse__content"><div class="code-block" data-lang="tsx">
+import React, { useState } from 'react';
+import { 
+  StyleSheet, Text, View, Dimensions, TouchableOpacity 
+} from 'react-native';
+import Animated, { 
+  useSharedValue, 
+  useAnimatedStyle, 
+  withSpring, 
+  withTiming, 
+  runOnJS,
+  Layout,
+  FadeOut
+} from 'react-native-reanimated';
+import { 
+  Gesture, GestureDetector, GestureHandlerRootView 
+} from 'react-native-gesture-handler';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const TRANSLATE_X_THRESHOLD = -SCREEN_WIDTH * 0.3; // Seuil de 30%
+
+// Composant individuel pour une ligne
+const ListItem = ({ item, onRemove }: { item: any, onRemove: () =&gt; void }) =&gt; {
+  const translateX = useSharedValue(0);
+  const itemHeight = useSharedValue(70); // Hauteur initiale
+
+  const pan = Gesture.Pan()
+    .onChange((event) =&gt; {
+      // On autorise seulement le glissement vers la gauche
+      if (event.translationX &lt; 0) {
+        translateX.value = event.translationX;
+      }
+    })
+    .onEnd(() =&gt; {
+      if (translateX.value &lt; TRANSLATE_X_THRESHOLD) {
+        // Glissé assez loin -&gt; Supprimer
+        // 1. Animer la sortie hors écran
+        translateX.value = withTiming(-SCREEN_WIDTH, undefined, (isFinished) =&gt; {
+            if (isFinished) {
+               // 2. Appeler la fonction de suppression JS
+               runOnJS(onRemove)();
+            }
+        });
+      } else {
+        // Pas assez loin -&gt; Retour case départ
+        translateX.value = withSpring(0);
+      }
+    });
+
+  const rStyle = useAnimatedStyle(() =&gt; ({
+    transform: [{ translateX: translateX.value }],
+  }));
+
+  const rIconStyle = useAnimatedStyle(() =&gt; {
+     // L'icone &quot;Supprimer&quot; apparait progressivement
+     const opacity = translateX.value &lt; -20 ? 1 : 0;
+     return { opacity };
+  });
+
+  return (
+    &lt;Animated.View 
+        layout={Layout.springify()} 
+        exiting={FadeOut}
+        style={styles.itemContainer}
+    &gt;
+      {/* Arrière-plan rouge (visible quand on glisse) */}
+      &lt;View style={styles.iconContainer}&gt;
+         &lt;Animated.Text style={[styles.iconText, rIconStyle]}&gt;
+            SUPPRIMER
+         &lt;/Animated.Text&gt;
+      &lt;/View&gt;
+
+      {/* Contenu glissable */}
+      &lt;GestureDetector gesture={pan}&gt;
+        &lt;Animated.View style={[styles.item, rStyle]}&gt;
+          &lt;Text style={styles.title}&gt;{item.title}&lt;/Text&gt;
+          &lt;Text style={styles.subtitle}&gt;{item.subtitle}&lt;/Text&gt;
+        &lt;/Animated.View&gt;
+      &lt;/GestureDetector&gt;
+    &lt;/Animated.View&gt;
+  );
+};
+
+export default function SwipeToDeleteList() {
+  const [tasks, setTasks] = useState([
+    { id: 1, title: 'Email de Pierre', subtitle: 'Salut, on mange ensemble ?' },
+    { id: 2, title: 'Facture Amazon', subtitle: 'Votre commande est expédiée' },
+    { id: 3, title: 'Newsletter Tech', subtitle: 'Les nouveautés React Native' },
+    { id: 4, title: 'Papa', subtitle: 'Appelle-moi quand tu peux' },
+  ]);
+
+  const removeTask = (id: number) =&gt; {
+    // Cette fonction sera appelée via runOnJS
+    setTasks((currentTasks) =&gt; currentTasks.filter((t) =&gt; t.id !== id));
+  };
+
+  return (
+    &lt;GestureHandlerRootView style={{ flex: 1, backgroundColor: '#f4f4f4' }}&gt;
+      &lt;View style={styles.container}&gt;
+        &lt;Text style={styles.headerTitle}&gt;Boîte de réception&lt;/Text&gt;
+        {tasks.map((task) =&gt; (
+          &lt;ListItem 
+            key={task.id} 
+            item={task} 
+            onRemove={() =&gt; removeTask(task.id)} 
+          /&gt;
+        ))}
+      &lt;/View&gt;
+    &lt;/GestureHandlerRootView&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, paddingTop: 60, paddingHorizontal: 15 },
+  headerTitle: { fontSize: 24, fontWeight: 'bold', marginBottom: 20 },
+  itemContainer: { marginVertical: 8 },
+  item: {
+    height: 70,
+    width: '100%',
+    backgroundColor: 'white',
+    justifyContent: 'center',
+    paddingLeft: 20,
+    borderRadius: 10,
+    // Ombre pour le relief
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  title: { fontSize: 16, fontWeight: 'bold' },
+  subtitle: { color: 'gray' },
+  iconContainer: {
+    height: 70,
+    width: '100%',
+    backgroundColor: '#ff4444',
+    position: 'absolute',
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+    paddingRight: 20,
+  },
+  iconText: { color: 'white', fontWeight: 'bold' },
+});
+</div></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-auto-valuation" data-toc="correction-auto-valuation">Correction Auto-&eacute;valuation</h3></div><div class="collapse__content"><ol class="list _decimal" id="z3xmdka_223" type="1"><li class="list__item" id="z3xmdka_224"><p id="z3xmdka_229"><span class="control" id="z3xmdka_230">2. Sur le thread UI (Natif)</span>: C'est ce qui garantit les performances.</p></li><li class="list__item" id="z3xmdka_225"><p id="z3xmdka_231"><span class="control" id="z3xmdka_232">2. <code class="code" id="z3xmdka_233">withSpring</code></span>: Elle simule la physique d'un ressort.</p></li><li class="list__item" id="z3xmdka_226"><p id="z3xmdka_234"><span class="control" id="z3xmdka_235">3. <code class="code" id="z3xmdka_236">&lt;GestureHandlerRootView&gt;</code></span>: Sans elle, les &eacute;v&eacute;nements tactiles ne sont pas capt&eacute;s correctement sur Android.</p></li><li class="list__item" id="z3xmdka_227"><p id="z3xmdka_237"><span class="control" id="z3xmdka_238">2. <code class="code" id="z3xmdka_239">runOnJS</code></span>: Le thread UI ne conna&icirc;t pas vos fonctions JS, il faut explicitement demander &agrave; JS de prendre le relais.</p></li><li class="list__item" id="z3xmdka_228"><p id="z3xmdka_240"><span class="control" id="z3xmdka_241"><code class="code" id="z3xmdka_243">exiting</code></span> (ex: <code class="code" id="z3xmdka_242">exiting={FadeOut}</code>).</p></li></ol></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z3xmdka_244">Vous avez franchi une &eacute;tape majeure. Vos applications ne sont plus statiques et rigides. Elles &quot;vivent&quot;.</p><ul class="list _bullet" id="z3xmdka_245"><li class="list__item" id="z3xmdka_248"><p id="z3xmdka_251">Avec les <span class="control" id="z3xmdka_252">Worklets</span>, vous garantissez la performance.</p></li><li class="list__item" id="z3xmdka_249"><p id="z3xmdka_253">Avec <span class="control" id="z3xmdka_254">Gesture Handler</span>, vous cr&eacute;ez de l'engagement physique.</p></li><li class="list__item" id="z3xmdka_250"><p id="z3xmdka_255">Avec les <span class="control" id="z3xmdka_256">Layout Animations</span>, vous polissez l'exp&eacute;rience visuelle.</p></li></ul><p id="z3xmdka_246">La diff&eacute;rence entre une app &quot;bof&quot; et une app &quot;wow&quot; r&eacute;side souvent dans ces micro-interactions.</p><section class="chapter"><h3 id="pour-aller-plus-loin" data-toc="pour-aller-plus-loin">Pour aller plus loin</h3><ul class="list _bullet" id="z3xmdka_257"><li class="list__item" id="z3xmdka_258"><p id="z3xmdka_260"><span class="control" id="z3xmdka_261">Parallax :</span> Cr&eacute;ez un en-t&ecirc;te d'image qui s'agrandit ou change d'opacit&eacute; quand on scrolle la liste vers le bas (utiliser <code class="code" id="z3xmdka_262">useAnimatedScrollHandler</code>).</p></li><li class="list__item" id="z3xmdka_259"><p id="z3xmdka_263"><span class="control" id="z3xmdka_264">Shared Element Transition :</span> L'animation complexe o&ugrave; une image d'une liste &quot;vole&quot; pour devenir l'image de l'&eacute;cran de d&eacute;tail (n&eacute;cessite <code class="code" id="z3xmdka_265">react-native-shared-element</code> ou la nouvelle impl&eacute;mentation exp&eacute;rimentale de Reanimated 3).</p></li></ul></section></section><section class="chapter"><h2 id="suggestions-de-projets" data-toc="suggestions-de-projets">Suggestions de Projets</h2><ul class="list _bullet" id="z3xmdka_266"><li class="list__item" id="z3xmdka_267"><p id="z3xmdka_270"><span class="control" id="z3xmdka_272">Niveau D&eacute;butant : Le bouton &quot;Like&quot;</span></p><ul class="list _bullet" id="z3xmdka_271"><li class="list__item" id="z3xmdka_273"><p id="z3xmdka_274">Au clic, le c&oelig;ur grossit (scale 1.2) puis reprend sa taille (scale 1) avec un effet de rebond (<code class="code" id="z3xmdka_275">withSpring</code>).</p></li></ul></li><li class="list__item" id="z3xmdka_268"><p id="z3xmdka_276"><span class="control" id="z3xmdka_278">Niveau Interm&eacute;diaire : Swipe Tinder</span></p><ul class="list _bullet" id="z3xmdka_277"><li class="list__item" id="z3xmdka_279"><p id="z3xmdka_281">Une pile de cartes. On glisse &agrave; droite pour &quot;J'aime&quot;, &agrave; gauche pour &quot;Je passe&quot;.</p></li><li class="list__item" id="z3xmdka_280"><p id="z3xmdka_282">N&eacute;cessite de g&eacute;rer la rotation en fonction de la translation X.</p></li></ul></li><li class="list__item" id="z3xmdka_269"><p id="z3xmdka_283"><span class="control" id="z3xmdka_285">Niveau Avanc&eacute; : Clone de la BottomSheet d'Apple Maps</span></p><ul class="list _bullet" id="z3xmdka_284"><li class="list__item" id="z3xmdka_286"><p id="z3xmdka_289">Un panneau en bas de l'&eacute;cran qu'on peut tirer vers le haut.</p></li><li class="list__item" id="z3xmdka_287"><p id="z3xmdka_290">Il doit avoir des points d'ancrage (ferm&eacute;, milieu, plein &eacute;cran).</p></li><li class="list__item" id="z3xmdka_288"><p id="z3xmdka_291">Il doit suivre le doigt parfaitement et g&eacute;rer la v&eacute;locit&eacute; au l&acirc;cher.</p></li></ul></li></ul></section><div class="last-modified">17 décembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-15.html" class="navigation-links__prev">Module 15 : Gestion des Formulaires et du Clavier</a><a href="module-17.html" class="navigation-links__next">Module 17 : Syst&egrave;me de Design et Dark Mode avec NativeWind</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>
