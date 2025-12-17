@@ -1,10 +1,4 @@
-Voici le contenu complet et détaillé du **Module 10**.
-
----
-
 # Module 10 : Configuration Native Avancée (Config Plugins)
-
-Bonjour les alchimistes ! 🧪
 
 Nous revenons au concept clé du Module 1 : le **CNG** (Continuous Native Generation).
 Dans le module précédent, nous avons utilisé des capteurs. Mais parfois, pour que ces capteurs fonctionnent (ou pour publier sur le Store), il ne suffit pas de demander la permission dans le code JavaScript. Il faut que l'application déclare ses intentions "sur son passeport".
