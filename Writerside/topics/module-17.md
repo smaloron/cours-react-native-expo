@@ -362,52 +362,43 @@ export default function DashboardTP() {
 
 ## Auto-évaluation
 
-<div>
-Que retourne le hook `useColorScheme` si l'utilisateur n'a défini aucune préférence système ?
+
+#### 1. Que retourne le hook `useColorScheme` si l'utilisateur n'a défini aucune préférence système ?
 
 1. `light`
 2. `dark`
 3. `null`
 4. `system`
 
-</div>
 
-<div>
-Dans NativeWind, quel préfixe utilise-t-on pour appliquer un style uniquement en mode sombre ?
+#### 2. Dans NativeWind, quel préfixe utilise-t-on pour appliquer un style uniquement en mode sombre ?
 
 1. `night:`
 2. `dark-mode:`
 3. `black:`
 4. `dark:`
 
-</div>
 
-<div>
-Quel est l'avantage principal de NativeWind par rapport à `StyleSheet.create` ?
+#### 3. Quel est l'avantage principal de NativeWind par rapport à `StyleSheet.create` ?
 
 1. Il rend l'application plus rapide à l'exécution.
 2. Il permet d'utiliser des classes utilitaires CSS familières et réduit le code boilerplate.
 3. Il permet d'écrire du code Java directement dans le JS.
 4. Il remplace React Native par du HTML pur.
 
-</div>
 
-<div>
-Comment s'appelle le concept qui consiste à définir des variables (couleurs, espacements) réutilisables dans tout un système de design ?
+#### 4. Comment s'appelle le concept qui consiste à définir des variables (couleurs, espacements) réutilisables dans tout un système de design ?
 
 1. Design Tokens
 2. Style Blocks
 3. UI Fragments
 4. Theme Schemas
 
-</div>
 
-<div>
-Expliquez pourquoi il est préférable d'utiliser `SafeAreaView` plutôt qu'une `View` standard comme conteneur racine d'une page de dashboard.
-(Question ouverte)
-</div>
+#### 5. Expliquez pourquoi il est préférable d'utiliser `SafeAreaView` plutôt qu'une `View` standard comme conteneur racine d'une page de dashboard.
 
-**Correction Auto-évaluation** {collapsible='true'}
+
+### **Correction Auto-évaluation** {collapsible='true'}
 
 1. **3. `null`** : Sur certains anciens appareils ou configurations, la valeur peut être indéterminée.
 2. **4. `dark:`** : C'est la convention standard héritée de Tailwind CSS.

@@ -426,50 +426,41 @@ const styles = StyleSheet.create({
 
 ## Auto-évaluation
 
-<div>
-Quel fichier doit-on modifier pour ajouter la clé API Google Maps sur Android ?
+
+#### 1. Quel fichier doit-on modifier pour ajouter la clé API Google Maps sur Android ?
 
 1. `package.json`
 2. `app.json` (ou `app.config.js`)
 3. `index.js`
 4. `google-services.json`
 
-</div>
 
-<div>
-Que représente le `latitudeDelta` dans une Région ?
+#### 2. Que représente le `latitudeDelta` dans une Région ?
 
 1. La vitesse de déplacement de la carte.
 2. L'étendue verticale de la zone visible (niveau de zoom).
 3. Le décalage horaire.
 4. La précision du GPS.
 
-</div>
 
-<div>
-Comment rendre un Marqueur interactif pour afficher plus d'informations au clic ?
+#### 3. Comment rendre un Marqueur interactif pour afficher plus d'informations au clic ?
 
 1. En utilisant `onPress` sur le Marqueur et un `Alert`.
 2. En imbriquant un composant `<Callout>` à l'intérieur du `<Marker>`.
 3. Ce n'est pas possible, les marqueurs sont statiques.
 4. En changeant la couleur du marqueur.
 
-</div>
 
-<div>
-Si `expo-location` retourne une erreur de permission, que devez-vous faire ?
+#### 4. Si `expo-location` retourne une erreur de permission, que devez-vous faire ?
 
 1. Forcer l'activation du GPS.
 2. Gérer le cas gracieusement (ex: afficher une carte par défaut ou un message d'explication).
 3. Faire crasher l'application.
 4. Relancer la demande en boucle jusqu'à acceptation.
 
-</div>
 
-<div>
-Pourquoi la carte peut-elle apparaître vide (grille beige) sur un émulateur Android alors qu'elle fonctionne sur iOS ?
-(Question ouverte)
-</div>
+#### 5. Pourquoi la carte peut-elle apparaître vide (grille beige) sur un émulateur Android alors qu'elle fonctionne sur iOS ?
+
 
 #### Correction Auto-évaluation {collapsible="true"}
 

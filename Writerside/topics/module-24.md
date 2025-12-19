@@ -366,48 +366,39 @@ const styles = StyleSheet.create({
 
 ## Auto-évaluation
 
-<div>
-Quelle est la différence principale entre une notification locale et une notification push ?
+
+#### 1. Quelle est la différence principale entre une notification locale et une notification push ?
 
 1. La locale est payante, le push est gratuit.
 2. La locale est programmée par le téléphone lui-même (offline), le push vient d'un serveur distant (online).
 3. La locale n'a pas de son.
 4. Le push ne marche que sur iOS.
-</div>
 
-<div>
-Qu'est-ce qu'un "Expo Push Token" ?
+#### 2. Qu'est-ce qu'un "Expo Push Token" ?
 
 1. Un mot de passe pour se connecter à Expo.
 2. Une adresse unique qui identifie un appareil spécifique pour lui envoyer des messages.
 3. Une clé de chiffrement.
 4. Un jeton de paiement.
-</div>
 
-<div>
-Par défaut, si l'application est ouverte (foreground), la notification s'affiche-t-elle ?
+#### 3. Par défaut, si l'application est ouverte (foreground), la notification s'affiche-t-elle ?
 
 1. Oui, toujours.
 2. Non, il faut configurer le `NotificationHandler` pour forcer l'affichage.
 3. Uniquement sur Android.
 4. Uniquement si le téléphone vibre.
-</div>
 
-<div>
-Comment passer des données invisibles (comme un ID de produit ou un nom d'écran) dans une notification ?
+#### 4. Comment passer des données invisibles (comme un ID de produit ou un nom d'écran) dans une notification ?
 
 1. Dans le titre.
 2. Dans le corps du message.
 3. Dans l'objet `data` de la notification.
 4. C'est impossible.
-</div>
 
-<div>
-Pourquoi les notifications Push ne fonctionnent-elles généralement pas sur les simulateurs iOS ?
-(Question ouverte)
-</div>
+#### 5. Pourquoi les notifications Push ne fonctionnent-elles généralement pas sur les simulateurs iOS ?
 
-#### Correction Auto-évaluation {collapsible="true"}
+
+### Correction Auto-évaluation {collapsible="true"}
 
 1.  **2. La locale est programmée par le téléphone...** : C'est la distinction clé d'architecture.
 2.  **2. Une adresse unique...** : C'est l'équivalent d'une adresse postale pour le téléphone.

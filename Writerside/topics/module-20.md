@@ -393,52 +393,40 @@ const styles = StyleSheet.create({
 
 ## Auto-évaluation
 
-<div>
-À quoi sert le DSN dans la configuration de Sentry ?
+
+#### 1. À quoi sert le DSN dans la configuration de Sentry ?
 
 1. C'est le mot de passe administrateur.
 2. C'est l'URL unique (point de terminaison) où l'application envoie les rapports d'erreurs.
 3. C'est l'identifiant de l'utilisateur qui a crashé.
 4. C'est le nom de domaine de l'application.
 
-</div>
 
-<div>
-Pourquoi le code JavaScript en production est-il difficile à débugger sans Source Maps ?
+#### 2. Pourquoi le code JavaScript en production est-il difficile à débugger sans Source Maps ?
 
 1. Parce qu'il est écrit en binaire.
 2. Parce qu'il est chiffré.
 3. Parce qu'il est minifié (noms de variables raccourcis, espaces supprimés).
 4. Parce qu'il est supprimé du téléphone.
 
-</div>
-
-<div>
-Quelle méthode utilise-t-on pour signaler une erreur gérée (dans un catch) sans faire crasher l'application ?
+#### 3. Quelle méthode utilise-t-on pour signaler une erreur gérée (dans un catch) sans faire crasher l'application ?
 
 1. `Sentry.crash()`
 2. `Sentry.logError()`
 3. `Sentry.captureException()`
 4. `console.error()`
 
-</div>
-
-<div>
-Qu'est-ce qu'un "Breadcrumb" (miette de pain) dans le contexte de Sentry ?
+#### 4. Qu'est-ce qu'un "Breadcrumb" (miette de pain) dans le contexte de Sentry ?
 
 1. Un cookie HTTP.
 2. Une trace des actions de l'utilisateur (clics, navigation) avant le crash.
 3. Une erreur mineure.
 4. Le nom du fichier source.
 
-</div>
 
-<div>
-Expliquez la différence entre une erreur fatale (Crash) et une erreur non-fatale.
-(Question ouverte)
-</div>
+#### 5. Expliquez la différence entre une erreur fatale (Crash) et une erreur non-fatale.
 
-#### Correction Auto-évaluation {collapsible="true"}
+### Correction Auto-évaluation {collapsible="true"}
 
 1. **2. C'est l'URL unique...** : Data Source Name. Elle permet à la librairie de savoir vers quel projet Sentry envoyer
    les données.

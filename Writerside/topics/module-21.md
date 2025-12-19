@@ -387,52 +387,42 @@ const styles = StyleSheet.create({
 
 ## Auto-évaluation
 
-<div>
-Pourquoi l'architecture JSI est-elle plus performante que l'ancien Bridge pour SQLite ?
+#### 1. Pourquoi l'architecture JSI est-elle plus performante que l'ancien Bridge pour SQLite ?
 
 1. Elle utilise un serveur distant.
 2. Elle compresse les données en ZIP.
 3. Elle permet au JS d'appeler directement le C++ de manière synchrone sans sérialisation JSON.
 4. Elle utilise Java au lieu de C++.
 
-</div>
-
-<div>
-Quel est l'avantage principal d'utiliser un ORM comme Drizzle plutôt que du SQL brut ?
+#### 2. Quel est l'avantage principal d'utiliser un ORM comme Drizzle plutôt que du SQL brut ?
 
 1. C'est plus rapide à l'exécution.
 2. Cela évite les erreurs de syntaxe SQL et offre l'autocomplétion TypeScript (Type-Safety).
 3. Cela permet d'utiliser MongoDB.
 4. Cela réduit la taille de l'application.
 
-</div>
 
-<div>
-Dans le code `tasks.id`, d'où vient la propriété `.id` ?
+#### 3. Dans le code `tasks.id`, d'où vient la propriété `.id` ?
 
 1. Elle est devinée par React.
 2. Elle est définie dans le schéma TypeScript (`sqliteTable`).
 3. C'est une méthode native de JavaScript.
 4. Elle vient d'un fichier JSON externe.
 
-</div>
 
-<div>
-Que se passe-t-il si vous ajoutez une colonne à votre schéma Drizzle mais que vous ne jouez pas de migration sur le téléphone de l'utilisateur ?
+#### 4. Que se passe-t-il si vous ajoutez une colonne à votre schéma Drizzle mais que vous ne jouez pas de migration 
+sur le téléphone de l'utilisateur ?
 
 1. L'application plante dès qu'elle essaie d'accéder à cette nouvelle colonne (erreur "no such column").
 2. SQLite ajoute la colonne automatiquement.
 3. L'application télécharge une nouvelle base de données.
 4. Rien, ça marche parfaitement.
 
-</div>
 
-<div>
-Expliquez le concept de "Source unique de vérité" (Single Source of Truth) avec une base de données locale.
-(Question ouverte)
-</div>
+#### 5. Expliquez le concept de "Source unique de vérité" (Single Source of Truth) avec une base de données locale.
 
-#### Correction Auto-évaluation {collapsible="true"}
+
+### Correction Auto-évaluation {collapsible="true"}
 
 1. **3. Elle permet au JS d'appeler directement le C++...** : C'est la clé de la performance des nouvelles libs React
    Native.

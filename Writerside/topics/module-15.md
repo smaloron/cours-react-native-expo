@@ -904,50 +904,42 @@ const styles = StyleSheet.create({
 
 Testez vos connaissances sur ce module crucial.
 
-<div>
-Sur iOS, quelle propriété `behavior` est généralement recommandée pour `KeyboardAvoidingView` ?
+
+#### 1. Sur iOS, quelle propriété `behavior` est généralement recommandée pour `KeyboardAvoidingView` ?
 
 1. `height`
 2. `position`
 3. `padding`
 4. `absolute`
 
-</div>
 
-<div>
 
-Pourquoi `react-hook-form` est-il plus performant que `useState` pour les gros formulaires ?
+#### 2. Pourquoi `react-hook-form` est-il plus performant que `useState` pour les gros formulaires ?
 
 1. Il utilise Redux en arrière-plan.
 2. Il réduit le nombre de re-renders (composants non contrôlés).
 3. Il désactive le clavier virtuel.
 4. Il compile le code en C++.
-</div>
 
-<div>
-Quel composant de `react-hook-form` est indispensable pour connecter un `TextInput` React Native ?
+#### 3. Quel composant de `react-hook-form` est indispensable pour connecter un `TextInput` React Native ?
 
 1. `<Register />`
 2. `<Field />`
 3. `<Controller />`
 4. `<InputWrapper />`
-</div>
 
-<div>
-Dans Zod, comment vérifier que deux champs sont identiques (ex: mot de passe et confirmation) ?
+#### 4. Dans Zod, comment vérifier que deux champs sont identiques (ex: mot de passe et confirmation) ?
 
 1. `z.string().sameAs('password')`
 2. En utilisant `.refine()` sur l'objet parent.
 3. C'est impossible avec Zod, il faut le faire dans le `onSubmit`.
 4. `z.equal()`
-</div>
 
-<div>
-Comment passer le focus au champ suivant lorsqu'on appuie sur "Suivant" sur le clavier ?
-(Question ouverte)
-</div>
+#### 5. Comment passer le focus au champ suivant lorsqu'on appuie sur "Suivant" sur le clavier ?
 
-#### Correction Auto-évaluation {collapsible="true"}
+
+
+### Correction Auto-évaluation {collapsible="true"}
 
 1.  **3. `padding`** : C'est le comportement standard pour éviter l'overlap sur iOS.
 2.  **2. Il réduit le nombre de re-renders** : En stockant les valeurs via des références (refs) et en ne mettant à jour l'UI que si nécessaire, il évite de redessiner tout le composant à chaque frappe.

@@ -765,52 +765,42 @@ const styles = StyleSheet.create({
 
 ## Auto-évaluation
 
-<div>
-Quel hook de TanStack Query permet de récupérer des données et de les mettre en cache ?
+
+#### 1. Quel hook de TanStack Query permet de récupérer des données et de les mettre en cache ?
 
 1. `useFetch`
 2. `useQuery`
 3. `useMutation`
 4. `useCache`
 
-</div>
 
-<div>
-À quoi sert la propriété `onMutate` dans `useMutation` ?
+#### 2. À quoi sert la propriété `onMutate` dans `useMutation` ?
 
 1. À valider les données côté serveur.
 2. À exécuter du code avant que la requête ne parte (utile pour l'Optimistic UI).
 3. À gérer les erreurs 404.
 4. À transformer la réponse JSON.
 
-</div>
 
-<div>
-Si je veux que mes données soient considérées comme "fraîches" et ne pas recharger pendant 5 minutes, quelle option utiliser ?
+#### 3. Si je veux que mes données soient considérées comme "fraîches" et ne pas recharger pendant 5 minutes, quelle 
+option utiliser ?
 
 1. `cacheTime: 5000`
 2. `refreshInterval: 5`
 3. `staleTime: 1000 * 60 * 5`
 4. `keepAlive: true`
 
-</div>
-
-<div>
-Quelle méthode de `QueryClient` permet de forcer le rafraîchissement d'une requête spécifique depuis n'importe où dans l'app ?
+#### 4. Quelle méthode de `QueryClient` permet de forcer le rafraîchissement d'une requête spécifique depuis n'importe où dans l'app ?
 
 1. `client.reload('key')`
 2. `client.fetch('key')`
 3. `client.invalidateQueries({ queryKey: ['key'] })`
 4. `client.deleteCache('key')`
 
-</div>
+#### 5. Pourquoi utilise-t-on `@react-native-community/netinfo` ?
 
-<div>
-Pourquoi utilise-t-on `@react-native-community/netinfo` ?
-(Question ouverte)
-</div>
 
-#### Correction Auto-évaluation {collapsible="true"}
+### Correction Auto-évaluation {collapsible="true"}
 
 1. **2. `useQuery`** : C'est le hook principal de lecture.
 2. **2. À exécuter du code avant...** : C'est là qu'on manipule le cache pour donner l'illusion de l'immédiateté.

@@ -328,50 +328,40 @@ appId: com.shop.demo
 
 ## Auto-évaluation
 
-<div>
-Quelle est la principale différence entre Maestro et les tests unitaires (Jest) ?
+#### 1. Quelle est la principale différence entre Maestro et les tests unitaires (Jest) ?
 
 1. Maestro teste le code JavaScript, Jest teste l'interface.
 2. Maestro simule un utilisateur réel (boîte noire), Jest teste la logique interne (boîte blanche).
 3. Maestro ne fonctionne que sur iOS.
 4. Jest nécessite un émulateur pour tourner.
 
-</div>
 
-<div>
-Dans quel langage écrit-on les scénarios de test Maestro ?
+#### 2. Dans quel langage écrit-on les scénarios de test Maestro ?
 
 1. JavaScript
 2. Python
 3. YAML
 4. JSON
 
-</div>
 
-<div>
-Quelle commande permet de faire disparaître le clavier virtuel si celui-ci cache un bouton ?
+#### 3. Quelle commande permet de faire disparaître le clavier virtuel si celui-ci cache un bouton ?
 
 1. `closeKeyboard`
 2. `hideKeyboard`
 3. `keyboardOff`
 4. `tapOn: "Done"`
 
-</div>
 
-<div>
-Comment identifier de manière unique un élément graphique si le texte change (ex: multilingue) ?
+#### 4. Comment identifier de manière unique un élément graphique si le texte change (ex: multilingue) ?
 
 1. En utilisant sa position X,Y.
 2. En utilisant la prop `testID` et `id:` dans le YAML.
 3. En utilisant la couleur du pixel.
 4. C'est impossible.
 
-</div>
 
-<div>
-Pourquoi dit-on que Maestro est un outil "Black Box" ?
-(Question ouverte)
-</div>
+#### 5. Pourquoi dit-on que Maestro est un outil "Black Box" ?
+
 
 #### Correction Auto-évaluation {collapsible="true"}
 

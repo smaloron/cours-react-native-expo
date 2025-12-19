@@ -530,47 +530,39 @@ const styles = StyleSheet.create({
 
 ## Auto-évaluation
 
-<div>
-Où s'exécutent les "Worklets" de Reanimated ?
+#### 1. Où s'exécutent les "Worklets" de Reanimated ?
 
 1. Sur le thread JavaScript
 2. Sur le thread UI (Natif)
 3. Sur un serveur distant
 4. Sur le Bridge
-</div>
 
-<div>
-Quelle fonction permet de modifier une valeur partagée (`SharedValue`) pour créer une animation physique réaliste ?
+#### 2. Quelle fonction permet de modifier une valeur partagée (`SharedValue`) pour créer une animation physique réaliste ?
 
 1. `React.useState`
 2. `withSpring`
 3. `setTimeout`
 4. `withJSON`
-</div>
 
-<div>
-Quel composant est **obligatoire** pour que les gestes fonctionnent sur Android ?
+#### 3.Quel composant est **obligatoire** pour que les gestes fonctionnent sur Android ?
 
 1. `<View>`
 2. `<SafeAreaView>`
 3. `<GestureHandlerRootView>`
 4. `<Animated.View>`
-</div>
 
-<div>
-Pour exécuter une fonction JavaScript (comme `setTasks`) depuis un callback d'animation UI, que faut-il utiliser ?
+#### 4. Pour exécuter une fonction JavaScript (comme `setTasks`) depuis un callback d'animation UI, que faut-il 
+utiliser ?
 
 1. `useCallback`
 2. `runOnJS`
 3. `async / await`
 4. `useEffect`
-</div>
 
-<div>
-Quelle est la prop à utiliser sur une `Animated.View` pour animer automatiquement sa disparition du DOM ? (Réponse courte)
-</div>
+#### 5. Quelle est la prop à utiliser sur une `Animated.View` pour animer automatiquement sa disparition du DOM ? (Réponse courte)
 
-#### Correction Auto-évaluation {collapsible="true"}
+
+### Correction Auto-évaluation {collapsible="true"}
 
 1.  **2. Sur le thread UI (Natif)** : C'est ce qui garantit les performances.
 2.  **2. `withSpring`** : Elle simule la physique d'un ressort.
